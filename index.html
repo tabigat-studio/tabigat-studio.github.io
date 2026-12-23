@@ -2016,8 +2016,8 @@
   function applyShots(nextLang){
     elShots.forEach(function(img){
       var shot = img.getAttribute("data-shot");
-      var fallback = "assets/mw31-en-" + shot + ".jpg";
-      var wanted = "assets/mw31-" + nextLang + "-" + shot + ".jpg";
+      var fallback = "assets/mw31-en-" + shot + ".png";
+      var wanted = "assets/mw31-" + nextLang + "-" + shot + ".png";
       function use(src){ if (img.getAttribute("src") !== src) img.setAttribute("src", src); }
       if (shotCache[wanted] === true) { use(wanted); return; }
       if (shotCache[wanted] === false) { use(fallback); return; }
@@ -2363,6 +2363,34 @@
     return "ru";
   }
   applyLanguage(initialLanguage(), false);
+})();
+</script>
+<!-- tabigat-site-version:2026-12-23-v15-update-button -->
+<script>
+(function(){
+  var current="2026-12-23-v15-update-button";
+  var labels={ru:"Вышло обновление сайта",de:"Website-Update verfügbar",en:"Website update available",it:"Aggiornamento del sito disponibile",fr:"Mise à jour du site disponible"};
+  var buttons={ru:"Обновить",de:"Aktualisieren",en:"Update",it:"Aggiorna",fr:"Mettre à jour"};
+  function lang(){var l=(document.documentElement.lang||localStorage.getItem("tabigat-lang")||navigator.language||"ru").slice(0,2).toLowerCase();return labels[l]?l:"ru";}
+  function show(){
+    if(document.getElementById("tabigat-update-banner"))return;
+    var l=lang();
+    var box=document.createElement("div");box.id="tabigat-update-banner";
+    box.style.cssText="position:fixed;left:16px;right:16px;bottom:16px;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:16px;background:rgba(4,24,54,.96);color:#fff;box-shadow:0 12px 40px rgba(0,0,0,.35);font:600 15px system-ui,sans-serif";
+    var text=document.createElement("span");text.textContent=labels[l];
+    var btn=document.createElement("button");btn.type="button";btn.textContent=buttons[l];
+    btn.style.cssText="border:0;border-radius:999px;padding:10px 18px;background:#35b6ff;color:#fff;font:700 15px system-ui,sans-serif;cursor:pointer";
+    btn.onclick=function(){var u=new URL(location.href);u.searchParams.set("update",Date.now());location.replace(u.toString());};
+    box.appendChild(text);box.appendChild(btn);document.body.appendChild(box);
+  }
+  function check(){
+    fetch(location.pathname+"?version-check="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(html){
+      var m=html.match(/tabigat-site-version:([A-Za-z0-9._-]+)/);
+      if(m&&m[1]!==current)show();
+    }).catch(function(){});
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",check);else check();
+  setInterval(check,60000);
 })();
 </script>
 </body>
