@@ -23,7 +23,7 @@
 <meta name="twitter:description" id="twitter-description" content="Tabigat Studio — независимая игровая студия Даниэля. Главный проект — Mystery World: географическая игра с 22 режимами, мультиплеером и World Arena на пяти языках.">
 <meta name="twitter:image" content="https://tabigat-studio.github.io/assets/mystery-world-logo.png">
 <meta name="theme-color" content="#02081c">
-<meta name="site-version" content="2026-12-25-film-16">
+<meta name="site-version" content="2026-12-25-film-17">
 <link rel="canonical" href="https://tabigat-studio.github.io/">
 <link rel="icon" type="image/jpeg" href="assets/tabigat-studio-logo.jpg">
 <title>Tabigat Studio — Mystery World</title>
@@ -1877,6 +1877,285 @@
     .reveal-on .reveal{filter:none!important}
   }
 
+  /* ---------- film-17: every new error fixed, cinema kept ----------
+     Live check of film-16 found the remaining faults: coloured
+     light still piled up behind ordinary text on the right of
+     the scenes, and scene text showed through the header while
+     scrolling. This layer fixes those and the faults the same
+     pass uncovered, without removing the cinematic animations:
+     1. the header is one solid colour end to end (bar, announce
+        strip, language and menu buttons), no glass, no blur;
+     2. scene light is halved and pushed to the far edges, the
+        giant numerals and stars are fainter, and ordinary text
+        is brighter, so words never sit on a light spot;
+     3. no blur filter on titles or cards (Safari could drop or
+        smear gradient text), entrances are focus by scale only;
+     4. planet, rings, logo and studio card are shown whole,
+        never cropped by the scene or their own frame;
+     5. translucent panels become solid, so nothing behind a
+        card can wash out the words inside it. */
+  :root{
+    --muted:#b9cfee;
+    --faint:#9fbadd;
+    --line:rgba(110,160,230,.36);
+  }
+  h1,h2,h3{
+    background:linear-gradient(180deg,#ffffff 25%,#dcf3ff 62%,#74d4f8 100%);
+    -webkit-background-clip:text;background-clip:text;
+  }
+  h1 .grad{
+    background:linear-gradient(92deg,#2fd2f7,#4fe8d2 55%,#a4ef5a);
+    -webkit-background-clip:text;background-clip:text;
+  }
+  .section-light h2,.section-light h3{
+    background:linear-gradient(180deg,#0a2a5e 20%,#0b5e96 75%,#0b7ab8 100%);
+    -webkit-background-clip:text;background-clip:text;
+  }
+  .section-light .step h3{
+    background:linear-gradient(180deg,#ffffff 25%,#dcf3ff 62%,#74d4f8 100%);
+    -webkit-background-clip:text;background-clip:text;
+  }
+  .lead{color:#b9cfee}
+  .film-scene .lead{color:#c6daf5;text-shadow:0 1px 14px rgba(0,0,0,.5)}
+  .hero-note,.film-hint{color:#a9c2e4}
+  .film-chapter{color:#f0d48f;text-shadow:0 1px 12px rgba(0,0,0,.65)}
+  .film-scene .eyebrow{color:#f0d48f}
+  .film-scene .news-tag{background:rgba(232,200,122,.1);color:#f0d48f}
+  .created-line{color:#9be84a}
+  .facts dt{color:#47617f}
+  .section-light .principles .num{-webkit-text-stroke-color:rgba(20,90,170,.75)}
+  .section-light .feature::after{-webkit-text-stroke-color:rgba(20,90,170,.5)}
+  .foot-wordmark{-webkit-text-stroke-color:rgba(232,200,122,.5);opacity:1}
+
+  /* solid header: scene light and text can never show through */
+  .nav{
+    background:#02081c;isolation:isolate;
+    backdrop-filter:none;-webkit-backdrop-filter:none;
+    border-bottom:1px solid rgba(232,200,122,.32);
+    box-shadow:0 20px 40px -22px rgba(0,0,0,.95);
+  }
+  .announce{background:linear-gradient(92deg,#04102e,#06303f 58%,#07382b)}
+  .nav .nav-inner{
+    background:#02081c;width:100%;
+    padding-inline:max(20px,calc((100% - 1280px)/2));
+  }
+  .film-on .mobile-menu:not([hidden]) nav a{animation-duration:.35s}
+  .film-on .mobile-menu:not([hidden]) nav a:nth-child(2){animation-delay:.03s}
+  .film-on .mobile-menu:not([hidden]) nav a:nth-child(3){animation-delay:.06s}
+  .film-on .mobile-menu:not([hidden]) nav a:nth-child(4){animation-delay:.09s}
+  .film-on .mobile-menu:not([hidden]) nav a:nth-child(5){animation-delay:.12s}
+  .film-on .mobile-menu:not([hidden]) nav a:nth-child(6){animation-delay:.15s}
+  .film-on .mobile-menu:not([hidden]) nav a:nth-child(7){animation-delay:.18s}
+  .brand .brand-name{color:#fff}
+  .lang-switch,.menu-btn{background:#07183d}
+  .nav::after{z-index:3}
+  section[id]{scroll-margin-top:calc(var(--header-h,112px) + 18px)}
+  .quiz-copy{top:calc(var(--header-h,112px) + 20px)}
+  .mobile-menu{
+    background:linear-gradient(180deg,#04102e,#01040f 72%);
+    padding-top:calc(var(--header-h,112px) + 20px);
+  }
+  body.menu-open{overflow:hidden}
+  body.menu-open .update-btn{display:none!important}
+  @media (max-width:880px){
+    .mobile-menu{padding-top:calc(var(--header-h,104px) + 18px)}
+  }
+  /* studio name readable in the phone header, controls stay put */
+  @media (min-width:361px) and (max-width:640px){
+    .brand{gap:8px}
+    .brand img{width:44px;height:44px}
+    .brand .brand-name{display:block;font-size:.92rem}
+    .brand .brand-name small{font-size:.54rem;letter-spacing:.3em}
+    .lang-switch{padding-left:8px}
+    .lang-switch select{max-width:88px;font-size:.88rem;padding-right:20px}
+    .btn-nav{padding:10px 14px}
+  }
+
+  /* scene light: atmosphere at the edges, darkness behind words */
+  .film-scene{
+    background:
+      radial-gradient(1.4px 1.4px at 8% 18%,rgba(255,244,214,.55),transparent 60%),
+      radial-gradient(1.1px 1.1px at 22% 76%,rgba(238,246,255,.4),transparent 60%),
+      radial-gradient(1.5px 1.5px at 84% 14%,rgba(255,244,214,.5),transparent 60%),
+      radial-gradient(1.2px 1.2px at 93% 68%,rgba(238,246,255,.4),transparent 60%),
+      radial-gradient(52% 38% at 94% 16%,rgba(25,200,245,.05),transparent 65%),
+      linear-gradient(180deg,#04102e,#02081c 88%);
+  }
+  .film-scene[data-film-scene="0"]{--scene-glow:rgba(25,200,245,.07);--scene-warm:rgba(232,200,122,.03)}
+  .film-scene[data-film-scene="1"]{--scene-glow:rgba(55,224,200,.06);--scene-warm:rgba(142,230,58,.03)}
+  .film-scene[data-film-scene="2"]{--scene-glow:rgba(25,200,245,.065);--scene-warm:rgba(232,200,122,.025)}
+  .film-scene[data-film-scene="3"]{--scene-glow:rgba(142,230,58,.05);--scene-warm:rgba(232,200,122,.04)}
+  .film-scene[data-film-scene="4"]{--scene-glow:rgba(99,132,255,.065);--scene-warm:rgba(55,224,200,.03)}
+  .film-scene[data-film-scene="5"]{--scene-glow:rgba(232,200,122,.06);--scene-warm:rgba(25,200,245,.04)}
+  .film-scene::before{
+    background:
+      radial-gradient(44% 36% at 90% 20%,var(--scene-glow),transparent 68%),
+      radial-gradient(36% 32% at 2% 98%,var(--scene-warm),transparent 70%),
+      linear-gradient(112deg,transparent 42%,rgba(255,244,214,.025) 50%,transparent 58%);
+  }
+  @keyframes film-light-breathe{from{opacity:.55}to{opacity:.85}}
+  .film-scene::after{
+    color:rgba(238,246,255,.02);
+    -webkit-text-stroke-color:rgba(232,200,122,.3);
+    opacity:.2;
+  }
+  .film-stars{opacity:.34}
+  @keyframes film-stars-twinkle{from{opacity:.2}to{opacity:.42}}
+  @media (max-width:880px){
+    .film-scene::after{opacity:.14}
+    .film-stars{opacity:.28}
+  }
+
+  /* solid panels: nothing behind them can wash out their text */
+  .btn-ghost{background:#07183d;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .hero-status{background:#07183d;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .film-scene[data-film-scene="0"] .hero-status{background:#07183d;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .film-scene[data-film-scene="0"] .hero-card{background:#04102e}
+  .film-scene[data-film-scene="0"] .hero-platforms li{background:#04102e;color:#b9cfee;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .hero-card{background:#04102e;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .stats{background:linear-gradient(165deg,#0a2050,#04102e);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .showcase-overlay{background:linear-gradient(160deg,#0a2050,#07183d 78%)}
+  .faq-list details{background:linear-gradient(170deg,#0a2050,#07183d)}
+  .shot-card{background:linear-gradient(170deg,#0a2050,#07183d 78%)}
+  .update-panel{background:linear-gradient(150deg,#0a2050,#04102e 76%)}
+  .contact-card{background:linear-gradient(160deg,#0a2050,#04102e 78%)}
+  .marquee{background:linear-gradient(90deg,#01040f,#062d42 50%,#01040f)}
+
+  /* light below the film, dimmed the same way */
+  #news,#quiz,#faq{
+    background:
+      radial-gradient(60% 36% at 92% 0%,rgba(25,200,245,.06),transparent 62%),
+      radial-gradient(46% 30% at 2% 104%,rgba(232,200,122,.04),transparent 65%),
+      linear-gradient(180deg,#02081c,#04102e 18%,#02081c 88%);
+  }
+  .cta-inner{
+    background:
+      radial-gradient(52% 74% at 94% 12%,rgba(232,200,122,.07),transparent 60%),
+      radial-gradient(58% 74% at 2% 100%,rgba(25,200,245,.08),transparent 62%),
+      linear-gradient(110deg,#06245e,#02081c 68%);
+  }
+  footer{
+    background:
+      radial-gradient(68% 36% at 50% 0%,rgba(232,200,122,.05),transparent 62%),
+      radial-gradient(56% 32% at 94% 16%,rgba(25,200,245,.05),transparent 64%),
+      #01040f;
+  }
+
+  /* whole planet, whole logo, whole studio card: no cropping */
+  .film-earth{width:min(440px,68vw)}
+  .film-route{width:min(640px,100%);margin-top:40px}
+  .film-final .film-copy::before{width:min(300px,76vw);top:-18px}
+  .studio-card img{
+    aspect-ratio:4/3;object-fit:contain;object-position:center;
+    background:#020617;
+  }
+  @media (max-width:880px){
+    .film-earth{width:min(320px,68vw);margin-top:40px}
+    .film-route{margin-top:36px}
+    .film-final .film-copy::before{width:min(252px,74vw);top:-14px}
+  }
+
+  /* entrances without blur, a little snappier, gentler depth */
+  .film-io .film-scene.is-in .film-copy>h1,
+  .film-io .film-scene.is-in .hero-copy>h1,
+  .film-io .film-scene.is-in .film-copy>.film-title{
+    animation:film-title-focus-17 1s cubic-bezier(.22,.61,.21,1) .06s backwards;
+  }
+  @keyframes film-title-focus-17{
+    from{opacity:0;transform:translateY(30px) scale(1.035)}
+    to{opacity:1;transform:none}
+  }
+  .film-io .film-scene.is-in .film-chapter{animation-duration:.7s}
+  .film-io .film-scene.is-in .film-copy>*:not(.hero-copy),
+  .film-io .film-scene.is-in .hero-copy>*{animation-duration:.85s}
+  .film-io .film-scene.is-in .film-copy>*:nth-child(2),
+  .film-io .film-scene.is-in .hero-copy>*:nth-child(2){animation-delay:.07s}
+  .film-io .film-scene.is-in .film-copy>*:nth-child(3),
+  .film-io .film-scene.is-in .hero-copy>*:nth-child(3){animation-delay:.14s}
+  .film-io .film-scene.is-in .film-copy>*:nth-child(4),
+  .film-io .film-scene.is-in .hero-copy>*:nth-child(4){animation-delay:.21s}
+  .film-io .film-scene.is-in .film-copy>*:nth-child(5),
+  .film-io .film-scene.is-in .hero-copy>*:nth-child(5){animation-delay:.28s}
+  .film-io .film-scene.is-in .hero-copy>*:nth-child(6){animation-delay:.35s}
+  .film-io .film-scene[data-film-scene="0"].is-in .hero-card{animation-delay:.42s}
+  .film-io .film-scene[data-film-scene="0"].is-in .film-hint{animation-delay:.5s}
+  .film-io .film-scene.is-in .film-shot,
+  .film-io .film-scene[data-film-scene="3"].is-in .film-shot{
+    animation-duration:1s;animation-delay:.12s;
+  }
+  .film-io .film-scene.is-in .film-earth{animation-duration:1.1s;animation-delay:.1s}
+  .film-on .film-scene .film-copy{transform:translate3d(0,calc(var(--scene-shift,0) * 8px),0)}
+  .film-on .film-scene .film-chapter{transform:translate3d(0,calc(var(--scene-shift,0) * 4px),0)}
+  .film-on .film-scene .film-shot{
+    transform:perspective(950px)
+      rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg))
+      translate3d(0,calc(var(--scene-shift,0) * -9px),0);
+    transition:transform .18s ease-out;
+  }
+  .film-on .film-scene .film-earth{
+    transform:perspective(950px)
+      rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg))
+      translate3d(0,calc(var(--scene-shift,0) * -10px),0);
+    transition:transform .18s ease-out;
+  }
+  @media (max-width:880px){
+    .film-on .film-scene .film-copy{transform:translate3d(0,calc(var(--scene-shift,0) * 4px),0)}
+    .film-on .film-scene .film-shot{transform:translate3d(0,calc(var(--scene-shift,0) * -5px),0)}
+    .film-on .film-scene .film-earth{transform:translate3d(0,calc(var(--scene-shift,0) * -6px),0)}
+  }
+  /* ambient motion that costs nothing: float and travel stay,
+     animated shadows, filters and off-screen sheens go */
+  .film-on .film-scene.is-active .mw-earth{animation:film-earth-float 6s ease-in-out infinite}
+  .film-on .film-scene.is-active .film-route{animation:none;filter:drop-shadow(0 0 10px rgba(55,224,200,.45))}
+  .film-on .film-title{animation:none}
+  .film-on .film-scene.is-active .film-title{
+    background-size:100% 190%;
+    animation:film-title-sheen-y 7.5s ease-in-out infinite alternate;
+  }
+  /* cards arrive by fade and rise only, never blurred */
+  .reveal-on .showcase.reveal,.reveal-on .quiz-box.reveal,
+  .reveal-on .studio-card.reveal,.reveal-on .contact-card.reveal,
+  .reveal-on .cta-art.reveal,.reveal-on .shot-card.reveal,
+  .reveal-on .update-shot.reveal,
+  .reveal-on .showcase.reveal.is-in,.reveal-on .quiz-box.reveal.is-in,
+  .reveal-on .studio-card.reveal.is-in,.reveal-on .contact-card.reveal.is-in,
+  .reveal-on .cta-art.reveal.is-in,.reveal-on .shot-card.reveal.is-in,
+  .reveal-on .update-shot.reveal.is-in{
+    filter:none;
+    transition:opacity .7s cubic-bezier(.22,.61,.21,1),
+               transform .7s cubic-bezier(.22,.61,.21,1),
+               border-color .18s ease;
+  }
+  @media (max-width:640px){
+    .reveal-on .showcase.reveal,.reveal-on .quiz-box.reveal,
+    .reveal-on .studio-card.reveal,.reveal-on .contact-card.reveal,
+    .reveal-on .cta-art.reveal,.reveal-on .shot-card.reveal,
+    .reveal-on .update-shot.reveal{
+      filter:none;
+      transition:opacity .5s ease,transform .5s ease,border-color .18s ease;
+    }
+  }
+
+  @media print{
+    .nav,.announce,.marquee,.update-btn,.mobile-menu,.film-hint{display:none!important}
+    body{background:#fff;color:#10233f}
+    .film,.film-scene,#news,#quiz,#faq,.cta-inner,footer{background:#fff!important;box-shadow:none}
+    .film-scene{padding:28px 20px;border-top:1px solid #cfdeef}
+    h1,h2,h3,.film-title{
+      background:none;color:#0a2a5e;-webkit-text-fill-color:#0a2a5e;filter:none;
+    }
+    h1 .grad{background:none;color:#0b6e9e;-webkit-text-fill-color:#0b6e9e}
+    .lead,.film-scene .lead,.hero-note,.film-hint{color:#33475f;text-shadow:none}
+    .film-chapter,.film-scene .eyebrow{color:#7a5c14;text-shadow:none}
+    .hero-card,.hero-status,.stats,.faq-list details,.shot-card,
+    .update-panel,.contact-card,.showcase-overlay{background:#fff;color:#10233f}
+    .stat span,.faq-list details p,.shot-body p,.update-copy>p,
+    .update-list li,.contact-card p.contact-hint{color:#33475f}
+    .foot-wordmark{-webkit-text-stroke-color:rgba(20,90,170,.5)}
+    footer .foot-about,.foot-base{color:#33475f}
+    .foot-links a{color:#10233f}
+  }
+
 </style>
 </head>
 <body>
@@ -3376,6 +3655,7 @@
     }
     var copyStatus = document.getElementById("copy-status");
     if (copyStatus) copyStatus.textContent = "";
+    if (typeof measureHeader === "function") measureHeader();
     applyShots(lang);
     renderMarquee();
     renderQuiz(null);
@@ -3386,22 +3666,47 @@
     chip.addEventListener("click", function(){ applyLanguage(chip.getAttribute("data-lang"), true); });
   });
 
+  var elHeader = document.querySelector(".nav");
+  /* the menu offset and anchor landing follow the real header
+     height in every language, instead of a guessed constant */
+  function measureHeader(){
+    if (!elHeader) return;
+    document.documentElement.style.setProperty(
+      "--header-h", elHeader.offsetHeight + "px");
+  }
+  window.addEventListener("resize", measureHeader);
+  window.addEventListener("load", measureHeader);
+  measureHeader();
+  function setMenu(open){
+    elMenu.hidden = !open;
+    elMenuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    document.body.classList.toggle("menu-open", open);
+    /* the page behind the full-screen menu neither scrolls
+       nor takes keyboard focus while the menu is open */
+    document.querySelectorAll("main, footer").forEach(function(el){
+      if ("inert" in el) el.inert = open;
+    });
+    if (open) measureHeader();
+  }
   function closeMenu(refocus){
     if (elMenu.hidden) return;
-    elMenu.hidden = true;
-    elMenuBtn.setAttribute("aria-expanded", "false");
+    setMenu(false);
     if (refocus) elMenuBtn.focus();
   }
   elMenuBtn.addEventListener("click", function(){
-    var open = elMenu.hidden;
-    elMenu.hidden = !open;
-    elMenuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    setMenu(elMenu.hidden);
   });
   elMenu.querySelectorAll("a").forEach(function(link){
     link.addEventListener("click", function(){ closeMenu(false); });
   });
   document.addEventListener("click", function(event){
-    if (!elMenu.hidden && !elMenu.contains(event.target) && !elMenuBtn.contains(event.target)) closeMenu(false);
+    if (elMenu.hidden || elMenu.contains(event.target) ||
+        elMenuBtn.contains(event.target)) return;
+    /* header controls stay usable with the menu open (language
+       switch included); following a header link closes it */
+    var inHeader = event.target.closest && event.target.closest(".nav");
+    if (inHeader && !(event.target.closest && event.target.closest("a"))) return;
+    closeMenu(false);
   });
   document.addEventListener("keydown", function(event){
     if (event.key === "Escape") closeMenu(true);
@@ -3496,8 +3801,8 @@
           if (!rect.width || !rect.height) return;
           var x = (event.clientX - rect.left) / rect.width - 0.5;
           var y = (event.clientY - rect.top) / rect.height - 0.5;
-          el.style.setProperty("--tilt-y", (x * 7).toFixed(2) + "deg");
-          el.style.setProperty("--tilt-x", (y * -7).toFixed(2) + "deg");
+          el.style.setProperty("--tilt-y", (x * 4.5).toFixed(2) + "deg");
+          el.style.setProperty("--tilt-x", (y * -4.5).toFixed(2) + "deg");
         });
         el.addEventListener("pointerleave", function(){
           el.style.removeProperty("--tilt-x");
@@ -3509,6 +3814,8 @@
     document.addEventListener("visibilitychange", function(){
       root.classList.toggle("film-paused", document.hidden);
     });
+    /* entrances start just before a scene reaches the screen,
+       so visible text never flashes in, vanishes and replays */
     var observer = new IntersectionObserver(function(entries){
       entries.forEach(function(entry){
         if (entry.isIntersecting) {
@@ -3516,7 +3823,7 @@
           observer.unobserve(entry.target);
         }
       });
-    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.16 });
+    }, { rootMargin: "0px 0px 15% 0px", threshold: 0.02 });
     var activeObserver = new IntersectionObserver(function(entries){
       entries.forEach(function(entry){
         entry.target.classList.toggle("is-active", entry.isIntersecting);
@@ -3621,14 +3928,14 @@
     collect(scaleSel);
     if (!seen.length) return;
 
-    var distance = window.matchMedia("(max-width: 640px)").matches ? 14 : 28;
+    var distance = window.matchMedia("(max-width: 640px)").matches ? 8 : 20;
     var sideShift = window.matchMedia("(min-width: 881px)").matches;
     var parentCounts = new Map();
     seen.forEach(function(el){
       el.classList.add("reveal");
-      if (el.matches(scaleSel)) el.style.setProperty("--reveal-scale", ".94");
-      if (sideShift && el.matches(leftSel)) el.style.setProperty("--reveal-x", "-18px");
-      if (sideShift && el.matches(rightSel)) el.style.setProperty("--reveal-x", "18px");
+      if (el.matches(scaleSel)) el.style.setProperty("--reveal-scale", ".97");
+      if (sideShift && el.matches(leftSel)) el.style.setProperty("--reveal-x", "-12px");
+      if (sideShift && el.matches(rightSel)) el.style.setProperty("--reveal-x", "12px");
       el.style.setProperty("--reveal-y", distance + "px");
       var parent = el.parentNode;
       var index = parentCounts.get(parent) || 0;
@@ -3685,6 +3992,9 @@
     if (!btn || !meta || !window.fetch) return;
     var current = meta.getAttribute("content");
     if (!/^https?:$/.test(window.location.protocol)) return;
+    /* only the real external site can announce an update:
+       previews and local copies never show the button */
+    if (window.location.hostname !== "tabigat-studio.github.io") return;
     try { if (window.self !== window.top) return; } catch (e) { return; }
     var checking = false;
     function check(){
@@ -3701,7 +4011,14 @@
         return res.text();
       }).then(function(html){
         var m = html.match(/<meta\s+name="site-version"\s+content="([^"]+)"/);
-        if (m && m[1] && m[1] !== current) btn.hidden = false;
+        /* a fallback or error page must never read as an update:
+           only this site's own page, with a well-formed newer
+           version marker, reveals the button */
+        if (m && /^\d{4}-\d{2}-\d{2}-film-\d+$/.test(m[1]) &&
+            m[1] !== current &&
+            html.indexOf("Tabigat Studio — Mystery World") !== -1) {
+          btn.hidden = false;
+        }
       }).catch(function(){ /* offline / preview / error: no button */ })
         .then(function(){ checking = false; if (timer) window.clearTimeout(timer); });
     }
