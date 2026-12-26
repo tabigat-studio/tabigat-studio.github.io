@@ -251,3 +251,72 @@ main:has(#chat:not(.hidden)){max-width:none;padding:0}
 .app-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .app-actions a,.app-actions button{border-radius:999px;padding:9px 14px;text-decoration:none}
 @media(max-width:640px){.app-preview{height:460px}.plugins-list{grid-template-columns:1fr}}
+
+
+/* Tabi 1.5: исправленный интерфейс — чисто, премиально, без налезаний */
+html,body{overflow-x:hidden}
+body{overscroll-behavior-y:none}
+.topbar{min-height:64px}
+.brand-mark,.brand-mark img{flex:none}
+#chat{height:calc(100dvh - 64px)}
+.composer-tools{flex-wrap:wrap;row-gap:7px}
+.tool-btn{min-height:40px;white-space:nowrap}
+.send-btn{flex:none}
+.quick{flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.quick::-webkit-scrollbar{display:none}
+.quick button{flex:none;white-space:nowrap}
+.suggestions{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.suggestions::-webkit-scrollbar{display:none}
+.suggestion{flex:none;white-space:nowrap}
+.msg{overflow-wrap:anywhere}
+.msg img,.msg video{width:100%;height:auto}
+.settings-panel{overscroll-behavior:contain}
+.settings-panel .voice-panel{border-radius:20px}
+.plugin-card{min-height:64px}
+.plugin-card input{flex:none;width:22px;height:22px}
+select{min-height:50px}
+button{min-height:44px}
+.icon-btn{min-height:42px}
+@media(max-width:860px){
+  .topbar{padding:10px 12px;gap:10px}
+  .brand-mark{width:42px;height:42px;border-radius:13px}
+  .brand-mark img{width:37px;height:37px}
+  .brand-text strong{font-size:19px}
+  #chat{height:calc(100dvh - 63px)}
+  .chat-head{gap:9px}
+  .chat-title span{font-size:11.5px}
+  .composer-wrap{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+  #chat-form{border-radius:22px;padding:9px}
+  .composer-note{display:none}
+  .settings-panel{max-height:92dvh;padding:16px;border-radius:24px 24px 18px 18px}
+  .settings-head h2{font-size:23px}
+  .voice-panel{padding:14px}
+  .auth-shell{gap:10px}
+  .hero-logo{width:92px;height:92px}
+  .auth-hero h1{font-size:52px}
+}
+@media(max-width:430px){
+  .userbox span{display:none}
+  .tool-btn{flex:1 1 auto;text-align:center;padding-inline:8px}
+  .send-btn{flex:none;margin-left:0}
+  .composer-tools{display:grid;grid-template-columns:repeat(3,1fr) 46px}
+  .tool-btn:nth-child(4){grid-column:1}
+  .msg{max-width:96%;padding:13px 14px;border-radius:19px}
+  .settings-btn{font-size:13px}
+}
+
+/* Tabi 1.5: удобнее и без лишнего — чистый главный экран */
+.quick{display:none!important}
+.composer-note{display:none!important}
+.hero-note{display:none!important}
+.feature-row{display:none!important}
+.status{font-size:12.5px;opacity:.85}
+.chat-title span{opacity:.85}
+.tool-btn{background:rgba(16,32,74,.82)}
+.suggestions{padding-top:2px}
+@media(max-width:860px){
+  .status{display:none!important}
+  .auth-hero{padding-top:2px}
+  .hero-logo{margin-top:8px}
+  .chat-head{padding-block:9px}
+}

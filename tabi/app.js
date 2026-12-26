@@ -574,7 +574,7 @@ function makeSpeakButton(text) {
 }
 
 
-// ===== Плагины Tabi 1.4: собственные инструменты, без чужих подключений =====
+// ===== Плагины Tabi 1.5: собственные инструменты, без чужих подключений =====
 const PLUGIN_DEFS = [
   ["code", "Код", "Шаблоны, отладка, архитектура и безопасность"],
   ["images", "Картинки", "Собственные кинематографичные сцены: глубина, свет, туман и детали"],
@@ -626,7 +626,7 @@ function renderPlugins() {
   }
 }
 
-// ===== Конструктор сайтов и приложений Tabi 1.4 =====
+// ===== Конструктор сайтов и приложений Tabi 1.5 =====
 // Собирает готовый HTML/CSS/JS прямо в браузере: предпросмотр в чате,
 // скачивание файла и открытие предпросмотра. Внешних моделей нет.
 function escapeHtml(text) {
@@ -1170,7 +1170,7 @@ function addMediaMessage(kind, src, caption, ext) {
 // Собственная процедурная картинка Tabi: рисует сам браузер по описанию,
 // без внешних моделей. Палитра и композиция зависят от слов описания.
 async function requestImage(prompt, options = {}) {
-  // Собственный генератор сцен Tabi 1.4: композиция, слои, стили и детали
+  // Собственный генератор сцен Tabi 1.5: композиция, слои, стили и детали
   // рисуются кодом в браузере по описанию. Это не нейросетевая картинка.
   const rand = seededRandom(hashSeed(prompt + (options.style || "") + (options.format || "")));
   const t = String(prompt).toLowerCase();
@@ -1190,6 +1190,12 @@ async function requestImage(prompt, options = {}) {
     desert: ["#2b1608", "#92400e", "#f59e0b", "#fffbeb", "#fde68a"],
     snow: ["#0b1d33", "#2563eb", "#bae6fd", "#ffffff", "#93c5fd"],
     neon: ["#120024", "#6d28d9", "#ec4899", "#fdf4ff", "#22d3ee"],
+    aurora: ["#020617", "#064e3b", "#34d399", "#ecfdf5", "#a78bfa"],
+    autumn: ["#1c0a00", "#7c2d12", "#f97316", "#fff7ed", "#facc15"],
+    rain: ["#0f172a", "#334155", "#38bdf8", "#f0f9ff", "#94a3b8"],
+    underwater: ["#001a2e", "#065f73", "#22d3ee", "#ecfeff", "#f472b6"],
+    lava: ["#180202", "#7f1d1d", "#f97316", "#fff7ed", "#ef4444"],
+    meadow: ["#052e16", "#166534", "#4ade80", "#fefce8", "#fde68a"],
   };
   let scene = "space";
   if (/лес|природ|дерев|гор|луг|поле/.test(t)) scene = "forest";
@@ -1198,6 +1204,12 @@ async function requestImage(prompt, options = {}) {
   if (/город|улиц|дом|здан|ночной город|мегаполис/.test(t)) scene = "city";
   if (/пустын|песок|дюна/.test(t)) scene = "desert";
   if (/снег|зима|лёд|лед|арктик/.test(t)) scene = "snow";
+  if (/северное сияние|аврора|aurora/.test(t)) scene = "aurora";
+  if (/осень|осенн|листопад/.test(t)) scene = "autumn";
+  if (/дождь|гроза|ливень/.test(t)) scene = "rain";
+  if (/под водой|подводн|коралл|рыбы|океан глубина/.test(t)) scene = "underwater";
+  if (/вулкан|лава|извержение/.test(t)) scene = "lava";
+  if (/луг|цветы|поле цветов|весна/.test(t)) scene = "meadow";
   if (style === "neon") scene = "neon";
   const palette = palettes[scene];
   const canvas = document.createElement("canvas");
@@ -1417,6 +1429,75 @@ async function requestImage(prompt, options = {}) {
       ctx.beginPath(); ctx.ellipse(lx, ly, (12 + rand() * 20) * detail, (5 + rand() * 8) * detail, rand() * 3, 0, Math.PI * 2); ctx.fill();
     }
   }
+
+  // Кормёж генераторов 1.5: живые слои по сцене — сияние, дождь, листья,
+  // пузыри, искры лавы, лепестки и падающие звёзды.
+  if (scene === "aurora") {
+    for (let band = 0; band < 4; band++) {
+      ctx.save(); ctx.globalAlpha = 0.34 - band * 0.06;
+      const grad = ctx.createLinearGradient(0, H * (0.08 + band * 0.07), W, H * (0.34 + band * 0.07));
+      grad.addColorStop(0, "rgba(52,211,153,0)"); grad.addColorStop(0.5, band % 2 ? "#a78bfa" : "#34d399"); grad.addColorStop(1, "rgba(34,211,238,0)");
+      ctx.fillStyle = grad; ctx.beginPath(); ctx.moveTo(0, H * (0.22 + band * 0.06));
+      for (let x = 0; x <= W; x += W / 24) ctx.lineTo(x, H * (0.16 + band * 0.06) + Math.sin(x / W * 6 + band * 1.7 + rand()) * H * 0.045);
+      ctx.lineTo(W, H * (0.42 + band * 0.05)); ctx.lineTo(0, H * (0.42 + band * 0.05)); ctx.closePath(); ctx.fill(); ctx.restore();
+    }
+  }
+  if (scene === "rain") {
+    ctx.strokeStyle = "rgba(186,230,253,0.55)"; ctx.lineCap = "round";
+    for (let i = 0; i < 260 * detail; i++) {
+      const x = rand() * W, y = rand() * H, len = (18 + rand() * 42) * detail;
+      ctx.lineWidth = (0.8 + rand() * 1.6) * detail;
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - len * 0.22, y + len); ctx.stroke();
+    }
+    for (let i = 0; i < 46; i++) {
+      const x = rand() * W, y = horizon + rand() * (H - horizon);
+      ctx.strokeStyle = "rgba(186,230,253,0.35)"; ctx.lineWidth = 1.4 * detail;
+      ctx.beginPath(); ctx.ellipse(x, y, (10 + rand() * 34) * detail, (3 + rand() * 7) * detail, 0, 0, Math.PI * 2); ctx.stroke();
+    }
+  }
+  if (scene === "autumn" || scene === "meadow") {
+    const colors = scene === "autumn" ? ["#f97316","#facc15","#dc2626","#fde68a"] : ["#f9a8d4","#fde68a","#ffffff","#c4b5fd"];
+    for (let i = 0; i < 150 * detail; i++) {
+      ctx.save(); ctx.translate(rand() * W, rand() * H); ctx.rotate(rand() * Math.PI * 2);
+      ctx.fillStyle = colors[i % colors.length]; ctx.globalAlpha = 0.35 + rand() * 0.55;
+      ctx.beginPath(); ctx.ellipse(0, 0, (5 + rand() * 13) * detail, (2.5 + rand() * 6) * detail, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    }
+    ctx.globalAlpha = 1;
+  }
+  if (scene === "underwater") {
+    for (let i = 0; i < 180 * detail; i++) {
+      const x = rand() * W, y = rand() * H, r = (2 + rand() * 14) * detail;
+      ctx.strokeStyle = `rgba(207,250,254,${0.25 + rand() * 0.5})`; ctx.lineWidth = 1.6 * detail;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = "rgba(255,255,255,0.5)"; ctx.beginPath(); ctx.arc(x - r * 0.35, y - r * 0.35, Math.max(1, r * 0.18), 0, Math.PI * 2); ctx.fill();
+    }
+    for (let i = 0; i < 7; i++) {
+      const x = rand() * W, y = H * (0.25 + rand() * 0.5), len = (46 + rand() * 90) * detail;
+      ctx.fillStyle = i % 2 ? "rgba(244,114,182,0.75)" : "rgba(250,204,21,0.75)";
+      ctx.beginPath(); ctx.ellipse(x, y, len / 2, len / 5, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(x - len / 2, y); ctx.lineTo(x - len * 0.78, y - len / 4); ctx.lineTo(x - len * 0.78, y + len / 4); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#082f49"; ctx.beginPath(); ctx.arc(x + len * 0.28, y - len * 0.04, 3.5 * detail, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  if (scene === "lava") {
+    for (let i = 0; i < 220 * detail; i++) {
+      ctx.fillStyle = `rgba(255,${120 + Math.floor(rand() * 110)},40,${0.35 + rand() * 0.6})`;
+      ctx.beginPath(); ctx.arc(rand() * W, horizon * 0.45 + rand() * H * 0.55, (1 + rand() * 4.5) * detail, 0, Math.PI * 2); ctx.fill();
+    }
+    const lavaGlow = ctx.createRadialGradient(W / 2, H, 20, W / 2, H, W * 0.75);
+    lavaGlow.addColorStop(0, "rgba(249,115,22,0.5)"); lavaGlow.addColorStop(1, "rgba(249,115,22,0)");
+    ctx.fillStyle = lavaGlow; ctx.fillRect(0, 0, W, H);
+  }
+  if (scene === "space" || scene === "aurora" || scene === "city") {
+    ctx.strokeStyle = "rgba(255,255,255,0.8)"; ctx.lineCap = "round";
+    for (let i = 0; i < 7; i++) {
+      const x = rand() * W, y = rand() * horizon * 0.5, len = (70 + rand() * 150) * detail;
+      const grad = ctx.createLinearGradient(x, y, x - len, y + len * 0.42);
+      grad.addColorStop(0, "rgba(255,255,255,0.95)"); grad.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.strokeStyle = grad; ctx.lineWidth = (1.6 + rand() * 2) * detail;
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - len, y + len * 0.42); ctx.stroke();
+    }
+  }
   // Тёплый свет справа и холодная тень слева: простая цветокоррекция сцены.
   const grade = ctx.createLinearGradient(0, 0, W, H);
   grade.addColorStop(0, "rgba(14,80,140,0.16)");
@@ -1490,6 +1571,9 @@ const MUSIC_MOODS = {
   epic: { label: "эпичная", root: 50, scale: [0, 2, 3, 7, 8], chords: [[0, 3, 7], [8, 12, 15], [10, 14, 17], [7, 10, 14]], wave: "sawtooth", drums: 1, bright: 4200 },
   sad: { label: "грустная", root: 55, scale: [0, 2, 3, 7, 10], chords: [[0, 3, 7], [5, 8, 12], [8, 12, 15], [10, 14, 17]], wave: "triangle", drums: 0.35, bright: 2400 },
   electronic: { label: "электронная", root: 53, scale: [0, 3, 5, 7, 10], chords: [[0, 3, 7], [0, 3, 7], [8, 12, 15], [10, 14, 17]], wave: "square", drums: 1, bright: 6500 },
+  lofi: { label: "лоу-фай", root: 55, scale: [0, 2, 3, 7, 9], chords: [[0, 3, 7, 10], [5, 8, 12, 15], [8, 12, 15, 19], [3, 7, 10, 14]], wave: "sine", drums: 0.45, bright: 2200 },
+  cinematic: { label: "кинематографичная", root: 48, scale: [0, 2, 3, 7, 8], chords: [[0, 3, 7], [8, 12, 15], [5, 8, 12], [10, 14, 17]], wave: "triangle", drums: 0.65, bright: 3600 },
+  game: { label: "игровая", root: 62, scale: [0, 2, 4, 7, 9], chords: [[0, 4, 7], [9, 12, 16], [5, 9, 12], [7, 11, 14]], wave: "square", drums: 0.9, bright: 7000 },
 };
 function midiFreq(midi) { return 440 * Math.pow(2, (midi - 69) / 12); }
 async function composeMusic({ prompt = "", mood = "happy", tempo = 104, duration = 24 }) {
@@ -1638,6 +1722,14 @@ async function composeMusic({ prompt = "", mood = "happy", tempo = 104, duration
     }
     if (part === "chorus" && b % 4 === 2) noise(barStart, 0.55, 0.055 * cfg.drums, 6200);
 
+    // Кормёж музыки 1.5: струнные волны, колокольчики и живой свинг.
+    if (part === "chorus" || part === "verse") {
+      for (let i = 0; i < 4; i += 1) {
+        const swing = i % 2 ? beat * 0.045 : 0;
+        tone(cfg.root + chord[i % chord.length] + 12, barStart + i * beat + swing, beat * 1.05, "sawtooth", 0.012 * level, 1500, i % 2 ? 0.58 : -0.58, i % 2 ? 6 : -6);
+        if (rand() > 0.35) tone(cfg.root + 36 + cfg.scale[Math.floor(rand() * cfg.scale.length)], barStart + i * beat + beat * 0.75 + swing, beat * 0.5, "sine", 0.016 * level, 9000, i % 2 ? -0.66 : 0.66);
+      }
+    }
     // Ритм: бочка, малый барабан, хэты.
     for (let i = 0; i < 4; i += 1) {
       kick(barStart + i * beat, 0.34 * cfg.drums * level);
@@ -1942,7 +2034,7 @@ async function assembleVideo(frames, prompt, mood, withMusic, videoFormat = "lan
   const grainTile = makeFilmGrain(rand);
   const grainPattern = ctx.createPattern(grainTile, "repeat");
   // Три глубины частиц: дальние мелкие и медленные, ближние крупнее и быстрее.
-  const particles = Array.from({ length: 130 }, (_, i) => {
+  const particles = Array.from({ length: 190 }, (_, i) => {
     const depth = i % 3;
     return {
       x: rand(), y: rand(), depth,
@@ -1952,7 +2044,7 @@ async function assembleVideo(frames, prompt, mood, withMusic, videoFormat = "lan
       o: 0.16 + depth * 0.16 + rand() * 0.42,
     };
   });
-  const fogBands = Array.from({ length: 6 }, (_, i) => ({
+  const fogBands = Array.from({ length: 8 }, (_, i) => ({
     y: 0.48 + i * 0.085, speed: (i % 2 ? -1 : 1) * (0.006 + i * 0.0025),
     alpha: 0.05 + i * 0.018, phase: rand() * Math.PI * 2,
   }));
@@ -2270,9 +2362,9 @@ $("memory-form").onsubmit = async (event) => {
 (async () => {
   try {
     const health = await api("/api/health");
-    $("status").textContent = health.model_label || "Собственный мозг Tabi 1.4";
+    $("status").textContent = health.model_label || "Собственный мозг Tabi 1.5";
     const modelLabel = $("model-label");
-    if (modelLabel) modelLabel.textContent = health.model_label || "Собственный мозг Tabi 1.4 · без внешних ИИ-моделей";
+    if (modelLabel) modelLabel.textContent = health.model_label || "Собственный мозг Tabi 1.5 · без внешних ИИ-моделей";
     const data = await api("/api/me");
     await showChat(data.user);
   } catch {
