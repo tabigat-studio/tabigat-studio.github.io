@@ -1,0 +1,11 @@
+{
+  "name": "Tabi Calories — калории с Таби",
+  "short_name": "Tabi Calories",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#071426",
+  "theme_color": "#071426",
+  "lang": "ru",
+  "icons": [{ "src": "tabi-logo.webp", "sizes": "512x512", "type": "image/webp", "purpose": "any" }]
+}

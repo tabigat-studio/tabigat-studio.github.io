@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tabi Calories — калории с Таби</title>
+<meta name="description" content="Tabi Calories: отдельное приложение Tabigat Studio. Таби считает еду по словам и по фото, ведёт дневник, цель и БЖУ.">
+<link rel="icon" href="tabi-logo.webp">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <img src="tabi-logo.webp" alt="Tabi" class="logo">
+  <div><h1>Tabi Calories</h1><p>Калории с Таби · Tabigat Studio</p></div>
+  <button id="logout" class="ghost hidden">Выйти</button>
+</header>
+
+<main>
+  <section id="auth" class="card">
+    <h2 id="authTitle">Вход</h2>
+    <p class="muted">Отдельное приложение: дневник питания, цель, БЖУ и неделя. Таби внутри считает еду по словам и по фото.</p>
+    <label id="nameRow" class="hidden">Имя<input id="name" autocomplete="name" placeholder="Как тебя зовут"></label>
+    <label>Почта<input id="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+    <label>Пароль<input id="password" type="password" autocomplete="current-password" placeholder="Минимум 10 символов"></label>
+    <p id="authError" class="error"></p>
+    <button id="authBtn" class="primary">Войти</button>
+    <button id="authSwitch" class="ghost">Нет аккаунта? Зарегистрироваться</button>
+  </section>
+
+  <section id="app" class="hidden">
+    <div class="card hero">
+      <div class="ringWrap">
+        <svg viewBox="0 0 120 120" class="ring"><circle cx="60" cy="60" r="52" class="ringBg"/><circle id="ringFg" cx="60" cy="60" r="52" class="ringFg"/></svg>
+        <div class="ringText"><strong id="kcalLeft">2000</strong><span>ккал осталось</span></div>
+      </div>
+      <div class="heroSide">
+        <p><strong id="kcalEaten">0</strong> съедено из <button id="goalBtn" class="linkBtn">2000</button> ккал</p>
+        <div class="macros">
+          <span>Белки <strong id="mProtein">0 г</strong></span>
+          <span>Жиры <strong id="mFat">0 г</strong></span>
+          <span>Углеводы <strong id="mCarbs">0 г</strong></span>
+        </div>
+        <label class="dateRow">День<input id="date" type="date"></label>
+      </div>
+    </div>
+
+    <div class="card tabiCard">
+      <img src="tabi-logo.webp" alt="" class="logo small">
+      <div>
+        <h2>Таби, посчитай еду</h2>
+        <p class="muted">Расскажи словами или пришли фото тарелки. Таби узнает блюдо и ингредиенты, оценит порцию и спросит про граммы.</p>
+        <div class="row">
+          <button id="addWords" class="primary">Словами</button>
+          <button id="addPhoto" class="primary alt">По фото</button>
+          <button id="addManual" class="ghost">Вручную</button>
+        </div>
+        <div class="examples">
+          <button data-example="пельмени со сметаной">Пельмени со сметаной</button>
+          <button data-example="пицца">Пицца</button>
+          <button data-example="тарелка борща и два куска чёрного хлеба">Борщ и хлеб</button>
+          <button data-example="курица с рисом">Курица с рисом</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="frequent" class="card hidden"><h2>Частые блюда</h2><div id="frequentList" class="chips"></div></div>
+
+    <div class="card"><h2>Неделя</h2><div id="week" class="week"></div></div>
+    <div id="meals"></div>
+    <p class="muted center">Подсчёт приблизительный: размер порции по словам и фото точно не измерить. Ответ про граммы делает его точнее.</p>
+  </section>
+</main>
+
+<div id="sheet" class="sheet hidden" role="dialog" aria-modal="true">
+  <div class="sheetCard">
+    <button id="sheetClose" class="ghost close">✕</button>
+    <h2 id="sheetTitle">Таби считает еду</h2>
+    <div id="wordsBox">
+      <label>Что съел?<textarea id="foodText" rows="3" placeholder="Например: 15 пельменей со сметаной"></textarea></label>
+      <button id="estimateBtn" class="primary">Таби, считай</button>
+    </div>
+    <div id="photoBox" class="hidden">
+      <p class="muted">Сфотографируй еду — Таби посчитает сам.</p>
+      <label class="primary fileBtn">Фото еды<input id="photoInput" type="file" accept="image/*" capture="environment" hidden></label>
+      <img id="photoPreview" class="preview hidden" alt="Фото еды">
+    </div>
+    <p id="tabiNote" class="note hidden"></p>
+    <div id="portionBox" class="hidden">
+      <p><strong>А сколько примерно съел? Какая порция по весу?</strong></p>
+      <div id="portionOptions" class="chips"></div>
+      <label>Свои граммы<input id="grams" type="number" min="1" max="5000" inputmode="numeric"></label>
+    </div>
+    <div id="resultBox" class="hidden">
+      <label>Название<input id="rTitle"></label>
+      <label>Приём пищи<select id="rMeal">
+        <option value="breakfast">Завтрак</option><option value="lunch">Обед</option>
+        <option value="dinner">Ужин</option><option value="snack">Перекус</option></select></label>
+      <div class="grid">
+        <label>Ккал<input id="rKcal" type="number" min="0" inputmode="numeric"></label>
+        <label>Белки, г<input id="rProtein" type="number" min="0" step="0.1" inputmode="decimal"></label>
+        <label>Жиры, г<input id="rFat" type="number" min="0" step="0.1" inputmode="decimal"></label>
+        <label>Углеводы, г<input id="rCarbs" type="number" min="0" step="0.1" inputmode="decimal"></label>
+      </div>
+      <p id="sheetError" class="error"></p>
+      <button id="saveBtn" class="primary">Сохранить в дневник</button>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
