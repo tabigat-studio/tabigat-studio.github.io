@@ -5,63 +5,92 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Калории с Таби — Tabi Calories</title>
 <meta name="description" content="Калории с Таби (Tabi Calories): Таби считает еду по словам и по фото, узнаёт блюдо по ингредиентам, спрашивает про граммы и ведёт дневник.">
+<meta name="theme-color" content="#edf3ea">
 <link rel="icon" href="tabi-logo.webp">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top">
-  <img src="tabi-logo.webp" alt="Таби" class="logo">
-  <div class="brand"><h1>Калории с Таби</h1><p>Tabi Calories · Tabigat Studio</p></div>
-  <button id="loginBtn" class="pillBtn">Войти</button>
-  <button id="logout" class="pillBtn hidden">Выйти</button>
-</header>
-
 <main>
-  <section class="card tabiHero">
-    <img src="tabi-logo.webp" alt="" class="tabiFace">
-    <div class="bubble">
-      <p class="hello" id="hello">Привет! Я Таби.</p>
-      <p>Расскажи, что съел, или пришли фото тарелки — я узнаю блюдо по ингредиентам, посчитаю калории и БЖУ и спрошу, сколько примерно грамм.</p>
-      <button id="tabiCount" class="primary big">Таби, посчитай еду</button>
-      <div class="examples">
-        <button data-example="пельмени со сметаной">Пельмени со сметаной</button>
-        <button data-example="пицца">Пицца</button>
-        <button data-example="тарелка борща и два куска чёрного хлеба">Борщ и хлеб</button>
-        <button data-example="курица с рисом">Курица с рисом</button>
+  <header class="dateNav">
+    <button id="prevDay" class="roundBtn" aria-label="Предыдущий день"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+    <button id="dateCenter" class="dateCenter" aria-label="Выбрать день">
+      <span id="dateTitle" class="dateTitle">Сегодня</span>
+      <span id="dateSub" class="dateSub"></span>
+    </button>
+    <input id="date" type="date" class="hiddenDate" aria-hidden="true" tabindex="-1">
+    <button id="nextDay" class="roundBtn" aria-label="Следующий день"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  </header>
+
+  <section class="card tabiCard" aria-label="Таби, помощник по калориям">
+    <img src="tabi-logo.webp" alt="Таби" class="tabiFace">
+    <div class="tabiSide">
+      <div class="tabiHead">
+        <h2 class="fontDisplay">Таби</h2>
+        <span class="badge">помощник Tabigat Studio</span>
+        <button id="loginBtn" class="authPill">Войти</button>
+        <button id="logout" class="authPill hidden">Выйти</button>
+      </div>
+      <div class="bubble"><p id="hello">Привет! Я Таби, я тут всё считаю. Сфотографируй любую еду — узнаю блюдо, а если названия не знаю, посчитаю по ингредиентам. Потом спрошу, сколько примерно грамм ты съел.</p></div>
+      <div class="tabiBtns">
+        <button id="tabiPhotoBtn" class="pill primary"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>По фото</button>
+        <button id="tabiWordsBtn" class="pill soft"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Словами</button>
       </div>
     </div>
   </section>
 
-  <section class="card hero">
-    <div class="ringWrap">
-      <svg viewBox="0 0 120 120" class="ring"><circle cx="60" cy="60" r="52" class="ringBg"/><circle id="ringFg" cx="60" cy="60" r="52" class="ringFg"/></svg>
-      <div class="ringText"><strong id="kcalLeft">2000</strong><span>ккал осталось</span></div>
+  <section class="card kcalCard" aria-label="Калории за день">
+    <div class="kcalTop">
+      <div class="ringWrap">
+        <svg viewBox="0 0 132 132" class="ring"><circle cx="66" cy="66" r="52" class="ringBg"/><circle id="ringFg" cx="66" cy="66" r="52" class="ringFg"/></svg>
+        <div class="ringText">
+          <svg id="flame" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+          <strong id="ringPct" class="fontDisplay">0%</strong>
+        </div>
+      </div>
+      <div class="kcalSide">
+        <p id="leftLabel" class="leftLabel">Осталось на день</p>
+        <p class="leftNum"><span id="kcalLeft" class="fontDisplay">2 000</span><span class="leftUnit">ккал</span></p>
+        <p class="eatenLine">Съедено <span id="kcalEaten">0</span> из <span id="goalNum">2 000</span> ккал</p>
+        <button id="goalBtn" class="goalPill"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><span id="goalText">Цель: 2 000 ккал</span></button>
+      </div>
     </div>
-    <div class="heroSide">
-      <p class="eatenLine"><strong id="kcalEaten">0</strong> съедено из <button id="goalBtn" class="linkBtn">2000</button> ккал</p>
-      <div class="macro"><span>Белки</span><div class="track"><i id="barProtein"></i></div><strong id="mProtein">0 г</strong></div>
-      <div class="macro"><span>Жиры</span><div class="track"><i id="barFat"></i></div><strong id="mFat">0 г</strong></div>
-      <div class="macro"><span>Углеводы</span><div class="track"><i id="barCarbs"></i></div><strong id="mCarbs">0 г</strong></div>
-      <label class="dateRow">День<input id="date" type="date"></label>
+    <div class="macros">
+      <div class="macro"><div class="macroRow"><span class="macroName protein">Белки</span><strong id="mProtein">0 г</strong></div><div class="track"><i id="barProtein" class="proteinBg"></i></div></div>
+      <div class="macro"><div class="macroRow"><span class="macroName fat">Жиры</span><strong id="mFat">0 г</strong></div><div class="track"><i id="barFat" class="fatBg"></i></div></div>
+      <div class="macro"><div class="macroRow"><span class="macroName carbs">Углеводы</span><strong id="mCarbs">0 г</strong></div><div class="track"><i id="barCarbs" class="carbsBg"></i></div></div>
     </div>
   </section>
 
-  <p id="guestNote" class="guestNote hidden">Это твой дневник. Войди или зарегистрируйся — и Таби сохранит еду, цель и неделю именно для тебя.</p>
+  <section class="card weekCard">
+    <div class="weekHead"><h2 class="fontDisplay">Неделя</h2><span id="weekGoal" class="weekGoal">цель 2 000 ккал</span></div>
+    <div class="weekChart">
+      <div id="weekGoalLine" class="weekGoalLine"></div>
+      <div id="week" class="week"></div>
+    </div>
+  </section>
 
-  <div id="frequent" class="card hidden"><h2>Частые блюда</h2><div id="frequentList" class="chips"></div></div>
-  <div class="card"><h2>Неделя</h2><div id="week" class="week"></div></div>
+  <section id="frequent" class="frequent hidden">
+    <h2 class="fontDisplay">Частые блюда</h2>
+    <p class="frequentHint">Нажми, чтобы добавить ещё раз в этот день</p>
+    <div id="frequentList" class="chips"></div>
+  </section>
+
   <div id="meals"></div>
-  <p class="muted center">Подсчёт приблизительный: размер порции по словам и фото точно не измерить. Ответ про граммы делает его точнее.</p>
+
+  <p id="emptyFooter" class="emptyFooter">В этот день ещё ничего не записано.<br>Нажми «По фото» и сфотографируй любую еду — Таби узнает блюдо или посчитает по ингредиентам.<br>Потом он спросит, сколько примерно грамм ты съел, и назовёт калории.</p>
 </main>
 
-<button id="fab" class="fab" aria-label="Таби, посчитай еду">+</button>
+<div class="fabWrap">
+  <button id="fab" class="fab" aria-label="Добавить еду: Таби посчитает калории"><img src="tabi-logo.webp" alt="" class="fabAvatar"><span class="fontDisplay">Таби, посчитай еду</span></button>
+</div>
 
 <div id="authSheet" class="sheet hidden" role="dialog" aria-modal="true">
-  <div class="sheetCard authCard">
-    <button id="authClose" class="ghost close">✕</button>
-    <img src="tabi-logo.webp" alt="" class="logo">
-    <h2 id="authTitle">Вход</h2>
+  <div class="sheetCard">
+    <div class="sheetHead"><h2 id="authTitle" class="fontDisplay">Вход</h2><button id="authClose" class="closeBtn" aria-label="Закрыть"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
     <p class="muted">Аккаунт нужен, чтобы дневник, цель и неделя сохранялись именно для тебя.</p>
     <label id="nameRow" class="hidden">Имя<input id="name" autocomplete="name" placeholder="Как тебя зовут"></label>
     <label>Почта<input id="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
@@ -74,8 +103,7 @@
 
 <div id="sheet" class="sheet hidden" role="dialog" aria-modal="true">
   <div class="sheetCard">
-    <button id="sheetClose" class="ghost close">✕</button>
-    <div class="sheetHead"><img src="tabi-logo.webp" alt="" class="logo small"><h2 id="sheetTitle">Таби считает еду</h2></div>
+    <div class="sheetHead"><h2 id="sheetTitle" class="fontDisplay">Таби считает калории</h2><button id="sheetClose" class="closeBtn" aria-label="Закрыть"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
     <div class="tabs">
       <button id="tabWords" class="tab">Словами</button>
       <button id="tabPhoto" class="tab">По фото</button>
@@ -91,7 +119,7 @@
       <img id="photoPreview" class="preview hidden" alt="Фото еды">
     </div>
     <div id="tabiBubble" class="tabiBubble hidden">
-      <img src="tabi-logo.webp" alt="" class="logo small">
+      <img src="tabi-logo.webp" alt="" class="logoSmall">
       <div><p id="tabiNote"></p><div id="ingredientChips" class="chips"></div><p id="per100" class="per100"></p></div>
     </div>
     <div id="portionBox" class="hidden">

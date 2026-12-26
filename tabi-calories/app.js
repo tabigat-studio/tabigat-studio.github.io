@@ -1,13 +1,21 @@
 "use strict";
-// Калории с Таби (Tabi Calories): главный экран как в приложении «Калории с Таби» —
-// карточка Таби, кольцо калорий, дневник. Аккаунт нужен для сохранения.
-// На GitHub Pages API живёт на Worker, иначе тот же адрес.
+// Калории с Таби (Tabi Calories): дизайн как в приложении «Калории с Таби» —
+// дата, карточка Таби, кольцо калорий, неделя, приёмы пищи, плавающая кнопка.
+// Аккаунт нужен для сохранения. На GitHub Pages API живёт на Worker.
 const API = location.hostname === "tabigat-studio.github.io"
   ? "https://tabi-calories.mrmalyuskinyt.workers.dev" : "";
 const $ = (id) => document.getElementById(id);
 const MEAL_NAMES = { breakfast: "Завтрак", lunch: "Обед", dinner: "Ужин", snack: "Перекус" };
-const MEAL_COLORS = { breakfast: "#ffb03d", lunch: "#22a06b", dinner: "#4da3ff", snack: "#ff8a3d" };
-let mode = "login", estimate = null, estimateSource = "words", dayData = null, user = null;
+const svg = (paths) => `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
+const MEAL_ICONS = {
+  breakfast: svg('<path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/>'),
+  lunch: svg('<path d="M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9Z"/><path d="M7 12a5 5 0 0 1 5-5"/><path d="M21.542 12H2.459"/><path d="M12 3v2"/><path d="m4.9 4.9 1.4 1.4"/><path d="m19.1 4.9-1.4 1.4"/>'),
+  dinner: svg('<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/><path d="M20 3v4"/><path d="M22 5h-4"/>'),
+  snack: svg('<path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z"/><path d="M10 2c1 .5 2 2 2 5"/>'),
+};
+const PLUS = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+const SANDWICH = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.2 15.9 9.7-9.7c.4-.4 1-.4 1.4 0l5.6 5.6c.4.4.4 1 0 1.4l-9.7 9.7c-.4.4-1 .4-1.4 0l-5.6-5.6c-.4-.4-.4-1 0-1.4Z"/><path d="m6.1 17.3 9.7-9.7"/><path d="m3.5 19.9 1.4-1.4"/></svg>';
+let mode = "login", estimate = null, estimateSource = "words", dayData = null, user = null, presetMeal = null;
 
 async function api(path, options = {}) {
   const res = await fetch(API + path, { credentials: "include", headers: { "content-type": "application/json" }, ...options });
@@ -15,11 +23,36 @@ async function api(path, options = {}) {
   if (!res.ok) throw new Error(data.error || ("Ошибка " + res.status));
   return data;
 }
-const todayLocal = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+const fmt = (n) => Math.round(n).toLocaleString("ru-RU");
+const keyOf = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const todayLocal = () => keyOf(new Date());
 function guessMeal() { const h = new Date().getHours(); return h < 11 ? "breakfast" : h < 16 ? "lunch" : h < 22 ? "dinner" : "snack"; }
+
+function renderDateHead() {
+  const key = $("date").value || todayLocal();
+  const d = new Date(key + "T12:00:00");
+  const today = todayLocal();
+  const yesterday = keyOf(new Date(Date.now() - 86400000));
+  $("dateTitle").textContent = key === today ? "Сегодня" : key === yesterday ? "Вчера"
+    : new Intl.DateTimeFormat("ru-RU", { weekday: "short", day: "numeric", month: "long" }).format(d);
+  $("dateSub").textContent = new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long", year: "numeric" }).format(d);
+  $("nextDay").disabled = key >= today;
+}
+function shiftDay(delta) {
+  const d = new Date(($("date").value || todayLocal()) + "T12:00:00");
+  d.setDate(d.getDate() + delta);
+  if (keyOf(d) > todayLocal()) return;
+  $("date").value = keyOf(d); renderDateHead();
+  if (user) loadDay(); else renderDay({ date: keyOf(d), goal: 2000, entries: [], week: [], frequent: [] });
+}
+$("prevDay").onclick = () => shiftDay(-1);
+$("nextDay").onclick = () => shiftDay(1);
+$("dateCenter").onclick = () => { const el = $("date"); if (el.showPicker) el.showPicker(); else el.focus(); };
+$("date").onchange = () => { renderDateHead(); if (user) loadDay(); };
 
 async function init() {
   $("date").value = todayLocal();
+  renderDateHead();
   renderDay({ date: todayLocal(), goal: 2000, entries: [], week: [], frequent: [] });
   try { const me = await api("/api/me"); setUser(me.user); await loadDay(); }
   catch { setUser(null); }
@@ -29,8 +62,6 @@ function setUser(u) {
   user = u;
   $("loginBtn").classList.toggle("hidden", Boolean(u));
   $("logout").classList.toggle("hidden", !u);
-  $("guestNote").classList.toggle("hidden", Boolean(u));
-  $("hello").textContent = u ? `Привет, ${u.display_name || "друг"}! Я Таби.` : "Привет! Я Таби.";
 }
 function openAuth() { $("authSheet").classList.remove("hidden"); $("authError").textContent = ""; }
 function closeAuth() { $("authSheet").classList.add("hidden"); }
@@ -60,10 +91,9 @@ $("logout").onclick = async () => {
   setUser(null);
   renderDay({ date: $("date").value || todayLocal(), goal: 2000, entries: [], week: [], frequent: [] });
 };
-$("date").onchange = () => { if (user) loadDay(); };
 $("goalBtn").onclick = async () => {
   if (!requireAuth()) return;
-  const v = prompt("Дневная цель, ккал", dayData?.goal || 2000); if (!v) return;
+  const v = prompt("Цель на день, ккал", dayData?.goal || 2000); if (!v) return;
   try { await api("/api/goal", { method: "POST", body: JSON.stringify({ daily_kcal: Number(v) }) }); await loadDay(); }
   catch (e) { alert(e.message); }
 };
@@ -71,56 +101,103 @@ $("goalBtn").onclick = async () => {
 async function loadDay() {
   renderDay(await api("/api/day?date=" + encodeURIComponent($("date").value || todayLocal())));
 }
+function bubbleText(data, eaten) {
+  const left = data.goal - eaten;
+  if (!data.entries.length) return data.date === todayLocal()
+    ? "Привет! Я Таби, я тут всё считаю. Сфотографируй любую еду — узнаю блюдо, а если названия не знаю, посчитаю по ингредиентам. Потом спрошу, сколько примерно грамм ты съел."
+    : "В этот день пока пусто. Если что-то ел — покажи фото или расскажи мне, я посчитаю и запишу.";
+  if (left > data.goal * 0.5) return `Хороший темп! Осталось ещё ${fmt(left)} ккал. Съел что-нибудь ещё? Расскажи — посчитаю.`;
+  if (left > 0) return `Почти у цели: осталось ${fmt(left)} ккал. Лёгкий перекус ещё поместится — я проверю.`;
+  if (left === 0) return "Ровно в цель! Отличная работа, я всё посчитал честно.";
+  return `Сегодня на ${fmt(-left)} ккал сверх цели — ничего страшного, завтра новый день.`;
+}
 function renderDay(data) {
   dayData = data;
   const eaten = data.entries.reduce((s, e) => s + e.kcal, 0);
   const sum = (k) => Math.round(data.entries.reduce((s, e) => s + e[k], 0) * 10) / 10;
-  $("kcalEaten").textContent = eaten;
-  $("kcalLeft").textContent = Math.max(0, data.goal - eaten);
-  $("goalBtn").textContent = data.goal;
+  const left = data.goal - eaten;
+  $("hello").textContent = bubbleText(data, eaten);
+  $("leftLabel").textContent = left >= 0 ? "Осталось на день" : "Сверх цели";
+  $("kcalLeft").textContent = fmt(Math.abs(left));
+  $("kcalEaten").textContent = fmt(eaten);
+  $("goalNum").textContent = fmt(data.goal);
+  $("goalText").textContent = `Цель: ${fmt(data.goal)} ккал`;
+  $("weekGoal").textContent = `цель ${fmt(data.goal)} ккал`;
   const p = sum("protein"), f = sum("fat"), c = sum("carbs");
   $("mProtein").textContent = p + " г"; $("mFat").textContent = f + " г"; $("mCarbs").textContent = c + " г";
-  // Примерные ориентиры БЖУ от цели: 30% / 30% / 40% калорий.
-  $("barProtein").style.width = Math.min(100, p * 4 / (data.goal * 0.3) * 100) + "%";
-  $("barFat").style.width = Math.min(100, f * 9 / (data.goal * 0.3) * 100) + "%";
-  $("barCarbs").style.width = Math.min(100, c * 4 / (data.goal * 0.4) * 100) + "%";
+  const macroKcal = p * 4 + f * 9 + c * 4;
+  $("barProtein").style.width = (macroKcal ? p * 4 / macroKcal * 100 : 0) + "%";
+  $("barFat").style.width = (macroKcal ? f * 9 / macroKcal * 100 : 0) + "%";
+  $("barCarbs").style.width = (macroKcal ? c * 4 / macroKcal * 100 : 0) + "%";
   const frac = Math.min(1, data.goal ? eaten / data.goal : 0);
   $("ringFg").style.strokeDashoffset = String(326.7 * (1 - frac));
-  $("ringFg").style.stroke = eaten > data.goal ? "#ff8a3d" : "#22a06b";
+  const over = eaten > data.goal;
+  $("ringFg").style.stroke = over ? "var(--fat)" : "var(--accent)";
+  $("flame").style.color = over ? "var(--fat)" : "var(--accent)";
+  $("ringPct").textContent = Math.round(data.goal ? eaten / data.goal * 100 : 0) + "%";
+
   const byDate = Object.fromEntries(data.week.map((w) => [w.entry_date, w.kcal]));
   const names = ["вс", "пн", "вт", "ср", "чт", "пт", "сб"];
-  let weekHtml = "";
+  const days = [];
   for (let i = 6; i >= 0; i--) {
     const d = new Date(data.date + "T12:00:00"); d.setDate(d.getDate() - i);
-    const key = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-    const kcal = byDate[key] || 0, h = Math.max(4, Math.min(84, kcal / Math.max(data.goal, 1) * 84));
-    weekHtml += `<div class="day"><span>${kcal || ""}</span><div class="bar${kcal > data.goal ? " over" : ""}" style="height:88px"><i style="height:${h}px"></i></div><span>${names[d.getDay()]}</span></div>`;
+    days.push({ d, key: keyOf(d), kcal: byDate[keyOf(d)] || 0 });
   }
-  $("week").innerHTML = weekHtml;
+  const scale = Math.max(data.goal, ...days.map((x) => x.kcal), 1) * 1.1;
+  $("weekGoalLine").style.top = (23 + 96 * (1 - data.goal / scale)) + "px";
+  $("week").innerHTML = "";
+  for (const { d, key, kcal } of days) {
+    const b = document.createElement("button");
+    b.className = "day" + (key === data.date ? " sel" : "");
+    const h = Math.max(3, kcal / scale * 100);
+    b.innerHTML = `<span class="dayVal">${kcal ? fmt(kcal) : "—"}</span>
+      <span class="barZone"><span class="bar${kcal > data.goal ? " over" : ""}" style="height:${h}%"></span></span>
+      <span class="dayName">${names[d.getDay()]}</span>`;
+    b.onclick = () => { $("date").value = key; renderDateHead(); if (user) loadDay(); };
+    $("week").appendChild(b);
+  }
+
   $("frequent").classList.toggle("hidden", !data.frequent.length);
   $("frequentList").innerHTML = "";
   for (const fr of data.frequent) {
     const b = document.createElement("button");
-    b.textContent = `${fr.title} · ${fr.kcal} ккал`;
+    b.innerHTML = `${PLUS}<span></span><span class="dim">${fmt(fr.kcal)} ккал</span>`;
+    b.querySelector("span").textContent = fr.title;
     b.onclick = async () => { if (requireAuth()) await saveEntry({ ...fr, meal: guessMeal(), source: "frequent" }); };
     $("frequentList").appendChild(b);
   }
+
   $("meals").innerHTML = "";
   for (const meal of Object.keys(MEAL_NAMES)) {
     const list = data.entries.filter((e) => e.meal === meal);
-    const card = document.createElement("div"); card.className = "card meal";
-    card.innerHTML = `<h3><span class="dot" style="background:${MEAL_COLORS[meal]}"></span>${MEAL_NAMES[meal]}<span class="sum">${list.reduce((s, e) => s + e.kcal, 0)} ккал</span></h3>`;
-    if (!list.length) card.innerHTML += `<p class="muted">Пока пусто</p>`;
-    for (const e of list) {
-      const row = document.createElement("div"); row.className = "entry";
-      row.innerHTML = `<div class="grow"><strong></strong><small>${e.grams ? e.grams + " г · " : ""}Б ${e.protein} · Ж ${e.fat} · У ${e.carbs}</small></div><strong>${e.kcal} ккал</strong>`;
-      row.querySelector("strong").textContent = e.title;
-      const del = document.createElement("button"); del.className = "ghost del"; del.textContent = "Удалить";
-      del.onclick = async () => { await api("/api/entries/" + e.id, { method: "DELETE" }); await loadDay(); };
-      row.appendChild(del); card.appendChild(row);
+    const total = list.reduce((s, e) => s + e.kcal, 0);
+    const sec = document.createElement("section"); sec.className = "meal";
+    sec.innerHTML = `<div class="mealHead">
+        <h2 class="fontDisplay"><span class="mealIcon">${MEAL_ICONS[meal]}</span>${MEAL_NAMES[meal]}</h2>
+        <div class="mealRight">${total > 0 ? `<span class="mealSum">${fmt(total)} ккал</span>` : ""}
+        <button class="addBtn" aria-label="Добавить: ${MEAL_NAMES[meal].toLowerCase()}">${PLUS}</button></div>
+      </div>`;
+    sec.querySelector(".addBtn").onclick = () => { presetMeal = meal; openSheet("words"); };
+    if (!list.length) {
+      const pEl = document.createElement("p"); pEl.className = "mealEmpty"; pEl.textContent = "Пока пусто";
+      sec.appendChild(pEl);
+    } else {
+      const ul = document.createElement("ul"); ul.className = "entryList";
+      for (const e of list) {
+        const li = document.createElement("li"); li.className = "entry";
+        li.innerHTML = `<span class="entryThumb">${SANDWICH}</span>
+          <div class="entryMain"><strong></strong><small>${e.grams ? e.grams + " г · " : ""}Б ${e.protein} г · Ж ${e.fat} г · У ${e.carbs} г</small></div>
+          <div class="entryKcal"><strong>${fmt(e.kcal)}</strong><small>ккал</small></div>`;
+        li.querySelector(".entryMain strong").textContent = e.title;
+        const del = document.createElement("button"); del.className = "del"; del.textContent = "Удалить";
+        del.onclick = async () => { await api("/api/entries/" + e.id, { method: "DELETE" }); await loadDay(); };
+        li.appendChild(del); ul.appendChild(li);
+      }
+      sec.appendChild(ul);
     }
-    $("meals").appendChild(card);
+    $("meals").appendChild(sec);
   }
+  $("emptyFooter").classList.toggle("hidden", data.entries.length > 0);
 }
 
 function openSheet(kind, presetText) {
@@ -135,16 +212,16 @@ function openSheet(kind, presetText) {
   $("resultBox").classList.toggle("hidden", kind !== "manual");
   $("sheetError").textContent = "";
   if (presetText) $("foodText").value = presetText;
-  if (kind === "manual") { $("rTitle").value = ""; $("rMeal").value = guessMeal(); for (const id of ["rKcal", "rProtein", "rFat", "rCarbs"]) $(id).value = ""; $("grams").value = ""; }
+  if (kind === "manual") { $("rTitle").value = ""; $("rMeal").value = presetMeal || guessMeal(); for (const id of ["rKcal", "rProtein", "rFat", "rCarbs"]) $(id).value = ""; $("grams").value = ""; }
 }
 $("sheetClose").onclick = () => $("sheet").classList.add("hidden");
 $("sheet").addEventListener("click", (e) => { if (e.target === $("sheet")) $("sheet").classList.add("hidden"); });
-$("tabiCount").onclick = () => openSheet("words");
-$("fab").onclick = () => openSheet("words");
+$("tabiPhotoBtn").onclick = () => { presetMeal = null; openSheet("photo"); };
+$("tabiWordsBtn").onclick = () => { presetMeal = null; openSheet("words"); };
+$("fab").onclick = () => { presetMeal = null; openSheet("words"); };
 $("tabWords").onclick = () => openSheet("words", $("foodText").value);
 $("tabPhoto").onclick = () => openSheet("photo");
 $("tabManual").onclick = () => openSheet("manual");
-document.querySelectorAll("[data-example]").forEach((b) => b.onclick = () => { openSheet("words", b.dataset.example); estimateWords(); });
 
 function showTabi(text) {
   $("tabiNote").textContent = text;
@@ -174,7 +251,7 @@ function showEstimate(est) {
     };
     $("portionOptions").appendChild(b);
   }
-  $("rTitle").value = est.title; $("rMeal").value = guessMeal();
+  $("rTitle").value = est.title; $("rMeal").value = presetMeal || guessMeal();
   rescale();
 }
 function rescale() {
