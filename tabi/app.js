@@ -574,10 +574,10 @@ function makeSpeakButton(text) {
 }
 
 
-// ===== Плагины Tabi 1.5: собственные инструменты, без чужих подключений =====
+// ===== Плагины Tabi 1.5: свои инструменты и временный внешний генератор фото =====
 const PLUGIN_DEFS = [
   ["code", "Код", "Шаблоны, отладка, архитектура и безопасность"],
-  ["images", "Картинки", "Собственные кинематографичные сцены: глубина, свет, туман и детали"],
+  ["images", "Картинки", "Внешний генератор фото FLUX (временный плагин), запасной — наш процедурный"],
   ["video", "Видео", "Кинематографичный монтаж до 4K: параллакс, плавная камера, туман, зерно и музыка"],
   ["music", "Музыка", "Богатая композиция: куплет, припев, контрмелодия, реверб и ритм"],
   ["voice", "Голос", "Совершенно новый собственный синтезатор Tabi или голос устройства, автоозвучка"],
@@ -1169,11 +1169,29 @@ function addMediaMessage(kind, src, caption, ext) {
 }
 // Собственная процедурная картинка Tabi: рисует сам браузер по описанию,
 // без внешних моделей. Палитра и композиция зависят от слов описания.
+// Герой не должен теряться: кот и его варианты, а также похожее «кто»
+// в запросе картинки (голосовое распознавание часто даёт «кто» вместо
+// «кот»), понимаются как кот — главный герой сцены крупным планом.
+function imageHero(prompt) {
+  const t = String(prompt).toLowerCase();
+  const words = t.replace(/[^a-zа-яё0-9]+/gi, " ").split(/\s+/).filter(Boolean);
+  const cat = /(^|\s)(кот|кота|коту|котом|коте|коты|котов|котик|котика|котики|кошка|кошки|кошку|кошечка|котёнок|котенок|котёнка|котенка|котята|мурзик|милка|cat|cats|kitten|kitty)(\s|$)/.test(" " + words.join(" ") + " ")
+    || /кошач|мурлыч|мяук/.test(t);
+  // «Кто» отдельным словом в запросе картинки — почти наверняка кот,
+  // услышанный распознаванием; если рядом нет другого героя, рисуем кота.
+  const whoAsCat = words.includes("кто") && !/ракет|космонавт|собак|пёс|пес|человек|девушк|мужчин|дом|замок/.test(t);
+  if (cat || whoAsCat) return { kind: "cat", understoodWho: whoAsCat && !cat };
+  if (/ракет|космонавт/.test(t)) return { kind: "rocket" };
+  if (/дом|домик|замок/.test(t)) return { kind: "house" };
+  return { kind: null };
+}
 async function requestImage(prompt, options = {}) {
   // Собственный генератор сцен Tabi 1.5: композиция, слои, стили и детали
   // рисуются кодом в браузере по описанию. Это не нейросетевая картинка.
   const rand = seededRandom(hashSeed(prompt + (options.style || "") + (options.format || "")));
   const t = String(prompt).toLowerCase();
+  const hero = imageHero(prompt);
+  const isCat = hero.kind === "cat";
   const style = options.style || $("image-style")?.value || "cinematic";
   const format = options.format || $("image-format")?.value || "square";
   const sizes = { square: [1024, 1024], landscape: [1280, 720], portrait: [864, 1152] };
@@ -1197,7 +1215,9 @@ async function requestImage(prompt, options = {}) {
     lava: ["#180202", "#7f1d1d", "#f97316", "#fff7ed", "#ef4444"],
     meadow: ["#052e16", "#166534", "#4ade80", "#fefce8", "#fde68a"],
   };
-  let scene = "space";
+  // Кот без названного места — уютный луг, а не планета в космосе:
+  // фон не должен спорить с главным героем.
+  let scene = isCat ? "meadow" : "space";
   if (/лес|природ|дерев|гор|луг|поле/.test(t)) scene = "forest";
   if (/закат|рассвет|солнц|тепло|огон/.test(t)) scene = "sunset";
   if (/море|океан|пляж|вода|остров|корабл/.test(t)) scene = "ocean";
@@ -1231,7 +1251,7 @@ async function requestImage(prompt, options = {}) {
   orb.addColorStop(0, palette[3]); orb.addColorStop(0.35, palette[4]); orb.addColorStop(1, "rgba(255,255,255,0)");
   ctx.fillStyle = orb; ctx.beginPath(); ctx.arc(orbX, orbY, orbR * 1.8, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = palette[3]; ctx.beginPath(); ctx.arc(orbX, orbY, orbR, 0, Math.PI * 2); ctx.fill();
-  if (scene === "space" || /планет/.test(t)) {
+  if ((scene === "space" && !isCat) || /планет|космос/.test(t)) {
     ctx.strokeStyle = palette[2]; ctx.lineWidth = Math.max(5, W * 0.008); ctx.globalAlpha = 0.8;
     ctx.beginPath(); ctx.ellipse(orbX, orbY + orbR * 0.18, orbR * 1.75, orbR * 0.42, -0.28, 0, Math.PI * 2); ctx.stroke();
     ctx.globalAlpha = 1;
@@ -1329,15 +1349,6 @@ async function requestImage(prompt, options = {}) {
     ctx.beginPath(); ctx.moveTo(s * 0.3, s * 0.55); ctx.lineTo(s * 0.75, s * 1.05); ctx.lineTo(s * 0.12, s * 0.92); ctx.closePath(); ctx.fill();
     ctx.fillStyle = "#fb923c"; ctx.beginPath(); ctx.moveTo(-s * 0.2, s * 0.95); ctx.lineTo(0, s * 1.65); ctx.lineTo(s * 0.2, s * 0.95); ctx.closePath(); ctx.fill();
     ctx.restore();
-  } else if (/кот|кошка|милка/.test(t)) {
-    const x = W * 0.5, y = H * 0.78, s = Math.min(W, H) / 8;
-    ctx.fillStyle = "rgba(2,6,18,0.96)";
-    ctx.beginPath(); ctx.ellipse(x, y, s * 1.05, s * 0.62, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(x + s * 0.82, y - s * 0.48, s * 0.48, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(x + s * 0.48, y - s * 0.82); ctx.lineTo(x + s * 0.62, y - s * 1.28); ctx.lineTo(x + s * 0.86, y - s * 0.9); ctx.closePath(); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(x + s * 0.92, y - s * 0.9); ctx.lineTo(x + s * 1.22, y - s * 1.24); ctx.lineTo(x + s * 1.28, y - s * 0.72); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = "rgba(2,6,18,0.96)"; ctx.lineWidth = s * 0.18; ctx.lineCap = "round";
-    ctx.beginPath(); ctx.moveTo(x - s, y); ctx.quadraticCurveTo(x - s * 1.7, y - s * 0.7, x - s * 1.35, y - s * 1.25); ctx.stroke();
   } else if (/дом|домик|замок/.test(t)) {
     const x = W * 0.5, y = horizon + (H - horizon) * 0.28, s = Math.min(W, H) / 7;
     ctx.fillStyle = "#0f172a"; ctx.fillRect(x - s, y, s * 2, s * 1.25);
@@ -1505,6 +1516,206 @@ async function requestImage(prompt, options = {}) {
   grade.addColorStop(1, "rgba(255,138,42,0.15)");
   ctx.fillStyle = grade; ctx.fillRect(0, 0, W, H);
 
+  // Главный герой — кот крупным планом поверх фона, как можно ближе
+  // к реальности в процедурном масштабе: объём, шерсть штрихами,
+  // детальная морда, глаза с бликами, усы, свет и тень. Это честно
+  // рисунок кодом, а не фотореализм нейросети.
+  if (isCat) {
+    const cx = W / 2;
+    const headR = Math.min(W, H) * 0.205;
+    const headY = H * (format === "landscape" ? 0.40 : 0.42);
+    const groundY = H * 0.945;
+    const fur = /чёрн|черн|black/.test(t)
+      ? { base: "#3f3f46", dark: "#18181b", light: "#71717a", belly: "#52525b", stripe: "rgba(0,0,0,0.45)" }
+      : /бел|white/.test(t)
+      ? { base: "#e7e5e4", dark: "#a8a29e", light: "#ffffff", belly: "#fafaf9", stripe: "rgba(120,113,108,0.35)" }
+      : /сер|grey|gray/.test(t)
+      ? { base: "#78716c", dark: "#44403c", light: "#a8a29e", belly: "#d6d3d1", stripe: "rgba(41,37,36,0.42)" }
+      : { base: "#d97706", dark: "#92400e", light: "#fbbf24", belly: "#fde68a", stripe: "rgba(120,53,15,0.48)" };
+    const furStroke = (x, y, angle, len, color, alpha, width) => {
+      ctx.save(); ctx.globalAlpha = alpha; ctx.strokeStyle = color;
+      ctx.lineWidth = width; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(x, y);
+      ctx.quadraticCurveTo(x + Math.cos(angle) * len * 0.55, y + Math.sin(angle) * len * 0.55 + len * 0.12,
+        x + Math.cos(angle) * len, y + Math.sin(angle) * len + len * 0.22);
+      ctx.stroke(); ctx.restore();
+    };
+    // Тень на земле и тёплый контровой свет за котом.
+    ctx.fillStyle = "rgba(0,0,0,0.42)";
+    ctx.beginPath(); ctx.ellipse(cx, groundY, headR * 1.55, headR * 0.30, 0, 0, Math.PI * 2); ctx.fill();
+    const glow = ctx.createRadialGradient(cx, headY + headR, headR * 0.4, cx, headY + headR, headR * 3.1);
+    glow.addColorStop(0, "rgba(255,214,150,0.30)"); glow.addColorStop(1, "rgba(255,214,150,0)");
+    ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+    // Хвост, обвивающий лапы сбоку, с кольцами полос.
+    ctx.lineCap = "round";
+    for (let i = 0; i < 26; i++) {
+      const a = Math.PI * (0.08 + i / 26 * 0.92);
+      const tx = cx + Math.cos(a) * headR * 1.42;
+      const ty = groundY - headR * 0.16 - Math.sin(a) * headR * 0.34;
+      ctx.strokeStyle = i % 5 < 2 ? fur.dark : fur.base;
+      ctx.lineWidth = headR * 0.30;
+      ctx.beginPath(); ctx.moveTo(tx, ty);
+      const a2 = Math.PI * (0.08 + (i + 1) / 26 * 0.92);
+      ctx.lineTo(cx + Math.cos(a2) * headR * 1.42, groundY - headR * 0.16 - Math.sin(a2) * headR * 0.34);
+      ctx.stroke();
+    }
+    // Тело сидящего кота с объёмом: градиент, грудь, передние лапы.
+    const bodyGrad = ctx.createLinearGradient(cx - headR * 1.3, headY, cx + headR * 1.3, groundY);
+    bodyGrad.addColorStop(0, fur.light); bodyGrad.addColorStop(0.45, fur.base); bodyGrad.addColorStop(1, fur.dark);
+    ctx.fillStyle = bodyGrad;
+    ctx.beginPath(); ctx.ellipse(cx, groundY - headR * 1.02, headR * 1.18, headR * 1.28, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = fur.belly;
+    ctx.beginPath(); ctx.ellipse(cx, groundY - headR * 1.06, headR * 0.58, headR * 0.98, 0, 0, Math.PI * 2); ctx.fill();
+    // Полосы и шерсть на теле, обрезанные по силуэту тела.
+    ctx.save();
+    ctx.beginPath(); ctx.ellipse(cx, groundY - headR * 1.02, headR * 1.18, headR * 1.28, 0, 0, Math.PI * 2); ctx.clip();
+    ctx.strokeStyle = fur.stripe; ctx.lineCap = "round";
+    for (let i = 0; i < 9; i++) {
+      const y = groundY - headR * (2.05 - i * 0.22);
+      ctx.lineWidth = headR * 0.075;
+      ctx.beginPath(); ctx.moveTo(cx - headR * 1.2, y);
+      ctx.quadraticCurveTo(cx - headR * 0.62, y + headR * 0.20, cx - headR * 0.50, y + headR * 0.34); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx + headR * 1.2, y);
+      ctx.quadraticCurveTo(cx + headR * 0.62, y + headR * 0.20, cx + headR * 0.50, y + headR * 0.34); ctx.stroke();
+    }
+    for (let i = 0; i < 420; i++) {
+      const a = rand() * Math.PI * 2, r = Math.sqrt(rand());
+      const x = cx + Math.cos(a) * r * headR * 1.14;
+      const y = groundY - headR * 1.02 + Math.sin(a) * r * headR * 1.24;
+      furStroke(x, y, Math.PI / 2 + (x - cx) / headR * 0.45, headR * (0.10 + rand() * 0.13),
+        rand() < 0.5 ? fur.dark : fur.light, 0.16 + rand() * 0.22, Math.max(1.2, headR * 0.016));
+    }
+    ctx.restore();
+    // Передние лапы и пальцы.
+    for (const side of [-1, 1]) {
+      const lx = cx + side * headR * 0.34;
+      const legGrad = ctx.createLinearGradient(lx - headR * 0.2, 0, lx + headR * 0.2, 0);
+      legGrad.addColorStop(0, fur.dark); legGrad.addColorStop(0.5, fur.base); legGrad.addColorStop(1, fur.light);
+      ctx.fillStyle = legGrad;
+      ctx.beginPath(); ctx.ellipse(lx, groundY - headR * 0.52, headR * 0.21, headR * 0.58, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(lx, groundY - headR * 0.10, headR * 0.30, headR * 0.17, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "rgba(0,0,0,0.35)"; ctx.lineWidth = Math.max(1.5, headR * 0.02);
+      for (const toe of [-0.11, 0.02]) {
+        ctx.beginPath(); ctx.moveTo(lx + toe * headR, groundY - headR * 0.20);
+        ctx.lineTo(lx + toe * headR, groundY - headR * 0.045); ctx.stroke();
+      }
+    }
+    // Уши с розовой серединой и кисточками шерсти.
+    for (const side of [-1, 1]) {
+      const ex = cx + side * headR * 0.68, ey = headY - headR * 0.72;
+      const earGrad = ctx.createLinearGradient(ex, ey - headR, ex, ey + headR * 0.4);
+      earGrad.addColorStop(0, fur.light); earGrad.addColorStop(1, fur.dark);
+      ctx.fillStyle = earGrad;
+      ctx.beginPath();
+      ctx.moveTo(ex - side * headR * 0.42, ey + headR * 0.34);
+      ctx.quadraticCurveTo(ex + side * headR * 0.05, ey - headR * 0.72, ex + side * headR * 0.30, ey - headR * 0.92);
+      ctx.quadraticCurveTo(ex + side * headR * 0.52, ey - headR * 0.10, ex + side * headR * 0.46, ey + headR * 0.42);
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#f9a8d4";
+      ctx.beginPath();
+      ctx.moveTo(ex - side * headR * 0.16, ey + headR * 0.20);
+      ctx.quadraticCurveTo(ex + side * headR * 0.12, ey - headR * 0.42, ex + side * headR * 0.27, ey - headR * 0.62);
+      ctx.quadraticCurveTo(ex + side * headR * 0.34, ey - headR * 0.05, ex + side * headR * 0.28, ey + headR * 0.26);
+      ctx.closePath(); ctx.fill();
+      for (let i = 0; i < 26; i++) {
+        furStroke(ex + (rand() - 0.5) * headR * 0.5, ey - rand() * headR * 0.55,
+          -Math.PI / 2 + side * 0.35, headR * (0.10 + rand() * 0.16), fur.light, 0.35, Math.max(1.2, headR * 0.015));
+      }
+    }
+    // Голова: объёмный градиент, щёки, шерсть по краю.
+    const headGrad = ctx.createRadialGradient(cx - headR * 0.38, headY - headR * 0.42, headR * 0.18, cx, headY, headR * 1.22);
+    headGrad.addColorStop(0, fur.light); headGrad.addColorStop(0.55, fur.base); headGrad.addColorStop(1, fur.dark);
+    ctx.fillStyle = headGrad;
+    ctx.beginPath(); ctx.ellipse(cx, headY, headR * 1.04, headR * 0.94, 0, 0, Math.PI * 2); ctx.fill();
+    for (const side of [-1, 1]) {
+      ctx.beginPath(); ctx.ellipse(cx + side * headR * 0.72, headY + headR * 0.34, headR * 0.42, headR * 0.36, side * 0.35, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.save();
+    ctx.beginPath(); ctx.ellipse(cx, headY, headR * 1.04, headR * 0.94, 0, 0, Math.PI * 2); ctx.clip();
+    // Полосы на лбу, как у настоящего полосатого кота.
+    ctx.strokeStyle = fur.stripe; ctx.lineCap = "round"; ctx.lineWidth = headR * 0.07;
+    for (const dx of [-0.42, -0.15, 0.15, 0.42]) {
+      ctx.beginPath(); ctx.moveTo(cx + dx * headR, headY - headR * 0.94);
+      ctx.quadraticCurveTo(cx + dx * headR * 0.92, headY - headR * 0.62, cx + dx * headR * 0.82, headY - headR * 0.40); ctx.stroke();
+    }
+    for (let i = 0; i < 520; i++) {
+      const a = rand() * Math.PI * 2, r = Math.sqrt(rand());
+      const x = cx + Math.cos(a) * r * headR;
+      const y = headY + Math.sin(a) * r * headR * 0.9;
+      furStroke(x, y, Math.atan2(y - headY, x - cx) + 0.5, headR * (0.07 + rand() * 0.10),
+        rand() < 0.5 ? fur.dark : fur.light, 0.13 + rand() * 0.20, Math.max(1.1, headR * 0.014));
+    }
+    ctx.restore();
+    // Шерсть по контуру головы.
+    for (let i = 0; i < 90; i++) {
+      const a = (i / 90) * Math.PI * 2;
+      if (a > Math.PI * 0.32 && a < Math.PI * 0.68) continue;
+      const x = cx + Math.cos(a) * headR * 1.02, y = headY + Math.sin(a) * headR * 0.92;
+      furStroke(x, y, a, headR * (0.10 + rand() * 0.10), fur.base, 0.75, Math.max(1.4, headR * 0.02));
+    }
+    // Мордочка: светлый нос-рот, нос, рот, подбородок.
+    ctx.fillStyle = fur.belly;
+    ctx.beginPath(); ctx.ellipse(cx, headY + headR * 0.42, headR * 0.46, headR * 0.34, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#be185d";
+    ctx.beginPath();
+    ctx.moveTo(cx - headR * 0.15, headY + headR * 0.24);
+    ctx.quadraticCurveTo(cx, headY + headR * 0.17, cx + headR * 0.15, headY + headR * 0.24);
+    ctx.quadraticCurveTo(cx + headR * 0.08, headY + headR * 0.40, cx, headY + headR * 0.42);
+    ctx.quadraticCurveTo(cx - headR * 0.08, headY + headR * 0.40, cx - headR * 0.15, headY + headR * 0.24);
+    ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,0.65)";
+    ctx.beginPath(); ctx.ellipse(cx - headR * 0.05, headY + headR * 0.25, headR * 0.045, headR * 0.025, -0.5, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "rgba(69,26,3,0.78)"; ctx.lineWidth = Math.max(2, headR * 0.026); ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(cx, headY + headR * 0.42); ctx.lineTo(cx, headY + headR * 0.52); ctx.stroke();
+    for (const side of [-1, 1]) {
+      ctx.beginPath(); ctx.moveTo(cx, headY + headR * 0.52);
+      ctx.quadraticCurveTo(cx + side * headR * 0.14, headY + headR * 0.63, cx + side * headR * 0.27, headY + headR * 0.55); ctx.stroke();
+    }
+    // Глаза: миндалевидные, радужка, вертикальный зрачок, блики, веки.
+    for (const side of [-1, 1]) {
+      const ex = cx + side * headR * 0.42, ey = headY - headR * 0.08;
+      ctx.fillStyle = "#fff7ed";
+      ctx.beginPath(); ctx.ellipse(ex, ey, headR * 0.235, headR * 0.20, side * -0.08, 0, Math.PI * 2); ctx.fill();
+      const iris = ctx.createRadialGradient(ex - headR * 0.05, ey - headR * 0.06, headR * 0.02, ex, ey, headR * 0.19);
+      iris.addColorStop(0, "#fde68a"); iris.addColorStop(0.45, "#65a30d"); iris.addColorStop(1, "#365314");
+      ctx.fillStyle = iris;
+      ctx.beginPath(); ctx.ellipse(ex, ey, headR * 0.185, headR * 0.19, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#09090b";
+      ctx.beginPath(); ctx.ellipse(ex, ey, headR * 0.045, headR * 0.145, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "rgba(255,255,255,0.96)";
+      ctx.beginPath(); ctx.arc(ex - headR * 0.065, ey - headR * 0.075, headR * 0.042, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "rgba(255,255,255,0.55)";
+      ctx.beginPath(); ctx.arc(ex + headR * 0.07, ey + headR * 0.07, headR * 0.025, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "rgba(41,37,36,0.88)"; ctx.lineWidth = Math.max(2.4, headR * 0.035);
+      ctx.beginPath(); ctx.ellipse(ex, ey, headR * 0.235, headR * 0.20, side * -0.08, Math.PI * 1.08, Math.PI * 1.92); ctx.stroke();
+      ctx.strokeStyle = "rgba(41,37,36,0.42)"; ctx.lineWidth = Math.max(1.4, headR * 0.018);
+      ctx.beginPath(); ctx.ellipse(ex, ey, headR * 0.235, headR * 0.20, side * -0.08, Math.PI * 0.12, Math.PI * 0.88); ctx.stroke();
+    }
+    // Усы и бровные вибриссы.
+    ctx.strokeStyle = "rgba(255,255,255,0.92)"; ctx.lineCap = "round";
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 6; i++) {
+        const sy = headY + headR * (0.28 + i * 0.075);
+        ctx.lineWidth = Math.max(1.4, headR * 0.016);
+        ctx.beginPath(); ctx.moveTo(cx + side * headR * 0.22, sy);
+        ctx.quadraticCurveTo(cx + side * headR * 0.82, sy - headR * (0.10 - i * 0.045),
+          cx + side * headR * (1.28 + (i % 3) * 0.10), sy - headR * (0.16 - i * 0.075));
+        ctx.stroke();
+      }
+      for (let i = 0; i < 3; i++) {
+        ctx.lineWidth = Math.max(1.2, headR * 0.013);
+        ctx.beginPath(); ctx.moveTo(cx + side * headR * 0.42, headY - headR * 0.34);
+        ctx.quadraticCurveTo(cx + side * headR * 0.82, headY - headR * (0.58 + i * 0.08),
+          cx + side * headR * 1.18, headY - headR * (0.52 + i * 0.10));
+        ctx.stroke();
+      }
+    }
+    // Контровой свет по краю и мягкая тень снизу — объём.
+    ctx.strokeStyle = "rgba(255,224,170,0.55)"; ctx.lineWidth = Math.max(2, headR * 0.028);
+    ctx.beginPath(); ctx.ellipse(cx, headY, headR * 1.05, headR * 0.95, 0, Math.PI * 1.12, Math.PI * 1.72); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(cx, groundY - headR * 1.02, headR * 1.19, headR * 1.29, 0, Math.PI * 1.08, Math.PI * 1.62); ctx.stroke();
+  }
+
   // Стиль: постер, неон, акварель, пиксель, минимализм, кино.
   if (style === "poster") {
     ctx.strokeStyle = palette[3]; ctx.lineWidth = 18 * detail; ctx.strokeRect(24 * detail, 24 * detail, W - 48 * detail, H - 48 * detail);
@@ -1532,7 +1743,7 @@ async function requestImage(prompt, options = {}) {
   ctx.fillText("Tabi", 44 * detail, H - 58 * detail);
   ctx.font = `${Math.round(Math.min(W, H) * 0.027)}px system-ui, sans-serif`;
   ctx.globalAlpha = 0.88;
-  ctx.fillText(String(prompt).replace(/\s+/g, " ").slice(0, 54), 44 * detail, H - 22 * detail);
+  ctx.fillText(isCat ? "Кот" : String(prompt).replace(/\s+/g, " ").slice(0, 54), 44 * detail, H - 22 * detail);
   ctx.globalAlpha = 1;
   if (style === "pixel") {
     const small = document.createElement("canvas"); small.width = 160; small.height = Math.round(160 * H / W);
@@ -1542,10 +1753,23 @@ async function requestImage(prompt, options = {}) {
   return options.returnCanvas ? canvas : canvas.toDataURL("image/png");
 }
 async function makeImage(prompt) {
+  const hero = imageHero(prompt);
   addMessage("user", "Картинка: " + prompt);
-  addMessage("assistant", "Рисую собственную кинематографичную сцену Tabi в браузере: глубина, туман, лучи света, передний план и детали по описанию. Честно: это процедурный генератор, не нейросеть…", { noActions: true });
+  addMessage("assistant", hero.understoodWho
+    ? "Понял «Кто» как кота. Делаю фото внешним генератором FLUX, это временный плагин, потом будет наш собственный. Мозг Tabi при этом полностью свой…"
+    : "Делаю фото внешним генератором FLUX, это временный плагин, потом будет наш собственный. Мозг Tabi при этом полностью свой…", { noActions: true });
+  try {
+    const data = await api("/api/image", { method: "POST", body: JSON.stringify({ prompt }) });
+    if (!data.image) throw new Error("empty");
+    addMediaMessage("img", data.image, "Готово: фото внешнего генератора FLUX (временный плагин). Картинка не сохраняется в истории чата, скачай её, если нужна.");
+    return;
+  } catch (error) {
+    addMessage("assistant", "Внешний генератор фото сейчас не ответил, рисую нашим процедурным генератором: кот главным героем, детальная морда, шерсть, глаза с бликами и усы.", { noActions: true });
+  }
   const src = await requestImage(prompt);
-  addMediaMessage("img", src, "Готово: собственная кинематографичная сцена Tabi с глубиной, светом и туманом. Картинка не сохраняется в истории чата, скачай её, если нужна.");
+  addMediaMessage("img", src, hero.kind === "cat"
+    ? "Готово: наш процедурный кот главным героем, как можно ближе к реальности в нашем масштабе. Картинка не сохраняется в истории чата, скачай её, если нужна."
+    : "Готово: наша процедурная сцена Tabi. Картинка не сохраняется в истории чата, скачай её, если нужна.");
 }
 // ===== Студия Tabi: генератор музыки и генератор видео в браузере =====
 // Композицию и монтаж честно делает сам браузер, без внешних моделей:
@@ -2364,7 +2588,7 @@ $("memory-form").onsubmit = async (event) => {
     const health = await api("/api/health");
     $("status").textContent = health.model_label || "Собственный мозг Tabi 1.5";
     const modelLabel = $("model-label");
-    if (modelLabel) modelLabel.textContent = health.model_label || "Собственный мозг Tabi 1.5 · без внешних ИИ-моделей";
+    if (modelLabel) modelLabel.textContent = health.model_label || "Собственный мозг Tabi 1.5 · внешний только генератор фото";
     const data = await api("/api/me");
     await showChat(data.user);
   } catch {
