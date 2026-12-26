@@ -17,9 +17,20 @@ const PLUS = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke
 const SANDWICH = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.2 15.9 9.7-9.7c.4-.4 1-.4 1.4 0l5.6 5.6c.4.4.4 1 0 1.4l-9.7 9.7c-.4.4-1 .4-1.4 0l-5.6-5.6c-.4-.4-.4-1 0-1.4Z"/><path d="m6.1 17.3 9.7-9.7"/><path d="m3.5 19.9 1.4-1.4"/></svg>';
 let mode = "login", estimate = null, estimateSource = "words", dayData = null, user = null, presetMeal = null;
 
+// Токен сессии храним на самом сайте (localStorage): сторонние cookie
+// между github.io и Worker Safari на iPhone может резать, и аккаунт «слетал».
+const TOKEN_KEY = "tabi-calories-token";
+const getToken = () => { try { return localStorage.getItem(TOKEN_KEY) || ""; } catch { return ""; } };
+const setToken = (t) => { try { t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY); } catch {} };
 async function api(path, options = {}) {
-  const res = await fetch(API + path, { credentials: "include", headers: { "content-type": "application/json" }, ...options });
+  let res;
+  try {
+    const headers = { "content-type": "application/json" };
+    const token = getToken(); if (token) headers.authorization = "Bearer " + token;
+    res = await fetch(API + path, { credentials: "include", headers, ...options });
+  } catch { throw new Error("Нет связи с сервером Tabi. Проверь интернет и нажми ещё раз."); }
   const data = await res.json().catch(() => ({}));
+  if (res.status === 401 && !path.startsWith("/api/auth/")) { setToken(""); setUser(null); }
   if (!res.ok) throw new Error(data.error || ("Ошибка " + res.status));
   return data;
 }
@@ -65,7 +76,11 @@ function setUser(u) {
 }
 function openAuth() { $("authSheet").classList.remove("hidden"); $("authError").textContent = ""; }
 function closeAuth() { $("authSheet").classList.add("hidden"); }
-function requireAuth() { if (user) return true; openAuth(); return false; }
+function requireAuth() {
+  if (user) return true;
+  $("sheet").classList.add("hidden"); // иначе вход прячется под шторкой расчёта и кнопка кажется мёртвой
+  openAuth(); return false;
+}
 
 $("loginBtn").onclick = openAuth;
 $("authClose").onclick = closeAuth;
@@ -83,11 +98,13 @@ $("authBtn").onclick = async () => {
   try {
     const data = await api("/api/auth/" + mode, { method: "POST", body: JSON.stringify({
       email: $("email").value, password: $("password").value, display_name: $("name").value }) });
+    if (data.token) setToken(data.token);
     setUser(data.user); closeAuth(); await loadDay();
   } catch (e) { $("authError").textContent = e.message; }
 };
 $("logout").onclick = async () => {
   await api("/api/auth/logout", { method: "POST", body: "{}" }).catch(() => {});
+  setToken("");
   setUser(null);
   renderDay({ date: $("date").value || todayLocal(), goal: 2000, entries: [], week: [], frequent: [] });
 };
@@ -227,6 +244,7 @@ function showTabi(text) {
   $("tabiNote").textContent = text;
   $("ingredientChips").innerHTML = ""; $("per100").textContent = "";
   $("tabiBubble").classList.remove("hidden");
+  $("tabiBubble").scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 function showEstimate(est) {
   estimate = est;
@@ -272,7 +290,7 @@ async function estimateWords() {
     const data = await api("/api/estimate", { method: "POST", body: JSON.stringify({ text: $("foodText").value }) });
     if (!data.ok) { showTabi(data.error); return; }
     showEstimate(data.estimate);
-  } catch (e) { $("sheetError").textContent = e.message; }
+  } catch (e) { $("sheetError").textContent = e.message; showTabi(e.message); }
 }
 $("estimateBtn").onclick = estimateWords;
 

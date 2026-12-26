@@ -1,4 +1,4 @@
-const C = 'tabi-calories-v3';
+const C = 'tabi-calories-v4';
 const ASSETS = ['./', './index.html', './app.js', './style.css', './manifest.webmanifest', './tabi-logo.webp'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(C).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
