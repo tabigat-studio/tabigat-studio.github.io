@@ -1,11 +1,18 @@
 {
-  "name": "Tabi Calories — калории с Таби",
+  "name": "Калории с Таби — Tabi Calories",
   "short_name": "Tabi Calories",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#071426",
-  "theme_color": "#071426",
+  "background_color": "#fff8ec",
+  "theme_color": "#22a06b",
   "lang": "ru",
-  "icons": [{ "src": "tabi-logo.webp", "sizes": "512x512", "type": "image/webp", "purpose": "any" }]
+  "icons": [
+    {
+      "src": "tabi-logo.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
 }
