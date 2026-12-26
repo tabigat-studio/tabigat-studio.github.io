@@ -574,7 +574,7 @@ function makeSpeakButton(text) {
 }
 
 
-// ===== Плагины Tabi 1.3: собственные инструменты, без чужих подключений =====
+// ===== Плагины Tabi 1.4: собственные инструменты, без чужих подключений =====
 const PLUGIN_DEFS = [
   ["code", "Код", "Шаблоны, отладка, архитектура и безопасность"],
   ["images", "Картинки", "Собственные кинематографичные сцены: глубина, свет, туман и детали"],
@@ -626,7 +626,7 @@ function renderPlugins() {
   }
 }
 
-// ===== Конструктор сайтов и приложений Tabi 1.3 =====
+// ===== Конструктор сайтов и приложений Tabi 1.4 =====
 // Собирает готовый HTML/CSS/JS прямо в браузере: предпросмотр в чате,
 // скачивание файла и открытие предпросмотра. Внешних моделей нет.
 function escapeHtml(text) {
@@ -1102,7 +1102,7 @@ async function showChat(user) {
   $("username").textContent = `${user.display_name} (${user.role === "owner" ? "владелец" : "пользователь"})`;
   await Promise.all([loadConversations(), loadMemories(), loadAdmin()]);
   if (!$("messages").children.length) {
-    addMessage("assistant", `Привет, ${user.display_name}! Я Tabi, собственный ИИ Tabigat Studio со своим мозгом 1.3 без чужих моделей. Помогаю с кодом и текстами, рисую картинки, сочиняю музыку, монтирую видео и говорю выбранным голосом.`, { noActions: true });
+    addMessage("assistant", `Привет, ${user.display_name}! Я Tabi, собственный ИИ Tabigat Studio со своим мозгом 1.4 без чужих моделей. Помогаю с кодом и текстами, рисую картинки, сочиняю музыку, монтирую видео и говорю выбранным голосом.`, { noActions: true });
     showSuggestions();
   }
 }
@@ -1170,7 +1170,7 @@ function addMediaMessage(kind, src, caption, ext) {
 // Собственная процедурная картинка Tabi: рисует сам браузер по описанию,
 // без внешних моделей. Палитра и композиция зависят от слов описания.
 async function requestImage(prompt, options = {}) {
-  // Собственный генератор сцен Tabi 1.3: композиция, слои, стили и детали
+  // Собственный генератор сцен Tabi 1.4: композиция, слои, стили и детали
   // рисуются кодом в браузере по описанию. Это не нейросетевая картинка.
   const rand = seededRandom(hashSeed(prompt + (options.style || "") + (options.format || "")));
   const t = String(prompt).toLowerCase();
@@ -2270,9 +2270,9 @@ $("memory-form").onsubmit = async (event) => {
 (async () => {
   try {
     const health = await api("/api/health");
-    $("status").textContent = health.model_label || "Собственный мозг Tabi 1.3";
+    $("status").textContent = health.model_label || "Собственный мозг Tabi 1.4";
     const modelLabel = $("model-label");
-    if (modelLabel) modelLabel.textContent = health.model_label || "Собственный мозг Tabi 1.3 · без внешних ИИ-моделей";
+    if (modelLabel) modelLabel.textContent = health.model_label || "Собственный мозг Tabi 1.4 · без внешних ИИ-моделей";
     const data = await api("/api/me");
     await showChat(data.user);
   } catch {
