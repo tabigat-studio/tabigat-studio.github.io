@@ -1754,16 +1754,29 @@ async function requestImage(prompt, options = {}) {
 }
 async function makeImage(prompt) {
   const hero = imageHero(prompt);
+  const cityish = /реальн|настоящ|reale|фото города|изображение города|город|пассау|пасау|passau|мюнхен|регенсбург|нюрнберг|аугсбург|берлин|гамбург|париж|лондон/i.test(prompt)
+    && !/кот|котик|кошка|кто/i.test(prompt);
   addMessage("user", "Картинка: " + prompt);
   addMessage("assistant", hero.understoodWho
     ? "Понял «Кто» как кота. Делаю фото внешним генератором FLUX, это временный плагин, потом будет наш собственный. Мозг Tabi при этом полностью свой…"
-    : "Делаю фото внешним генератором FLUX, это временный плагин, потом будет наш собственный. Мозг Tabi при этом полностью свой…", { noActions: true });
+    : cityish
+      ? "Ищу настоящее фото города в открытых источниках Wikimedia/Wikipedia и подпишу источник. Это будет реальное фото, а не генерация…"
+      : "Делаю фото внешним генератором FLUX, это временный плагин, потом будет наш собственный. Мозг Tabi при этом полностью свой…", { noActions: true });
   try {
     const data = await api("/api/image", { method: "POST", body: JSON.stringify({ prompt }) });
     if (!data.image) throw new Error("empty");
-    addMediaMessage("img", data.image, "Готово: фото внешнего генератора FLUX (временный плагин). Картинка не сохраняется в истории чата, скачай её, если нужна.");
+    if (data.real) {
+      addMediaMessage("img", data.image, `Настоящее фото: ${data.title || prompt}. Источник: ${data.source || "Wikimedia / Wikipedia"} — ${data.source_url || ""}. Это реальное фото из открытого источника, не генерация Tabi и не FLUX. Картинка не сохраняется в истории чата, скачай её, если нужна.`);
+    } else {
+      addMediaMessage("img", data.image, "Готово: фото внешнего генератора FLUX (временный плагин), это генерация, а не настоящее фото. Картинка не сохраняется в истории чата, скачай её, если нужна.");
+    }
     return;
   } catch (error) {
+    if (/Настоящее фото .* не нашлось/.test(error.message || "")) {
+      // Честно: реального фото нет, генерацию за него не выдаём.
+      addMessage("assistant", error.message, { noActions: true });
+      return;
+    }
     addMessage("assistant", "Внешний генератор фото сейчас не ответил, рисую нашим процедурным генератором: кот главным героем, детальная морда, шерсть, глаза с бликами и усы.", { noActions: true });
   }
   const src = await requestImage(prompt);
@@ -2541,6 +2554,7 @@ $("make-music").onclick = () => {
   runMedia("music", prompt);
 };
 
+
 $("make-site").onclick = () => {
   const prompt = $("message").value.trim();
   if (!prompt) { $("chat-error").textContent = "Сначала опиши сайт или приложение в поле сообщения."; return; }
@@ -2559,6 +2573,12 @@ $("chat-form").onsubmit = async (event) => {
     $("message").value = "";
     if (/site|app|сайт|приложение/i.test(command[1])) makeSite(command[2].trim());
     else runMedia(/image|картинка/i.test(command[1]) ? "image" : /music|музыка/i.test(command[1]) ? "music" : "video", command[2].trim());
+    return;
+  }
+  if (/^(покажи|сделай|дай|найди).*(фото|фотографию|изображение|картинку).*(город|пассау|пасау|passau|мюнхен|регенсбург|нюрнберг|аугсбург|берлин|гамбург|париж|лондон)/i.test(text)
+    || /^(реальное|настоящее|reale).*(изображение|фото).*(город|пассау|пасау|passau)/i.test(text)) {
+    $("message").value = "";
+    runMedia("image", text);
     return;
   }
   if (/^(создай|сделай|собери).*(сайт|лендинг|веб-приложение|приложение)/i.test(text)) {
