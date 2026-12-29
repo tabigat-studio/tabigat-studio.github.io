@@ -778,13 +778,25 @@ async function makeSite(prompt) {
 const API_BASE = location.hostname === "tabigat-studio.github.io"
   ? "https://tabi.mrmalyuskinyt.workers.dev"
   : "";
+// Only for a frontend on another domain, where Safari drops the session cookie.
+const TOKEN_KEY = "tabi-session";
+function authHeaders() {
+  let token = null;
+  try { token = API_BASE && localStorage.getItem(TOKEN_KEY); } catch {}
+  return { "content-type": "application/json", ...(token ? { authorization: `Bearer ${token}` } : {}) };
+}
+function keepSession(token) {
+  try { token ? localStorage.setItem(TOKEN_KEY, token) : localStorage.removeItem(TOKEN_KEY); } catch {}
+}
 async function api(path, options = {}) {
   const res = await fetch(API_BASE + path, {
     credentials: "include",
-    headers: { "content-type": "application/json" },
+    headers: authHeaders(),
     ...options,
   });
   const data = await res.json().catch(() => ({}));
+  if (data.session_token) keepSession(data.session_token);
+  if (res.status === 401 || path === "/api/auth/logout") keepSession(null);
   if (!res.ok) throw new Error(data.error || "Ошибка запроса");
   return data;
 }
@@ -988,7 +1000,7 @@ async function streamChat(payload, replaceDiv = null) {
   const res = await fetch(API_BASE + "/api/chat", {
     method: "POST",
     credentials: "include",
-    headers: { "content-type": "application/json" },
+    headers: authHeaders(),
     body: JSON.stringify({ ...payload, plugins: tabiPlugins, stream: true }),
   });
   if (!res.ok || !res.body) {
