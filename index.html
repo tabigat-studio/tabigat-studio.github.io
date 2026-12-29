@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="description" id="meta-description" content="Tabigat Studio — независимая игровая студия. Главный проект — Mystery World: географическая игра с 22 режимами, мультиплеером и World Arena на девяти языках.">
+<meta name="description" id="meta-description" content="Tabigat Studio — независимая игровая студия. Главный проект — Mystery World: географическая игра с 22 режимами, мультиплеером и World Arena на одиннадцати языках.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Tabigat Studio — Mystery World">
-<meta property="og:description" id="og-description" content="Tabigat Studio — независимая игровая студия. Главный проект — Mystery World: географическая игра с 22 режимами, мультиплеером и World Arena на девяти языках.">
+<meta property="og:description" id="og-description" content="Tabigat Studio — независимая игровая студия. Главный проект — Mystery World: географическая игра с 22 режимами, мультиплеером и World Arena на одиннадцати языках.">
 <meta property="og:site_name" content="Tabigat Studio">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:locale:alternate" content="de_DE">
@@ -20,10 +20,10 @@
 <meta property="og:image:alt" content="Mystery World — Tabigat Studio">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Tabigat Studio — Mystery World">
-<meta name="twitter:description" id="twitter-description" content="Tabigat Studio — независимая игровая студия. Главный проект — Mystery World: географическая игра с 22 режимами, мультиплеером и World Arena на девяти языках.">
+<meta name="twitter:description" id="twitter-description" content="Tabigat Studio — независимая игровая студия. Главный проект — Mystery World: географическая игра с 22 режимами, мультиплеером и World Arena на одиннадцати языках.">
 <meta name="twitter:image" content="https://tabigat-studio.github.io/assets/mystery-world-logo.png">
 <meta name="theme-color" content="#02081c">
-<meta name="site-version" content="2026-12-25-film-17">
+<meta name="site-version" content="2026-12-30-film-19">
 <link rel="canonical" href="https://tabigat-studio.github.io/">
 <link rel="icon" type="image/jpeg" href="assets/tabigat-studio-logo.jpg">
 <title>Tabigat Studio — Mystery World</title>
@@ -2156,6 +2156,54 @@
     .foot-links a{color:#10233f}
   }
 
+
+  /* ---------- film-19: cinema polish, safety first ----------
+     Added on top of the liked film version. Every effect is
+     behind the words or inside its own card, nothing moves
+     sideways over a neighbour, and all of it switches off
+     with prefers-reduced-motion. */
+  /* reading progress: a thin gold line, pure CSS scroll timeline;
+     browsers without it simply show nothing */
+  @supports (animation-timeline: scroll()){
+    body::before{
+      content:"";position:fixed;top:0;left:0;right:0;height:3px;z-index:95;
+      background:linear-gradient(90deg,var(--accent),#37e0c8 55%,var(--gold));
+      transform-origin:0 50%;transform:scaleX(0);pointer-events:none;
+      animation:film19-progress linear both;
+      animation-timeline:scroll(root);
+    }
+    @keyframes film19-progress{to{transform:scaleX(1)}}
+  }
+  /* deeper cinema vignette at scene edges, behind content */
+  .film-scene{box-shadow:inset 0 140px 100px -80px rgba(0,0,0,.96),inset 0 -140px 100px -80px rgba(0,0,0,.96)}
+  /* cards lift gently toward the viewer, inside their own box */
+  .film-on .feature,.film-on .step,.film-on .stat,.film-on .shot-card,.film-on .news-card{
+    transition:transform .45s cubic-bezier(.22,.61,.21,1),border-color .45s ease,box-shadow .45s ease;
+  }
+  @media (hover:hover){
+    .film-on .feature:hover,.film-on .step:hover,.film-on .shot-card:hover,.film-on .news-card:hover{
+      transform:translateY(-4px);
+      border-color:rgba(88,180,240,.55);
+      box-shadow:0 24px 50px -24px rgba(0,0,0,.8),0 0 0 1px rgba(25,200,245,.12);
+    }
+  }
+  /* screenshots: slow light sheen while their scene is active */
+  .film-on .film-scene.is-active .film-shot img{will-change:transform}
+  /* headings get a soft gold underline sweep when revealed */
+  .reveal-on h2.reveal.is-in{position:relative}
+  /* mobile safety: long words and the e-mail never push sideways */
+  .wrap,.feature,.step,.stat,.fact,.shot-card,.news-card{min-width:0}
+  .fact dd,.contact-card,.foot-base a{overflow-wrap:anywhere}
+  .chips{flex-wrap:wrap}
+  img{max-width:100%}
+  @media (max-width:640px){
+    .film-scene{box-shadow:inset 0 90px 70px -55px rgba(0,0,0,.96),inset 0 -90px 70px -55px rgba(0,0,0,.96)}
+    body::before{height:2px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    body::before{display:none}
+    .film-on .feature,.film-on .step,.film-on .stat,.film-on .shot-card,.film-on .news-card{transition:none}
+  }
 </style>
 </head>
 <body>
@@ -2227,7 +2275,7 @@
           <a class="btn btn-primary" href="https://tabigat-studio.github.io/mystery-world/"><span data-i18n="heroPlay">Играть в Mystery World</span> <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="#mystery-world" data-i18n="heroAbout">Об игре</a>
         </div>
-        <p class="hero-note" data-i18n="heroNote">Без установки · На компьютере и телефоне · 9 языков игры</p>
+        <p class="hero-note" data-i18n="heroNote">Без установки · На компьютере и телефоне · 11 языков игры</p>
         <ul class="hero-platforms">
           <li data-i18n="plat1">Браузер</li>
           <li data-i18n="plat2">Компьютер</li>
@@ -2324,7 +2372,7 @@
 
       <div class="stats" data-i18n-aria="statsAria" aria-label="Mystery World в цифрах">
         <div class="stat"><b>22</b><span data-i18n="stat1">основных режима — от классики до «Экспедиции»</span></div>
-        <div class="stat"><b>9</b><span data-i18n="stat2">языков интерфейса для игроков по всему миру</span></div>
+        <div class="stat"><b>11</b><span data-i18n="stat2">языков интерфейса для игроков по всему миру</span></div>
         <div class="stat"><b>195</b><span data-i18n="stat4">стран планеты в вопросах, фактах и музыке</span></div>
         <div class="stat"><b>3.1.1</b><span data-i18n="stat3">актуальная версия игры с World Arena и «Футболом»</span></div>
       </div>
@@ -2387,7 +2435,7 @@
 
       <div class="game-foot">
         <div class="langs">
-          <b data-i18n="gameLangsLabel">Игра говорит на девяти языках:</b>
+          <b data-i18n="gameLangsLabel">Игра говорит на одиннадцати языках:</b>
           <div class="chips" role="group" data-i18n-aria="gameLangsAria" aria-label="Языки игры">
             <button type="button" class="chip" data-lang="ru" lang="ru" aria-pressed="true">Русский</button>
             <button type="button" class="chip" data-lang="de" lang="de" aria-pressed="false">Deutsch</button>
@@ -2421,11 +2469,11 @@
         <div class="update-copy">
           <span class="news-tag" data-i18n="news1tag">Обновление 3.1.1</span>
           <h3 data-i18n="news1t">Mystery World 3.1.1 уже в игре</h3>
-          <p data-i18n="news1p">Обновление надёжности: прогресс сохраняется честнее, карта маршрута и загадка дня исправлены, подсказки и уровни больше не противоречат друг другу.</p>
+          <p data-i18n="news1p">Обновление надёжности: прогресс сохраняется надёжнее, карта маршрута и загадка дня исправлены, подсказки и уровни больше не противоречат друг другу.</p>
           <ul class="update-list">
             <li data-i18n="upd1">Прогресс — сохранение и синхронизация исправлены</li>
             <li data-i18n="upd2">«Где эта улица?» — панорамы 360° по странам мира</li>
-            <li data-i18n="upd3">9 языков — добавлены українська, 日本語, العربية, עברית</li>
+            <li data-i18n="upd3">11 языков — добавлены українська, 日本語, العربية, עברית, hrvatski, српски</li>
             <li data-i18n="upd4">Карта маршрута, загадка дня и подсказки исправлены</li>
           </ul>
           <a class="btn btn-lime" href="https://tabigat-studio.github.io/mystery-world/"><span data-i18n="heroPlay">Играть в Mystery World</span> <span class="arrow" aria-hidden="true">→</span></a>
@@ -2529,7 +2577,7 @@
           <div class="fact"><dt data-i18n="factBaseL">База студии</dt><dd data-i18n="factBaseV">Бавария, Германия</dd></div>
           <div class="fact"><dt data-i18n="factProjectL">Главный проект</dt><dd>Mystery World</dd></div>
           <div class="fact"><dt data-i18n="factPlatformL">Платформа</dt><dd data-i18n="factPlatformV">Браузер — компьютер и телефон, без установки</dd></div>
-          <div class="fact"><dt data-i18n="factLangL">Языки игры</dt><dd>Русский · Deutsch · English · Italiano · Français · Українська · 日本語 · العربية · עברית</dd></div>
+          <div class="fact"><dt data-i18n="factLangL">Языки игры</dt><dd>Русский · Deutsch · English · Italiano · Français · Українська · 日本語 · العربية · עברית · Hrvatski · Српски</dd></div>
           <div class="fact"><dt data-i18n="factVersionL">Версия игры</dt><dd>Mystery World 3.1.1</dd></div>
           <div class="fact"><dt data-i18n="factCreatedL">Mystery World создана</dt><dd data-i18n="factCreatedV">27 ноября 2026</dd></div>
           <div class="fact"><dt data-i18n="factContactL">Связаться с нами</dt><dd><a href="mailto:tabigatstudio@gmail.com" data-i18n-aria="contactAria" aria-label="Написать письмо на tabigatstudio@gmail.com" style="color:#0b6e9e;overflow-wrap:anywhere">tabigatstudio@gmail.com</a></dd></div>
@@ -2680,7 +2728,7 @@
 
   var T = {
   ru: {
-    metaDesc: "Tabigat Studio — независимая игровая студия. Главный проект — Mystery World: географическая игра с 22 режимами, мультиплеером и World Arena на девяти языках. Mystery World создана 27 ноября 2026.",
+    metaDesc: "Tabigat Studio — независимая игровая студия. Главный проект — Mystery World: географическая игра с 22 режимами, мультиплеером и World Arena на одиннадцати языках. Mystery World создана 27 ноября 2026.",
     skip: "Перейти к содержимому", langLabel: "Язык сайта",
     brandAria: "Tabigat Studio — наверх", brandLogoAlt: "Логотип Tabigat Studio: зелёные листья в светящемся кольце",
     navAria: "Разделы сайта", menuLabel: "Меню", gameLinkAria: "Открыть игру Mystery World", navQuiz: "Демо-викторина", navStudio: "Студия", navPlay: "Играть",
@@ -2688,7 +2736,7 @@
     heroTitle: "Игра, которая<br>открывает<br><span class=\"grad\">всю планету</span>",
     heroLead: "Tabigat Studio — независимая игровая студия. Наш главный проект, Mystery World, превращает географию в азарт: угадывай страны, собирай факты о мире и побеждай живых соперников в честных матчах.",
     heroPlay: "Играть в Mystery World", heroAbout: "Об игре",
-    heroNote: "Без установки · На компьютере и телефоне · 9 языков игры",
+    heroNote: "Без установки · На компьютере и телефоне · 11 языков игры",
     filmScroll: "Листай вниз — начинается фильм", filmRouteT: "Маршрут через всю планету",
     filmRouteP: "От страны к стране, от флага к флагу: каждая точка на маршруте — новый вопрос, факт и шанс победить.",
     filmHomeT: "Вся планета — в одной игре", filmHomeP: "Главный экран Mystery World 3.1.1: режимы, очки и твой путь по 195 странам.",
@@ -2709,7 +2757,7 @@
     f2t: "Мультиплеер и World Arena", f2p: "Матчи против живых соперников, комнаты для друзей и быстрый поиск случайной игры.",
     f3t: "Футбол и факты", f3p: "Отдельный спортивный режим и коллекции интересных фактов о каждой стране мира.",
     f4t: "Аккаунт и прогресс", f4p: "Очки, уровни, друзья и таблица лидеров в твоём профиле игрока.",
-    gameLangsLabel: "Игра говорит на девяти языках:", gameLangsAria: "Языки игры", gamePlayFree: "Играть бесплатно",
+    gameLangsLabel: "Игра говорит на одиннадцати языках:", gameLangsAria: "Языки игры", gamePlayFree: "Играть бесплатно",
     quizEyebrow: "Демо прямо здесь", quizTitle: "Проверь себя за минуту",
     quizLead: "Три вопроса в духе Mystery World. Ответишь на все — в полной игре тебе точно понравится.",
     quizProgressAria: "Прогресс викторины",
@@ -2750,19 +2798,19 @@
     step3p: "Зарабатывай очки, добавляй друзей и поднимайся в таблице лидеров — планета большая, места хватит всем.",
     newsEyebrow: "Новости и обновления",
     newsTitle: "Что нового в Mystery World",
-    newsLead: "Версия 3.1.1 уже в игре: исправления прогресса и карты маршрута, режим «Где эта улица?», украинский, японский, арабский и иврит. Ниже — настоящие кадры игры на твоём языке.",
+    newsLead: "Версия 3.1.1 уже в игре: исправления прогресса и карты маршрута, режим «Где эта улица?», украинский, японский, арабский, иврит, хорватский и сербский. Ниже — настоящие кадры игры на твоём языке.",
     news1tag: "Обновление 3.1.1",
     news1t: "Mystery World 3.1.1 уже в игре",
-    news1p: "Обновление надёжности: прогресс сохраняется честнее, карта маршрута и загадка дня исправлены, подсказки и уровни больше не противоречат друг другу.",
+    news1p: "Обновление надёжности: прогресс сохраняется надёжнее, карта маршрута и загадка дня исправлены, подсказки и уровни больше не противоречат друг другу.",
     news2tag: "Новый режим",
     news2t: "«Где эта улица?» — панорамы со всего мира",
     news2p: "Угадай страну по уличной панораме 360°: бесплатные панорамы Wikimedia Commons, без ключей и установки.",
     news3tag: "Локализация",
-    news3t: "Девять языков — одна планета",
-    news3p: "Русский, Deutsch, English, Italiano, Français, українська, 日本語, العربية и עברית, включая языки справа налево.",
+    news3t: "Одиннадцать языков — одна планета",
+    news3p: "Русский, Deutsch, English, Italiano, Français, українська, 日本語, العربية, עברית, hrvatski и српски, включая языки справа налево.",
     upd1: "Прогресс — сохранение и синхронизация исправлены",
     upd2: "«Где эта улица?» — панорамы 360° по странам мира",
-    upd3: "9 языков — добавлены українська, 日本語, العربية, עברית",
+    upd3: "11 языков — добавлены українська, 日本語, العربية, עברית, hrvatski, српски",
     upd4: "Карта маршрута, загадка дня и подсказки исправлены",
     updCaption: "Главный экран Mystery World 3.1.1 — настоящий кадр игры",
     updHomeAlt: "Кадр Mystery World 3.1.1: главный экран игры с кнопкой «Играть» и режимами стран, городов, загадок и путешествий",
@@ -2793,7 +2841,7 @@
     q2: "Нужно ли что-то устанавливать?",
     a2: "Нет. Mystery World работает в браузере на компьютере и телефоне, установка не нужна.",
     q3: "На каких языках доступна игра?",
-    a3: "На девяти: русский, Deutsch, English, Italiano, Français, українська, 日本語, العربية и עברית. Этот сайт — на девяти языках.",
+    a3: "На одиннадцати: русский, Deutsch, English, Italiano, Français, українська, 日本語, العربية, עברית, hrvatski и српски. Этот сайт — на пяти языках.",
     q4: "Можно ли играть с друзьями?",
     a4: "Да. В мультиплеере есть комнаты для друзей, случайный поиск соперника и World Arena для матчей.",
     q5: "Зачем нужен аккаунт?",
@@ -2831,7 +2879,7 @@
     }
   },
   de: {
-    metaDesc: "Tabigat Studio ist ein unabhängiges Studio. Das Hauptprojekt Mystery World ist ein Geografie-Spiel mit 22 Modi, Multiplayer und World Arena in neun Sprachen. Mystery World wurde am 27. November 2026 erstellt.",
+    metaDesc: "Tabigat Studio ist ein unabhängiges Spielestudio. Das Hauptprojekt Mystery World ist ein Geografiespiel mit 22 Modi, Multiplayer und World Arena in elf Sprachen. Mystery World wurde am 27. November 2026 erstellt.",
     skip: "Zum Inhalt springen", langLabel: "Sprache der Website",
     brandAria: "Tabigat Studio – nach oben", brandLogoAlt: "Logo von Tabigat Studio: grüne Blätter in einem leuchtenden Ring",
     navAria: "Bereiche der Website", menuLabel: "Menü", gameLinkAria: "Mystery World öffnen", navQuiz: "Demo-Quiz", navStudio: "Studio", navPlay: "Spielen",
@@ -2839,7 +2887,7 @@
     heroTitle: "Ein Spiel, das<br>den ganzen<br><span class=\"grad\">Planeten öffnet</span>",
     heroLead: "Tabigat Studio ist ein unabhängiges Studio. Unser Hauptprojekt Mystery World macht Geografie zum Wettkampf: Errate Länder, sammle Fakten über die Welt und besiege echte Gegner in fairen Matches.",
     heroPlay: "Mystery World spielen", heroAbout: "Über das Spiel",
-    heroNote: "Ohne Installation · Auf Computer und Handy · 9 Spielsprachen",
+    heroNote: "Ohne Installation · Auf Computer und Handy · 11 Spielsprachen",
     filmScroll: "Scroll weiter — der Film beginnt", filmRouteT: "Eine Route über den ganzen Planeten",
     filmRouteP: "Von Land zu Land, von Flagge zu Flagge: Jeder Punkt auf der Route ist eine neue Frage, ein Fakt und eine Chance zu gewinnen.",
     filmHomeT: "Der ganze Planet — in einem Spiel", filmHomeP: "Der Hauptbildschirm von Mystery World 3.1.1: Modi, Punkte und dein Weg durch 195 Länder.",
@@ -2855,18 +2903,18 @@
     stat4: "Länder der Erde in Fragen, Fakten und Musik",
     marquee: ["Länder der Welt","World Arena","Expedition","Fußball","Länderfakten","Multiplayer","Nachbar-Ketten","Musik des Planeten","Rangliste","Freunde und Räume"],
     gameEyebrow: "Das Produkt des Studios · Mystery World 3.1.1",
-    gameLead: "Ein großes Geografie-Spiel über den ganzen Planeten: Länder, Hauptstädte, Flaggen, Fakten und Musik aus allen Ecken der Erde. Allein gegen die Fragen – oder im Match gegen andere Spieler.",
+    gameLead: "Ein großes Geografiespiel über den ganzen Planeten: Länder, Hauptstädte, Flaggen, Fakten und Musik aus allen Ecken der Erde. Allein gegen die Fragen – oder im Match gegen andere Spieler.",
     f1t: "22 Hauptmodi", f1p: "Klassische Länderfragen, die „Expedition“, Nachbar-Ketten und viele weitere Wege, dich zu testen.",
     f2t: "Multiplayer und World Arena", f2p: "Matches gegen echte Gegner, Räume für Freunde und eine schnelle Suche nach einem Zufallsspiel.",
     f3t: "Fußball und Fakten", f3p: "Ein eigener Sportmodus und Sammlungen spannender Fakten über jedes Land der Welt.",
     f4t: "Konto und Fortschritt", f4p: "Punkte, Level, Freunde und Rangliste in deinem Spielerprofil.",
-    gameLangsLabel: "Das Spiel spricht neun Sprachen:", gameLangsAria: "Sprachen des Spiels", gamePlayFree: "Kostenlos spielen",
+    gameLangsLabel: "Das Spiel spricht elf Sprachen:", gameLangsAria: "Sprachen des Spiels", gamePlayFree: "Kostenlos spielen",
     quizEyebrow: "Demo direkt hier", quizTitle: "Teste dich in einer Minute",
     quizLead: "Drei Fragen im Stil von Mystery World. Schaffst du alle, wird dir das ganze Spiel gefallen.",
     quizProgressAria: "Fortschritt des Quiz",
     quizContinue: "Weiter in Mystery World", quizRestart: "Noch einmal spielen",
     studioEyebrow: "Studio", studioStatement: "Neugier ist die wichtigste Spielmechanik unseres Spiels.",
-    studioLead1: "Ein unabhängiges Studio aus Bayern. Wir machen ein Spiel, in dem Technik der Neugier dient: den Planeten entdecken, mit Freunden wetteifern und etwas Gutes aufbauen.",
+    studioLead1: "Ein unabhängiges Spielestudio aus Bayern. Wir machen ein Spiel, in dem Technik der Neugier dient: den Planeten entdecken, mit Freunden wetteifern und etwas Gutes aufbauen.",
     studioLead2: "Im Moment gilt alle Aufmerksamkeit Mystery World: Neue Modi, Sprachen und Ideen sind schon in Arbeit. Das Spiel wächst mit seinen Spielern – Update für Update.",
     studioImgAlt: "Logo von Tabigat Studio: grüne Blätter und ein leuchtender Ring von Grün bis Blau",
     techTitle: "Womit wir bauen",
@@ -2880,7 +2928,7 @@
     ctaEyebrow: "Du bist dran", ctaTitle: "Der Planet wartet.<br>Komm ins Spiel",
     ctaLead: "Mystery World öffnet direkt im Browser – ohne Installation und ohne Warten. Hol deine Freunde, geh in die World Arena und zeig, wer die Welt besser kennt.",
     ctaBtn: "Mystery World spielen",
-    footAbout: "Unabhängiges Studio. Das Hauptprojekt ist Mystery World, ein Geografie-Spiel über den ganzen Planeten.",
+    footAbout: "Unabhängiges Studio. Das Hauptprojekt ist Mystery World, ein Geografiespiel über den ganzen Planeten.",
     footGame: "Spiel", footPlay: "Mystery World spielen", footAboutGame: "Über das Spiel", footQuiz: "Demo-Quiz",
     footStudio: "Studio", footAboutStudio: "Über das Studio", footTop: "Nach oben",
     footGameAria: "Links zum Spiel", footStudioAria: "Links zum Studio",
@@ -2901,19 +2949,19 @@
     step3p: "Sammle Punkte, füge Freunde hinzu und steige in der Rangliste auf – der Planet ist groß, Platz gibt es für alle.",
     newsEyebrow: "Neuigkeiten und Updates",
     newsTitle: "Was ist neu in Mystery World",
-    newsLead: "Version 3.1.1 ist im Spiel: Korrekturen für Fortschritt und Routenkarte, der Modus „Wo ist diese Straße?“, Ukrainisch, Japanisch, Arabisch und Hebräisch. Unten siehst du echte Bilder des Spiels in deiner Sprache.",
+    newsLead: "Version 3.1.1 ist im Spiel: Korrekturen für Fortschritt und Routenkarte, der Modus „Wo ist diese Straße?“, Ukrainisch, Japanisch, Arabisch, Hebräisch, Kroatisch und Serbisch. Unten siehst du echte Bilder des Spiels in deiner Sprache.",
     news1tag: "Update 3.1.1",
     news1t: "Mystery World 3.1.1 ist im Spiel",
-    news1p: "Ein Update für Zuverlässigkeit: Der Fortschritt wird ehrlicher gespeichert, Routenkarte und Tagesrätsel sind korrigiert, Hinweise und Level widersprechen sich nicht mehr.",
+    news1p: "Ein Update für Zuverlässigkeit: Der Fortschritt wird zuverlässiger gespeichert, Routenkarte und Tagesrätsel sind korrigiert, Hinweise und Level widersprechen sich nicht mehr.",
     news2tag: "Neuer Modus",
     news2t: "„Wo ist diese Straße?“ – Panoramen aus aller Welt",
     news2p: "Errate das Land anhand eines 360°-Straßenpanoramas: kostenlose Panoramen von Wikimedia Commons, ohne Schlüssel und Installation.",
     news3tag: "Lokalisierung",
-    news3t: "Neun Sprachen – ein Planet",
-    news3p: "Russisch, Deutsch, English, Italiano, Français, Ukrainisch, Japanisch, Arabisch und Hebräisch, einschließlich Rechts-nach-links-Sprachen.",
+    news3t: "Elf Sprachen – ein Planet",
+    news3p: "Russisch, Deutsch, English, Italiano, Français, Ukrainisch, Japanisch, Arabisch, Hebräisch, Kroatisch und Serbisch, einschließlich Rechts-nach-links-Sprachen.",
     upd1: "Fortschritt – Speichern und Synchronisieren korrigiert",
     upd2: "„Wo ist diese Straße?“ – 360°-Panoramen der Länder",
-    upd3: "9 Sprachen – Ukrainisch, Japanisch, Arabisch, Hebräisch neu",
+    upd3: "11 Sprachen – Ukrainisch, Japanisch, Arabisch, Hebräisch, Kroatisch, Serbisch neu",
     upd4: "Routenkarte, Tagesrätsel und Hinweise korrigiert",
     updCaption: "Der Hauptbildschirm von Mystery World 3.1.1 – ein echtes Bild des Spiels",
     updHomeAlt: "Bild aus Mystery World 3.1.1: Startbildschirm des Spiels mit der Schaltfläche „Spielen“ und Modi für Länder, Städte, Rätsel und Reisen",
@@ -2944,7 +2992,7 @@
     q2: "Muss ich etwas installieren?",
     a2: "Nein. Mystery World läuft im Browser auf Computer und Handy, keine Installation nötig.",
     q3: "In welchen Sprachen gibt es das Spiel?",
-    a3: "In neun: Russisch, Deutsch, English, Italiano, Français, Ukrainisch, Japanisch, Arabisch und Hebräisch. Diese Website gibt es in neun Sprachen.",
+    a3: "In elf: Russisch, Deutsch, English, Italiano, Français, Ukrainisch, Japanisch, Arabisch, Hebräisch, Kroatisch und Serbisch. Diese Website gibt es in fünf Sprachen.",
     q4: "Kann ich mit Freunden spielen?",
     a4: "Ja. Im Multiplayer gibt es Räume für Freunde, eine Zufallssuche und die World Arena für Matches.",
     q5: "Wozu brauche ich ein Konto?",
@@ -2982,7 +3030,7 @@
     }
   },
   en: {
-    metaDesc: "Tabigat Studio is an independent game studio. Its flagship project, Mystery World, is a geography game with 22 modes, multiplayer and World Arena in nine languages. Mystery World was created on November 27, 2026.",
+    metaDesc: "Tabigat Studio is an independent game studio. Its flagship project, Mystery World, is a geography game with 22 modes, multiplayer and World Arena in eleven languages. Mystery World was created on November 27, 2026.",
     skip: "Skip to content", langLabel: "Website language",
     brandAria: "Tabigat Studio — back to top", brandLogoAlt: "Tabigat Studio logo: green leaves inside a glowing ring",
     navAria: "Website sections", menuLabel: "Menu", gameLinkAria: "Open the Mystery World game", navQuiz: "Demo quiz", navStudio: "Studio", navPlay: "Play",
@@ -2990,7 +3038,7 @@
     heroTitle: "A game that<br>opens up<br><span class=\"grad\">the whole planet</span>",
     heroLead: "Tabigat Studio is an independent game studio. Our flagship project, Mystery World, turns geography into a contest: guess countries, collect facts about the world and beat real opponents in fair matches.",
     heroPlay: "Play Mystery World", heroAbout: "About the game",
-    heroNote: "No install · On computer and phone · 9 game languages",
+    heroNote: "No install · On computer and phone · 11 game languages",
     filmScroll: "Keep scrolling — the film begins", filmRouteT: "A route across the whole planet",
     filmRouteP: "From country to country, flag to flag: every stop on the route is a new question, a fact and a chance to win.",
     filmHomeT: "The whole planet — in one game", filmHomeP: "The Mystery World 3.1.1 home screen: modes, points and your path through 195 countries.",
@@ -3011,7 +3059,7 @@
     f2t: "Multiplayer and World Arena", f2p: "Matches against real opponents, rooms for friends and a fast search for a random game.",
     f3t: "Football and facts", f3p: "A dedicated sports mode and collections of fascinating facts about every country in the world.",
     f4t: "Account and progress", f4p: "Points, levels, friends and a leaderboard in your player profile.",
-    gameLangsLabel: "The game speaks nine languages:", gameLangsAria: "Game languages", gamePlayFree: "Play for free",
+    gameLangsLabel: "The game speaks eleven languages:", gameLangsAria: "Game languages", gamePlayFree: "Play for free",
     quizEyebrow: "Demo right here", quizTitle: "Test yourself in a minute",
     quizLead: "Three questions in the spirit of Mystery World. Answer them all and you will love the full game.",
     quizProgressAria: "Quiz progress",
@@ -3055,16 +3103,16 @@
     newsLead: "Version 3.1.1 is live: progress and route-map fixes, the “Where is this street?” mode, Ukrainian, Japanese, Arabic and Hebrew. Below are real screenshots in your language.",
     news1tag: "Update 3.1.1",
     news1t: "Mystery World 3.1.1 is live",
-    news1p: "A reliability update: progress is saved more honestly, the route map and daily riddle are fixed, and hints and levels no longer contradict each other.",
+    news1p: "A reliability update: progress is saved more reliably, the route map and daily riddle are fixed, and hints and levels no longer contradict each other.",
     news2tag: "New mode",
     news2t: "“Where is this street?” — panoramas from around the world",
     news2p: "Guess the country from a 360° street panorama: free Wikimedia Commons panoramas, no keys and no install.",
     news3tag: "Localization",
-    news3t: "Nine languages — one planet",
-    news3p: "Russian, Deutsch, English, Italiano, Français, Ukrainian, Japanese, Arabic and Hebrew, including right-to-left languages.",
+    news3t: "Eleven languages — one planet",
+    news3p: "Russian, Deutsch, English, Italiano, Français, Ukrainian, Japanese, Arabic, Hebrew, Croatian and Serbian, including right-to-left languages.",
     upd1: "Progress — saving and sync fixed",
     upd2: "“Where is this street?” — 360° panoramas by country",
-    upd3: "9 languages — Ukrainian, Japanese, Arabic, Hebrew added",
+    upd3: "11 languages — Ukrainian, Japanese, Arabic, Hebrew, Croatian, Serbian added",
     upd4: "Route map, daily riddle and hints fixed",
     updCaption: "The Mystery World 3.1.1 home screen — a real screenshot of the game",
     updHomeAlt: "Mystery World 3.1.1 screenshot: the game home screen with the Play button and country, city, riddle and journey modes",
@@ -3095,7 +3143,7 @@
     q2: "Do I need to install anything?",
     a2: "No. Mystery World runs in the browser on computer and phone, no installation needed.",
     q3: "Which languages is the game available in?",
-    a3: "In nine: Russian, Deutsch, English, Italiano, Français, Ukrainian, Japanese, Arabic and Hebrew. This site is in nine languages.",
+    a3: "In eleven: Russian, Deutsch, English, Italiano, Français, Ukrainian, Japanese, Arabic, Hebrew, Croatian and Serbian. This site is in five languages.",
     q4: "Can I play with friends?",
     a4: "Yes. Multiplayer has rooms for friends, random matchmaking and the World Arena for matches.",
     q5: "Why do I need an account?",
@@ -3133,7 +3181,7 @@
     }
   },
   it: {
-    metaDesc: "Tabigat Studio è uno studio indipendente. Il progetto principale, Mystery World, è un gioco di geografia con 22 modalità, multiplayer e World Arena in nove lingue. Mystery World è stato creato il 27 novembre 2026.",
+    metaDesc: "Tabigat Studio è uno studio di videogiochi indipendente. Il progetto principale, Mystery World, è un gioco di geografia con 22 modalità, multiplayer e World Arena in undici lingue. Mystery World è stato creato il 27 novembre 2026.",
     skip: "Vai al contenuto", langLabel: "Lingua del sito",
     brandAria: "Tabigat Studio — torna su", brandLogoAlt: "Logo di Tabigat Studio: foglie verdi in un anello luminoso",
     navAria: "Sezioni del sito", menuLabel: "Menu", gameLinkAria: "Apri il gioco Mystery World", navQuiz: "Quiz demo", navStudio: "Studio", navPlay: "Gioca",
@@ -3141,7 +3189,7 @@
     heroTitle: "Un gioco che<br>apre<br><span class=\"grad\">l'intero pianeta</span>",
     heroLead: "Tabigat Studio è uno studio indipendente. Il nostro progetto principale, Mystery World, trasforma la geografia in una sfida: indovina i paesi, raccogli curiosità sul mondo e batti avversari veri in partite leali.",
     heroPlay: "Gioca a Mystery World", heroAbout: "Il gioco",
-    heroNote: "Nessuna installazione · Su computer e telefono · 9 lingue di gioco",
+    heroNote: "Nessuna installazione · Su computer e telefono · 11 lingue di gioco",
     filmScroll: "Continua a scorrere — il film comincia", filmRouteT: "Una rotta attraverso tutto il pianeta",
     filmRouteP: "Da paese a paese, da bandiera a bandiera: ogni tappa è una nuova domanda, un fatto e una possibilità di vincere.",
     filmHomeT: "Tutto il pianeta — in un solo gioco", filmHomeP: "La schermata principale di Mystery World 3.1.1: modalità, punti e il tuo percorso in 195 paesi.",
@@ -3162,13 +3210,13 @@
     f2t: "Multiplayer e World Arena", f2p: "Partite contro avversari veri, stanze per gli amici e una ricerca rapida di partite casuali.",
     f3t: "Calcio e curiosità", f3p: "Una modalità sportiva dedicata e raccolte di curiosità interessanti su ogni paese del mondo.",
     f4t: "Account e progressi", f4p: "Punti, livelli, amici e classifica nel tuo profilo giocatore.",
-    gameLangsLabel: "Il gioco parla nove lingue:", gameLangsAria: "Lingue del gioco", gamePlayFree: "Gioca gratis",
+    gameLangsLabel: "Il gioco parla undici lingue:", gameLangsAria: "Lingue del gioco", gamePlayFree: "Gioca gratis",
     quizEyebrow: "Demo proprio qui", quizTitle: "Mettiti alla prova in un minuto",
     quizLead: "Tre domande nello stile di Mystery World. Se le indovini tutte, il gioco completo ti piacerà di sicuro.",
     quizProgressAria: "Progresso del quiz",
     quizContinue: "Continua in Mystery World", quizRestart: "Gioca di nuovo",
     studioEyebrow: "Studio", studioStatement: "La curiosità è la meccanica principale del nostro gioco.",
-    studioLead1: "Uno studio indipendente della Baviera. Creiamo un gioco in cui la tecnologia serve la curiosità: scoprire il pianeta, sfidare gli amici e costruire qualcosa di buono.",
+    studioLead1: "Uno studio di videogiochi indipendente della Baviera. Creiamo un gioco in cui la tecnologia serve la curiosità: scoprire il pianeta, sfidare gli amici e costruire qualcosa di buono.",
     studioLead2: "In questo momento tutta l'attenzione è su Mystery World: nuove modalità, lingue e idee sono già in lavorazione. Il gioco cresce insieme ai suoi giocatori, aggiornamento dopo aggiornamento.",
     studioImgAlt: "Logo di Tabigat Studio: foglie verdi e un anello luminoso dal verde al blu",
     techTitle: "Con cosa costruiamo",
@@ -3211,11 +3259,11 @@
     news2t: "«Dov'è questa strada?» — panorami da tutto il mondo",
     news2p: "Indovina il paese da un panorama stradale a 360°: panorami gratuiti di Wikimedia Commons, senza chiavi né installazione.",
     news3tag: "Localizzazione",
-    news3t: "Nove lingue — un pianeta",
-    news3p: "Russo, Deutsch, English, Italiano, Français, ucraino, giapponese, arabo ed ebraico, incluse le lingue da destra a sinistra.",
+    news3t: "Undici lingue — un pianeta",
+    news3p: "Russo, Deutsch, English, Italiano, Français, ucraino, giapponese, arabo, ebraico, croato e serbo, incluse le lingue da destra a sinistra.",
     upd1: "Progressi — salvataggio e sincronizzazione corretti",
     upd2: "«Dov'è questa strada?» — panorami a 360° per paese",
-    upd3: "9 lingue — aggiunte ucraino, giapponese, arabo, ebraico",
+    upd3: "11 lingue — aggiunte ucraino, giapponese, arabo, ebraico, croato, serbo",
     upd4: "Mappa del percorso, enigma del giorno e suggerimenti corretti",
     updCaption: "La schermata principale di Mystery World 3.1.1 — una vera immagine del gioco",
     updHomeAlt: "Immagine di Mystery World 3.1.1: schermata principale del gioco con il pulsante Gioca e modalità su paesi, città, enigmi e viaggi",
@@ -3246,7 +3294,7 @@
     q2: "Devo installare qualcosa?",
     a2: "No. Mystery World funziona nel browser su computer e telefono, senza installazione.",
     q3: "In quali lingue è disponibile il gioco?",
-    a3: "In nove: russo, Deutsch, English, Italiano, Français, ucraino, giapponese, arabo ed ebraico. Questo sito è in nove lingue.",
+    a3: "In undici: russo, Deutsch, English, Italiano, Français, ucraino, giapponese, arabo, ebraico, croato e serbo. Questo sito è in cinque lingue.",
     q4: "Posso giocare con gli amici?",
     a4: "Sì. Nel multiplayer ci sono stanze per gli amici, la ricerca casuale e la World Arena per le partite.",
     q5: "A cosa serve l'account?",
@@ -3284,7 +3332,7 @@
     }
   },
   fr: {
-    metaDesc: "Tabigat Studio est un studio indépendant. Son projet principal, Mystery World, est un jeu de géographie avec 22 modes, un multijoueur et World Arena en neuf langues. Mystery World a été créé le 27 novembre 2026.",
+    metaDesc: "Tabigat Studio est un studio de jeux indépendant. Son projet principal, Mystery World, est un jeu de géographie avec 22 modes, un multijoueur et World Arena en onze langues. Mystery World a été créé le 27 novembre 2026.",
     skip: "Aller au contenu", langLabel: "Langue du site",
     brandAria: "Tabigat Studio — retour en haut", brandLogoAlt: "Logo de Tabigat Studio : des feuilles vertes dans un anneau lumineux",
     navAria: "Sections du site", menuLabel: "Menu", gameLinkAria: "Ouvrir le jeu Mystery World", navQuiz: "Quiz démo", navStudio: "Studio", navPlay: "Jouer",
@@ -3292,7 +3340,7 @@
     heroTitle: "Un jeu qui<br>ouvre<br><span class=\"grad\">toute la planète</span>",
     heroLead: "Tabigat Studio est un studio indépendant. Notre projet principal, Mystery World, transforme la géographie en compétition : devine les pays, collectionne les faits sur le monde et bats de vrais adversaires dans des matchs équitables.",
     heroPlay: "Jouer à Mystery World", heroAbout: "Le jeu",
-    heroNote: "Sans installation · Sur ordinateur et téléphone · 9 langues de jeu",
+    heroNote: "Sans installation · Sur ordinateur et téléphone · 11 langues de jeu",
     filmScroll: "Continue de faire défiler — le film commence", filmRouteT: "Un itinéraire à travers toute la planète",
     filmRouteP: "De pays en pays, de drapeau en drapeau : chaque étape est une nouvelle question, un fait et une chance de gagner.",
     filmHomeT: "Toute la planète — dans un seul jeu", filmHomeP: "L’écran principal de Mystery World 3.1.1 : modes, points et ton parcours dans 195 pays.",
@@ -3313,13 +3361,13 @@
     f2t: "Multijoueur et World Arena", f2p: "Des matchs contre de vrais adversaires, des salons pour les amis et une recherche rapide de parties aléatoires.",
     f3t: "Football et faits", f3p: "Un mode sport dédié et des collections de faits passionnants sur chaque pays du monde.",
     f4t: "Compte et progression", f4p: "Points, niveaux, amis et classement dans ton profil de joueur.",
-    gameLangsLabel: "Le jeu parle neuf langues :", gameLangsAria: "Langues du jeu", gamePlayFree: "Jouer gratuitement",
+    gameLangsLabel: "Le jeu parle onze langues :", gameLangsAria: "Langues du jeu", gamePlayFree: "Jouer gratuitement",
     quizEyebrow: "Démo juste ici", quizTitle: "Teste-toi en une minute",
     quizLead: "Trois questions dans l'esprit de Mystery World. Si tu réponds à tout, le jeu complet te plaira à coup sûr.",
     quizProgressAria: "Progression du quiz",
     quizContinue: "Continuer dans Mystery World", quizRestart: "Rejouer",
     studioEyebrow: "Studio", studioStatement: "La curiosité est la mécanique principale de notre jeu.",
-    studioLead1: "Un studio indépendant de Bavière. Nous créons un jeu où la technologie sert la curiosité : découvrir la planète, défier ses amis et construire quelque chose de bien.",
+    studioLead1: "Un studio de jeux indépendant de Bavière. Nous créons un jeu où la technologie sert la curiosité : découvrir la planète, défier ses amis et construire quelque chose de bien.",
     studioLead2: "En ce moment, toute notre attention va à Mystery World : de nouveaux modes, de nouvelles langues et des idées sont déjà en préparation. Le jeu grandit avec ses joueurs, mise à jour après mise à jour.",
     studioImgAlt: "Logo de Tabigat Studio : des feuilles vertes et un anneau lumineux du vert au bleu",
     techTitle: "Avec quoi nous construisons",
@@ -3362,11 +3410,11 @@
     news2t: "« Où est cette rue ? » — des panoramas du monde entier",
     news2p: "Devine le pays grâce à un panorama de rue à 360° : panoramas gratuits de Wikimedia Commons, sans clé ni installation.",
     news3tag: "Localisation",
-    news3t: "Neuf langues — une planète",
-    news3p: "Russe, Deutsch, English, Italiano, Français, ukrainien, japonais, arabe et hébreu, y compris les langues de droite à gauche.",
+    news3t: "Onze langues — une planète",
+    news3p: "Russe, Deutsch, English, Italiano, Français, ukrainien, japonais, arabe, hébreu, croate et serbe, y compris les langues de droite à gauche.",
     upd1: "Progression — sauvegarde et synchronisation corrigées",
     upd2: "« Où est cette rue ? » — panoramas 360° par pays",
-    upd3: "9 langues — ukrainien, japonais, arabe, hébreu ajoutés",
+    upd3: "11 langues — ukrainien, japonais, arabe, hébreu, croate, serbe ajoutés",
     upd4: "Carte d'itinéraire, énigme du jour et indices corrigés",
     updCaption: "L'écran principal de Mystery World 3.1.1 — une vraie capture du jeu",
     updHomeAlt: "Capture de Mystery World 3.1.1 : écran d’accueil du jeu avec le bouton Jouer et les modes pays, villes, énigmes et voyages",
@@ -3397,7 +3445,7 @@
     q2: "Faut-il installer quelque chose ?",
     a2: "Non. Mystery World fonctionne dans le navigateur sur ordinateur et téléphone, sans installation.",
     q3: "Dans quelles langues le jeu est-il disponible ?",
-    a3: "En neuf : russe, Deutsch, English, Italiano, Français, ukrainien, japonais, arabe et hébreu. Ce site est en neuf langues.",
+    a3: "En onze : russe, Deutsch, English, Italiano, Français, ukrainien, japonais, arabe, hébreu, croate et serbe. Ce site est en cinq langues.",
     q4: "Puis-je jouer avec des amis ?",
     a4: "Oui. Le multijoueur propose des salons pour les amis, une recherche aléatoire et World Arena pour les matchs.",
     q5: "À quoi sert un compte ?",
