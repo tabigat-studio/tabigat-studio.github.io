@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="description" id="meta-description" content="Tabigat Studio — независимая игровая студия. Главный проект — Mystery World: географическая игра с 22 режимами, мультиплеером и World Arena на одиннадцати языках.">
+<meta name="description" id="meta-description" content="Tabigat Studio — независимая студия. Главный проект — Mystery World 3.2: географическая игра с 22 режимами, мультиплеером и World Arena на одиннадцати языках. Ещё проекты студии: Tabi и Tabi Calories..">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Tabigat Studio — Mystery World">
-<meta property="og:description" id="og-description" content="Tabigat Studio — независимая игровая студия. Главный проект — Mystery World: географическая игра с 22 режимами, мультиплеером и World Arena на одиннадцати языках.">
+<meta property="og:description" id="og-description" content="Tabigat Studio — независимая студия. Главный проект — Mystery World 3.2: географическая игра с 22 режимами, мультиплеером и World Arena на одиннадцати языках. Ещё проекты студии: Tabi и Tabi Calories..">
 <meta property="og:site_name" content="Tabigat Studio">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:locale:alternate" content="de_DE">
@@ -20,10 +20,10 @@
 <meta property="og:image:alt" content="Mystery World — Tabigat Studio">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Tabigat Studio — Mystery World">
-<meta name="twitter:description" id="twitter-description" content="Tabigat Studio — независимая игровая студия. Главный проект — Mystery World: географическая игра с 22 режимами, мультиплеером и World Arena на одиннадцати языках.">
+<meta name="twitter:description" id="twitter-description" content="Tabigat Studio — независимая студия. Главный проект — Mystery World 3.2: географическая игра с 22 режимами, мультиплеером и World Arena на одиннадцати языках. Ещё проекты студии: Tabi и Tabi Calories..">
 <meta name="twitter:image" content="https://tabigat-studio.github.io/assets/mystery-world-logo.png">
 <meta name="theme-color" content="#02081c">
-<meta name="site-version" content="2026-12-30-film-19">
+<meta name="site-version" content="2026-12-30-film-20">
 <link rel="canonical" href="https://tabigat-studio.github.io/">
 <link rel="icon" type="image/jpeg" href="assets/tabigat-studio-logo.jpg">
 <title>Tabigat Studio — Mystery World</title>
@@ -2204,6 +2204,21 @@
     body::before{display:none}
     .film-on .feature,.film-on .step,.film-on .stat,.film-on .shot-card,.film-on .news-card{transition:none}
   }
+
+  /* ---------- film-20: studio projects ---------- */
+  .projects-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:44px}
+  .project-card{border:1px solid var(--line);border-radius:26px;overflow:hidden;background:linear-gradient(170deg,var(--surface-2),rgba(7,24,61,.55) 75%);display:flex;flex-direction:column;padding:30px;min-width:0}
+  .project-card .icon{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;margin-bottom:22px;background:rgba(25,200,245,.13);color:var(--accent);border:1px solid rgba(25,200,245,.35)}
+  .project-card.cal .icon{background:rgba(142,230,58,.12);color:var(--lime);border-color:rgba(142,230,58,.35)}
+  .project-card h3{font-size:1.55rem;line-height:1.2;margin:0 0 12px}
+  .project-card p{margin:0;color:var(--muted);overflow-wrap:break-word}
+  .project-card .btn{margin-top:auto;align-self:flex-start}
+  .project-card .project-spacer{height:24px}
+  .film-on .project-card{transition:transform .45s cubic-bezier(.22,.61,.21,1),border-color .45s ease,box-shadow .45s ease}
+  @media (hover:hover){.film-on .project-card:hover{transform:translateY(-4px);border-color:rgba(88,180,240,.55);box-shadow:0 24px 50px -24px rgba(0,0,0,.8),0 0 0 1px rgba(25,200,245,.12)}}
+  @media (max-width:880px){.projects-grid{grid-template-columns:1fr}}
+  @media (max-width:640px){.project-card{padding:24px}.project-card .btn{align-self:stretch}}
+  @media (prefers-reduced-motion:reduce){.film-on .project-card{transition:none}}
 </style>
 </head>
 <body>
@@ -2213,8 +2228,8 @@
 <header class="nav">
   <div class="announce">
     <div class="wrap">
-      <span class="ver">3.1.1</span>
-      <span data-i18n="announce">Mystery World 3.1.1 уже доступна</span>
+      <span class="ver">3.2</span>
+      <span data-i18n="announce">Mystery World 3.2 уже доступна</span>
       <a href="https://tabigat-studio.github.io/mystery-world/"><span data-i18n="navPlay">Играть</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -2225,6 +2240,7 @@
     </a>
     <nav data-i18n-aria="navAria" aria-label="Разделы сайта">
       <a href="#mystery-world">Mystery World</a>
+      <a href="#projects" data-i18n="navProjects">Проекты</a>
       <a href="#news" data-i18n="navNews">Новости</a>
       <a href="#quiz" data-i18n="navQuiz">Демо-викторина</a>
       <a href="#studio" data-i18n="navStudio">Студия</a>
@@ -2248,7 +2264,8 @@
     <div class="wrap">
       <nav data-i18n-aria="navAria" aria-label="Разделы сайта">
         <a href="#mystery-world">Mystery World</a>
-        <a href="#news" data-i18n="navNews">Новости</a>
+        <a href="#projects" data-i18n="navProjects">Проекты</a>
+      <a href="#news" data-i18n="navNews">Новости</a>
         <a href="#quiz" data-i18n="navQuiz">Демо-викторина</a>
         <a href="#studio" data-i18n="navStudio">Студия</a>
         <a href="#faq">FAQ</a>
@@ -2280,7 +2297,7 @@
           <li data-i18n="plat1">Браузер</li>
           <li data-i18n="plat2">Компьютер</li>
           <li data-i18n="plat3">Телефон</li>
-          <li data-i18n="plat4">Версия 3.1.1</li>
+          <li data-i18n="plat4">Версия 3.2</li>
         </ul>
       </div>
             <div class="hero-card">
@@ -2322,12 +2339,12 @@
         <div class="film-scene has-shot" data-film-scene="2">
           <p class="film-chapter" aria-hidden="true">03 / 06</p>
           <div class="film-copy">
-            <span class="news-tag" data-i18n="news1tag">Обновление 3.1.1</span>
+            <span class="news-tag" data-i18n="news1tag">Обновление 3.2</span>
             <h2 class="film-title" data-i18n="filmHomeT">Вся планета — в одной игре</h2>
-            <p class="lead" data-i18n="filmHomeP">Главный экран Mystery World 3.1.1: режимы, очки и твой путь по 195 странам.</p>
+            <p class="lead" data-i18n="filmHomeP">Главный экран Mystery World 3.2: режимы, очки и твой путь по 195 странам.</p>
           </div>
           <figure class="film-shot" data-film-shot="0">
-            <img data-shot="home" src="assets/mw31-ru-home.png" width="640" height="1046" decoding="async" data-i18n-alt="updHomeAlt" alt="Кадр Mystery World 3.1.1: главный экран игры с кнопкой «Играть» и режимами стран, городов, загадок и путешествий" loading="lazy">
+            <img data-shot="home" src="assets/mw31-ru-home.png" width="640" height="1046" decoding="async" data-i18n-alt="updHomeAlt" alt="Кадр Mystery World 3.2: главный экран игры с кнопкой «Играть» и режимами стран, городов, загадок и путешествий" loading="lazy">
           </figure>
         </div>
 
@@ -2374,7 +2391,7 @@
         <div class="stat"><b>22</b><span data-i18n="stat1">основных режима — от классики до «Экспедиции»</span></div>
         <div class="stat"><b>11</b><span data-i18n="stat2">языков интерфейса для игроков по всему миру</span></div>
         <div class="stat"><b>195</b><span data-i18n="stat4">стран планеты в вопросах, фактах и музыке</span></div>
-        <div class="stat"><b>3.1.1</b><span data-i18n="stat3">актуальная версия игры с World Arena и «Футболом»</span></div>
+        <div class="stat"><b>3.2</b><span data-i18n="stat3">актуальная версия игры с World Arena и «Футболом»</span></div>
       </div>
   </section>
 
@@ -2460,27 +2477,58 @@
   </section>
 
 
-  <section class="section" id="news">
+
+  <section class="section" id="projects">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="projEyebrow">Проекты студии</p>
+      <h2 data-i18n="projTitle">Не только игра</h2>
+      <p class="lead" style="margin-top:16px" data-i18n="projLead">Рядом с Mystery World студия растит Tabi — собственного ИИ-помощника — и приложение Tabi Calories, где Tabi считает еду.</p>
+      <div class="projects-grid">
+        <article class="project-card">
+          <div class="icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M20.2 15.5c1.6-1 2.3-2.2 1.8-3.4-.8-2-4.6-2.6-9-1.6M3.8 8.5C2.2 9.5 1.5 10.7 2 11.9c.8 2 4.6 2.6 9 1.6M12 2.5v3M12 18.5v3"/></svg>
+          </div>
+          <span class="news-tag" data-i18n="tabiTag">Собственный ИИ студии</span>
+          <h3>Tabi</h3>
+          <p data-i18n="tabiP">Веб-приложение с аккаунтами, личными чатами и памятью. У Tabi собственный мозг без чужих моделей: он отвечает, программирует и создаёт картинки, музыку, видео, сайты и плагины — и честно растёт шаг за шагом.</p>
+          <div class="project-spacer"></div>
+          <a class="btn btn-primary" href="https://tabigat-studio.github.io/tabi/"><span data-i18n="tabiBtn">Открыть Tabi</span> <span class="arrow" aria-hidden="true">→</span></a>
+        </article>
+        <article class="project-card cal">
+          <div class="icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7.5c0-2 1.2-3.6 3.2-4.2.2 2.1-1 3.8-3.2 4.2z"/><path d="M12 8c1.4-1.2 4.6-1.4 6.2.6 1.8 2.2 1.2 6.4-.6 9.4-1.2 2-2.6 3.4-4.1 3.2-1-.1-1.6-.5-2.5-.5s-1.5.4-2.5.5C7 21.4 5.6 20 4.4 18 2.6 15 2 10.8 3.8 8.6 5.4 6.6 8.6 6.8 10 8c.6.5 1.4.5 2 0z"/></svg>
+          </div>
+          <span class="news-tag" data-i18n="calTag">Калории с Tabi</span>
+          <h3>Tabi Calories</h3>
+          <p data-i18n="calP">Отдельное приложение подсчёта калорий: внутри Tabi оценивает еду по фото и по словам, ведёт дневник, цель на день и белки, жиры и углеводы. Оценка приблизительная — на редких блюдах Tabi ещё может ошибиться.</p>
+          <div class="project-spacer"></div>
+          <a class="btn btn-lime" href="https://tabigat-studio.github.io/tabi-calories/"><span data-i18n="calBtn">Открыть Tabi Calories</span> <span class="arrow" aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0" id="news">
     <div class="wrap">
       <p class="eyebrow" data-i18n="newsEyebrow">Новости и обновления</p>
       <h2 data-i18n="newsTitle">Что нового в Mystery World</h2>
       <p class="lead" style="margin-top:16px" data-i18n="newsLead">Игра развивается обновление за обновлением. Вот главное на сегодня.</p>
       <div class="update-panel">
         <div class="update-copy">
-          <span class="news-tag" data-i18n="news1tag">Обновление 3.1.1</span>
-          <h3 data-i18n="news1t">Mystery World 3.1.1 уже в игре</h3>
-          <p data-i18n="news1p">Обновление надёжности: прогресс сохраняется надёжнее, карта маршрута и загадка дня исправлены, подсказки и уровни больше не противоречат друг другу.</p>
+          <span class="news-tag" data-i18n="news1tag">Обновление 3.2</span>
+          <h3 data-i18n="news1t">Mystery World 3.2 уже в игре</h3>
+          <p data-i18n="news1p">Новое обновление игры: исправления и улучшения, чтобы прогресс, матчи и режимы работали надёжнее. Играй прямо в браузере — версия 3.2 уже доступна.</p>
           <ul class="update-list">
-            <li data-i18n="upd1">Прогресс — сохранение и синхронизация исправлены</li>
+            <li data-i18n="upd1">Версия 3.2 — обновление и исправления уже в игре</li>
             <li data-i18n="upd2">«Где эта улица?» — панорамы 360° по странам мира</li>
-            <li data-i18n="upd3">11 языков — добавлены українська, 日本語, العربية, עברית, hrvatski, српски</li>
-            <li data-i18n="upd4">Карта маршрута, загадка дня и подсказки исправлены</li>
+            <li data-i18n="upd3">11 языков игры, включая языки справа налево</li>
+            <li data-i18n="upd4">«Где эта улица?» — панорамы 360° по странам мира</li>
           </ul>
           <a class="btn btn-lime" href="https://tabigat-studio.github.io/mystery-world/"><span data-i18n="heroPlay">Играть в Mystery World</span> <span class="arrow" aria-hidden="true">→</span></a>
         </div>
         <figure class="update-shot">
-          <img data-shot="home" src="assets/mw31-ru-home.png" width="640" height="1046" data-i18n-alt="updHomeAlt" alt="Кадр Mystery World 3.1.1: главный экран игры с кнопкой «Играть» и режимами стран, городов, загадок и путешествий" loading="lazy">
-          <figcaption data-i18n="updCaption">Главный экран Mystery World 3.1.1 — настоящий кадр игры</figcaption>
+          <img data-shot="home" src="assets/mw31-ru-home.png" width="640" height="1046" data-i18n-alt="updHomeAlt" alt="Кадр Mystery World 3.2: главный экран игры с кнопкой «Играть» и режимами стран, городов, загадок и путешествий" loading="lazy">
+          <figcaption data-i18n="updCaption">Главный экран Mystery World 3.2 — настоящий кадр игры</figcaption>
         </figure>
       </div>
 
@@ -2554,7 +2602,7 @@
           <h2>Tabigat Studio</h2>
           <p class="studio-statement" data-i18n="studioStatement">Любопытство — главная механика нашей игры.</p>
           <p class="lead" data-i18n="studioLead1">Независимая студия из Баварии. Мы делаем игру, в которой технологии служат любопытству: узнать планету, сразиться с друзьями и построить что-то доброе.</p>
-          <p class="lead" data-i18n="studioLead2">Сейчас всё внимание — Mystery World: новые режимы, языки и идеи уже в работе. Игра растёт вместе со своими игроками, обновление за обновлением.</p>
+          <p class="lead" data-i18n="studioLead2">Главное внимание — Mystery World, а рядом растут Tabi и Tabi Calories. Проекты развиваются обновление за обновлением вместе со своими игроками и пользователями.</p>
         </div>
         <div class="studio-card">
           <img src="assets/tabigat-studio-logo.jpg" width="960" height="960" decoding="async" loading="lazy" data-i18n-alt="studioImgAlt" alt="Логотип Tabigat Studio: зелёные листья и светящееся кольцо от зелёного к голубому" >
@@ -2576,9 +2624,10 @@
         <dl>
           <div class="fact"><dt data-i18n="factBaseL">База студии</dt><dd data-i18n="factBaseV">Бавария, Германия</dd></div>
           <div class="fact"><dt data-i18n="factProjectL">Главный проект</dt><dd>Mystery World</dd></div>
+          <div class="fact"><dt data-i18n="factProjectsL">Другие проекты</dt><dd>Tabi · Tabi Calories</dd></div>
           <div class="fact"><dt data-i18n="factPlatformL">Платформа</dt><dd data-i18n="factPlatformV">Браузер — компьютер и телефон, без установки</dd></div>
           <div class="fact"><dt data-i18n="factLangL">Языки игры</dt><dd>Русский · Deutsch · English · Italiano · Français · Українська · 日本語 · العربية · עברית · Hrvatski · Српски</dd></div>
-          <div class="fact"><dt data-i18n="factVersionL">Версия игры</dt><dd>Mystery World 3.1.1</dd></div>
+          <div class="fact"><dt data-i18n="factVersionL">Версия игры</dt><dd>Mystery World 3.2</dd></div>
           <div class="fact"><dt data-i18n="factCreatedL">Mystery World создана</dt><dd data-i18n="factCreatedV">27 ноября 2026</dd></div>
           <div class="fact"><dt data-i18n="factContactL">Связаться с нами</dt><dd><a href="mailto:tabigatstudio@gmail.com" data-i18n-aria="contactAria" aria-label="Написать письмо на tabigatstudio@gmail.com" style="color:#0b6e9e;overflow-wrap:anywhere">tabigatstudio@gmail.com</a></dd></div>
         </dl>
@@ -2616,6 +2665,7 @@
         <details><summary data-i18n="q3">На каких языках доступна игра?</summary><p data-i18n="a3">На пяти: русский, Deutsch, English, Italiano и Français. Язык переключается и в игре, и на этом сайте.</p></details>
         <details><summary data-i18n="q4">Можно ли играть с друзьями?</summary><p data-i18n="a4">Да. В мультиплеере есть комнаты для друзей, случайный поиск соперника и World Arena для матчей.</p></details>
         <details><summary data-i18n="q5">Зачем нужен аккаунт?</summary><p data-i18n="a5">Аккаунт хранит твой профиль: очки, уровни, друзей и место в таблице лидеров. Начать знакомство с игрой можно сразу.</p></details>
+              <details><summary data-i18n="q6">Что ещё делает студия, кроме игры?</summary><p data-i18n="a6">Tabi — собственного ИИ-помощника с аккаунтами и памятью — и Tabi Calories, приложение подсчёта калорий по фото и по словам. Ссылки — в разделе «Проекты» выше.</p></details>
       </div>
     </div>
   </section>
@@ -2676,7 +2726,7 @@
           <img src="assets/tabigat-studio-logo.jpg" width="960" height="960" decoding="async" data-i18n-alt="footLogoAlt" alt="Логотип Tabigat Studio" loading="lazy">
           <span class="brand-name">Tabigat<small>STUDIO</small></span>
         </a>
-        <p class="foot-about" data-i18n="footAbout">Независимая игровая студия. Главный проект — Mystery World, географическая игра про всю планету.</p>
+        <p class="foot-about" data-i18n="footAbout">Независимая студия. Главный проект — Mystery World, географическая игра про всю планету. Ещё проекты: Tabi и Tabi Calories.</p>
       </div>
       <div class="foot-col">
         <h3 data-i18n="footGame">Игра</h3>
@@ -2685,6 +2735,8 @@
           <a href="#mystery-world" data-i18n="footAboutGame">Об игре</a>
           <a href="#news" data-i18n="navNews">Новости</a>
           <a href="#quiz" data-i18n="footQuiz">Демо-викторина</a>
+          <a href="https://tabigat-studio.github.io/tabi/">Tabi <span aria-hidden="true">→</span></a>
+          <a href="https://tabigat-studio.github.io/tabi-calories/">Tabi Calories <span aria-hidden="true">→</span></a>
         </nav>
       </div>
       <div class="foot-col">
@@ -2712,7 +2764,7 @@
     <div class="foot-base">
       <span>© <span id="year">2026</span> Tabigat Studio</span>
       <a href="mailto:tabigatstudio@gmail.com" data-i18n-aria="contactAria" aria-label="Написать письмо на tabigatstudio@gmail.com">tabigatstudio@gmail.com</a>
-      <span>Mystery World 3.1.1</span>
+      <span>Mystery World 3.2</span>
     </div>
   </div>
 </footer>
@@ -2728,18 +2780,18 @@
 
   var T = {
   ru: {
-    metaDesc: "Tabigat Studio — независимая игровая студия. Главный проект — Mystery World: географическая игра с 22 режимами, мультиплеером и World Arena на одиннадцати языках. Mystery World создана 27 ноября 2026.",
+    metaDesc: "Tabigat Studio — независимая студия. Главный проект — Mystery World 3.2: географическая игра с 22 режимами, мультиплеером и World Arena на одиннадцати языках. Ещё проекты студии: Tabi и Tabi Calories. Mystery World создана 27 ноября 2026.",
     skip: "Перейти к содержимому", langLabel: "Язык сайта",
     brandAria: "Tabigat Studio — наверх", brandLogoAlt: "Логотип Tabigat Studio: зелёные листья в светящемся кольце",
     navAria: "Разделы сайта", menuLabel: "Меню", gameLinkAria: "Открыть игру Mystery World", navQuiz: "Демо-викторина", navStudio: "Студия", navPlay: "Играть",
-    heroStatus: "Mystery World 3.1.1 уже доступна — играй прямо в браузере",
+    heroStatus: "Mystery World 3.2 уже доступна — играй прямо в браузере",
     heroTitle: "Игра, которая<br>открывает<br><span class=\"grad\">всю планету</span>",
     heroLead: "Tabigat Studio — независимая игровая студия. Наш главный проект, Mystery World, превращает географию в азарт: угадывай страны, собирай факты о мире и побеждай живых соперников в честных матчах.",
     heroPlay: "Играть в Mystery World", heroAbout: "Об игре",
     heroNote: "Без установки · На компьютере и телефоне · 11 языков игры",
     filmScroll: "Листай вниз — начинается фильм", filmRouteT: "Маршрут через всю планету",
     filmRouteP: "От страны к стране, от флага к флагу: каждая точка на маршруте — новый вопрос, факт и шанс победить.",
-    filmHomeT: "Вся планета — в одной игре", filmHomeP: "Главный экран Mystery World 3.1.1: режимы, очки и твой путь по 195 странам.",
+    filmHomeT: "Вся планета — в одной игре", filmHomeP: "Главный экран Mystery World 3.2: режимы, очки и твой путь по 195 странам.",
     filmFinalT: "Планета ждёт. Твой ход.",
     updateBtn: "Доступно обновление — обновить",
     heroImgAlt: "Планета Земля с логотипа Mystery World: тёмно-синяя, с материками и светящимся кольцом орбиты",
@@ -2751,7 +2803,7 @@
     stat3: "актуальная версия игры с World Arena и «Футболом»",
     stat4: "стран планеты в вопросах, фактах и музыке",
     marquee: ["Страны мира","World Arena","Экспедиция","Футбол","Факты о странах","Мультиплеер","Цепочки соседей","Музыка планеты","Таблица лидеров","Друзья и комнаты"],
-    gameEyebrow: "Продукт студии · Mystery World 3.1.1",
+    gameEyebrow: "Продукт студии · Mystery World 3.2",
     gameLead: "Большая географическая игра про всю планету: страны, столицы, флаги, факты и музыка разных уголков Земли. Один на один с вопросами — или в матче против других игроков.",
     f1t: "22 основных режима", f1p: "Классические вопросы о странах, «Экспедиция», цепочки соседей и ещё много способов проверить себя.",
     f2t: "Мультиплеер и World Arena", f2p: "Матчи против живых соперников, комнаты для друзей и быстрый поиск случайной игры.",
@@ -2764,7 +2816,7 @@
     quizContinue: "Продолжить в Mystery World", quizRestart: "Пройти ещё раз",
     studioEyebrow: "Студия", studioStatement: "Любопытство — главная механика нашей игры.",
     studioLead1: "Независимая студия из Баварии. Мы делаем игру, в которой технологии служат любопытству: узнать планету, сразиться с друзьями и построить что-то доброе.",
-    studioLead2: "Сейчас всё внимание — Mystery World: новые режимы, языки и идеи уже в работе. Игра растёт вместе со своими игроками, обновление за обновлением.",
+    studioLead2: "Главное внимание — Mystery World, а рядом растут Tabi и Tabi Calories. Проекты развиваются обновление за обновлением вместе со своими игроками и пользователями.",
     studioImgAlt: "Логотип Tabigat Studio: зелёные листья и светящееся кольцо от зелёного к голубому",
     techTitle: "На чём мы строим",
     techText: "Лёгкий стек без лишней тяжести: игра быстро открывается в любом браузере и не требует установки.",
@@ -2777,17 +2829,30 @@
     ctaEyebrow: "Твой ход", ctaTitle: "Планета ждёт.<br>Заходи в игру",
     ctaLead: "Mystery World открывается прямо в браузере — без установки и ожидания. Собери друзей, зайди в World Arena и покажи, кто лучше знает мир.",
     ctaBtn: "Играть в Mystery World",
-    footAbout: "Независимая игровая студия. Главный проект — Mystery World, географическая игра про всю планету.",
+    footAbout: "Независимая студия. Главный проект — Mystery World, географическая игра про всю планету. Ещё проекты: Tabi и Tabi Calories.",
     footGame: "Игра", footPlay: "Играть в Mystery World", footAboutGame: "Об игре", footQuiz: "Демо-викторина",
     footStudio: "Студия", footAboutStudio: "О студии", footTop: "Наверх",
     footGameAria: "Ссылки на игру", footStudioAria: "Ссылки студии",
     footLogoAlt: "Логотип Tabigat Studio",
-    announce: "Mystery World 3.1.1 уже доступна",
+    announce: "Mystery World 3.2 уже доступна",
     navNews: "Новости",
+    navProjects: "Проекты",
+    projEyebrow: "Проекты студии",
+    projTitle: "Не только игра",
+    projLead: "Рядом с Mystery World студия растит Tabi — собственного ИИ-помощника — и приложение Tabi Calories, где Tabi считает еду.",
+    tabiTag: "Собственный ИИ студии",
+    tabiP: "Веб-приложение с аккаунтами, личными чатами и памятью. У Tabi собственный мозг без чужих моделей: он отвечает, программирует и создаёт картинки, музыку, видео, сайты и плагины — и честно растёт шаг за шагом.",
+    tabiBtn: "Открыть Tabi",
+    calTag: "Калории с Tabi",
+    calP: "Отдельное приложение подсчёта калорий: внутри Tabi оценивает еду по фото и по словам, ведёт дневник, цель на день и белки, жиры и углеводы. Оценка приблизительная — на редких блюдах Tabi ещё может ошибиться.",
+    calBtn: "Открыть Tabi Calories",
+    factProjectsL: "Другие проекты",
+    q6: "Что ещё делает студия, кроме игры?",
+    a6: "Tabi — собственного ИИ-помощника с аккаунтами и памятью — и Tabi Calories, приложение подсчёта калорий по фото и по словам. Ссылки — в разделе «Проекты» выше.",
     plat1: "Браузер",
     plat2: "Компьютер",
     plat3: "Телефон",
-    plat4: "Версия 3.1.1",
+    plat4: "Версия 3.2",
     howEyebrow: "Как играть",
     howTitle: "Три шага — и ты в игре",
     step1t: "Открой в браузере",
@@ -2798,22 +2863,22 @@
     step3p: "Зарабатывай очки, добавляй друзей и поднимайся в таблице лидеров — планета большая, места хватит всем.",
     newsEyebrow: "Новости и обновления",
     newsTitle: "Что нового в Mystery World",
-    newsLead: "Версия 3.1.1 уже в игре: исправления прогресса и карты маршрута, режим «Где эта улица?», украинский, японский, арабский, иврит, хорватский и сербский. Ниже — настоящие кадры игры на твоём языке.",
-    news1tag: "Обновление 3.1.1",
-    news1t: "Mystery World 3.1.1 уже в игре",
-    news1p: "Обновление надёжности: прогресс сохраняется надёжнее, карта маршрута и загадка дня исправлены, подсказки и уровни больше не противоречат друг другу.",
+    newsLead: "Версия 3.2 уже в игре: обновление и исправления, 22 режима, «Футбол», World Arena и одиннадцать языков. Ниже — настоящие кадры игры на твоём языке.",
+    news1tag: "Обновление 3.2",
+    news1t: "Mystery World 3.2 уже в игре",
+    news1p: "Новое обновление игры: исправления и улучшения, чтобы прогресс, матчи и режимы работали надёжнее. Играй прямо в браузере — версия 3.2 уже доступна.",
     news2tag: "Новый режим",
     news2t: "«Где эта улица?» — панорамы со всего мира",
     news2p: "Угадай страну по уличной панораме 360°: бесплатные панорамы Wikimedia Commons, без ключей и установки.",
     news3tag: "Локализация",
     news3t: "Одиннадцать языков — одна планета",
     news3p: "Русский, Deutsch, English, Italiano, Français, українська, 日本語, العربية, עברית, hrvatski и српски, включая языки справа налево.",
-    upd1: "Прогресс — сохранение и синхронизация исправлены",
-    upd2: "«Где эта улица?» — панорамы 360° по странам мира",
-    upd3: "11 языков — добавлены українська, 日本語, العربية, עברית, hrvatski, српски",
-    upd4: "Карта маршрута, загадка дня и подсказки исправлены",
-    updCaption: "Главный экран Mystery World 3.1.1 — настоящий кадр игры",
-    updHomeAlt: "Кадр Mystery World 3.1.1: главный экран игры с кнопкой «Играть» и режимами стран, городов, загадок и путешествий",
+    upd1: "Версия 3.2 — обновление и исправления уже в игре",
+    upd2: "22 режима, «Футбол» и World Arena",
+    upd3: "11 языков игры, включая языки справа налево",
+    upd4: "«Где эта улица?» — панорамы 360° по странам мира",
+    updCaption: "Главный экран Mystery World 3.2 — настоящий кадр игры",
+    updHomeAlt: "Кадр Mystery World 3.2: главный экран игры с кнопкой «Играть» и режимами стран, городов, загадок и путешествий",
     shotsTitle: "Кадры из игры",
     shot1tag: "Флаги",
     shot1t: "Чей это флаг?",
@@ -2879,18 +2944,18 @@
     }
   },
   de: {
-    metaDesc: "Tabigat Studio ist ein unabhängiges Spielestudio. Das Hauptprojekt Mystery World ist ein Geografiespiel mit 22 Modi, Multiplayer und World Arena in elf Sprachen. Mystery World wurde am 27. November 2026 erstellt.",
+    metaDesc: "Tabigat Studio ist ein unabhängiges Studio. Das Hauptprojekt Mystery World 3.2 ist ein Geografiespiel mit 22 Modi, Multiplayer und World Arena in elf Sprachen. Weitere Projekte: Tabi und Tabi Calories. Mystery World wurde am 27. November 2026 erstellt.",
     skip: "Zum Inhalt springen", langLabel: "Sprache der Website",
     brandAria: "Tabigat Studio – nach oben", brandLogoAlt: "Logo von Tabigat Studio: grüne Blätter in einem leuchtenden Ring",
     navAria: "Bereiche der Website", menuLabel: "Menü", gameLinkAria: "Mystery World öffnen", navQuiz: "Demo-Quiz", navStudio: "Studio", navPlay: "Spielen",
-    heroStatus: "Mystery World 3.1.1 ist da – spiel direkt im Browser",
+    heroStatus: "Mystery World 3.2 ist da – spiel direkt im Browser",
     heroTitle: "Ein Spiel, das<br>den ganzen<br><span class=\"grad\">Planeten öffnet</span>",
     heroLead: "Tabigat Studio ist ein unabhängiges Studio. Unser Hauptprojekt Mystery World macht Geografie zum Wettkampf: Errate Länder, sammle Fakten über die Welt und besiege echte Gegner in fairen Matches.",
     heroPlay: "Mystery World spielen", heroAbout: "Über das Spiel",
     heroNote: "Ohne Installation · Auf Computer und Handy · 11 Spielsprachen",
     filmScroll: "Scroll weiter — der Film beginnt", filmRouteT: "Eine Route über den ganzen Planeten",
     filmRouteP: "Von Land zu Land, von Flagge zu Flagge: Jeder Punkt auf der Route ist eine neue Frage, ein Fakt und eine Chance zu gewinnen.",
-    filmHomeT: "Der ganze Planet — in einem Spiel", filmHomeP: "Der Hauptbildschirm von Mystery World 3.1.1: Modi, Punkte und dein Weg durch 195 Länder.",
+    filmHomeT: "Der ganze Planet — in einem Spiel", filmHomeP: "Der Hauptbildschirm von Mystery World 3.2: Modi, Punkte und dein Weg durch 195 Länder.",
     filmFinalT: "Der Planet wartet. Du bist dran.",
     updateBtn: "Update verfügbar — aktualisieren",
     heroImgAlt: "Planet Erde aus dem Mystery-World-Logo: dunkelblau, mit Kontinenten und leuchtendem Orbitring",
@@ -2902,7 +2967,7 @@
     stat3: "aktuelle Version des Spiels mit World Arena und „Fußball“",
     stat4: "Länder der Erde in Fragen, Fakten und Musik",
     marquee: ["Länder der Welt","World Arena","Expedition","Fußball","Länderfakten","Multiplayer","Nachbar-Ketten","Musik des Planeten","Rangliste","Freunde und Räume"],
-    gameEyebrow: "Das Produkt des Studios · Mystery World 3.1.1",
+    gameEyebrow: "Das Produkt des Studios · Mystery World 3.2",
     gameLead: "Ein großes Geografiespiel über den ganzen Planeten: Länder, Hauptstädte, Flaggen, Fakten und Musik aus allen Ecken der Erde. Allein gegen die Fragen – oder im Match gegen andere Spieler.",
     f1t: "22 Hauptmodi", f1p: "Klassische Länderfragen, die „Expedition“, Nachbar-Ketten und viele weitere Wege, dich zu testen.",
     f2t: "Multiplayer und World Arena", f2p: "Matches gegen echte Gegner, Räume für Freunde und eine schnelle Suche nach einem Zufallsspiel.",
@@ -2915,7 +2980,7 @@
     quizContinue: "Weiter in Mystery World", quizRestart: "Noch einmal spielen",
     studioEyebrow: "Studio", studioStatement: "Neugier ist die wichtigste Spielmechanik unseres Spiels.",
     studioLead1: "Ein unabhängiges Spielestudio aus Bayern. Wir machen ein Spiel, in dem Technik der Neugier dient: den Planeten entdecken, mit Freunden wetteifern und etwas Gutes aufbauen.",
-    studioLead2: "Im Moment gilt alle Aufmerksamkeit Mystery World: Neue Modi, Sprachen und Ideen sind schon in Arbeit. Das Spiel wächst mit seinen Spielern – Update für Update.",
+    studioLead2: "Im Mittelpunkt steht Mystery World, daneben wachsen Tabi und Tabi Calories. Die Projekte entwickeln sich Update für Update mit ihren Spielern und Nutzern.",
     studioImgAlt: "Logo von Tabigat Studio: grüne Blätter und ein leuchtender Ring von Grün bis Blau",
     techTitle: "Womit wir bauen",
     techText: "Ein leichter Stack ohne Ballast: Das Spiel öffnet schnell in jedem Browser und braucht keine Installation.",
@@ -2928,17 +2993,30 @@
     ctaEyebrow: "Du bist dran", ctaTitle: "Der Planet wartet.<br>Komm ins Spiel",
     ctaLead: "Mystery World öffnet direkt im Browser – ohne Installation und ohne Warten. Hol deine Freunde, geh in die World Arena und zeig, wer die Welt besser kennt.",
     ctaBtn: "Mystery World spielen",
-    footAbout: "Unabhängiges Studio. Das Hauptprojekt ist Mystery World, ein Geografiespiel über den ganzen Planeten.",
+    footAbout: "Unabhängiges Studio. Das Hauptprojekt ist Mystery World, ein Geografiespiel über den ganzen Planeten. Weitere Projekte: Tabi und Tabi Calories.",
     footGame: "Spiel", footPlay: "Mystery World spielen", footAboutGame: "Über das Spiel", footQuiz: "Demo-Quiz",
     footStudio: "Studio", footAboutStudio: "Über das Studio", footTop: "Nach oben",
     footGameAria: "Links zum Spiel", footStudioAria: "Links zum Studio",
     footLogoAlt: "Logo von Tabigat Studio",
-    announce: "Mystery World 3.1.1 ist da",
+    announce: "Mystery World 3.2 ist da",
     navNews: "Neuigkeiten",
+    navProjects: "Projekte",
+    projEyebrow: "Projekte des Studios",
+    projTitle: "Nicht nur ein Spiel",
+    projLead: "Neben Mystery World wächst Tabi, der eigene KI-Assistent des Studios, und die App Tabi Calories, in der Tabi Essen zählt.",
+    tabiTag: "Die eigene KI des Studios",
+    tabiP: "Eine Web-App mit Konten, persönlichen Chats und Gedächtnis. Tabi hat ein eigenes Gehirn ohne fremde Modelle: Er antwortet, programmiert und erstellt Bilder, Musik, Videos, Websites und Plugins – und wächst ehrlich Schritt für Schritt.",
+    tabiBtn: "Tabi öffnen",
+    calTag: "Kalorien mit Tabi",
+    calP: "Eine eigene App zum Kalorienzählen: Darin schätzt Tabi Essen nach Foto und Worten, führt ein Tagebuch, ein Tagesziel sowie Eiweiß, Fett und Kohlenhydrate. Die Schätzung ist ungefähr – bei seltenen Gerichten kann Tabi sich noch irren.",
+    calBtn: "Tabi Calories öffnen",
+    factProjectsL: "Weitere Projekte",
+    q6: "Was macht das Studio außer dem Spiel?",
+    a6: "Tabi, einen eigenen KI-Assistenten mit Konten und Gedächtnis, und Tabi Calories, eine App zum Kalorienzählen nach Foto und Worten. Die Links stehen oben im Abschnitt „Projekte“.",
     plat1: "Browser",
     plat2: "Computer",
     plat3: "Handy",
-    plat4: "Version 3.1.1",
+    plat4: "Version 3.2",
     howEyebrow: "So spielst du",
     howTitle: "Drei Schritte – und du bist im Spiel",
     step1t: "Im Browser öffnen",
@@ -2949,22 +3027,22 @@
     step3p: "Sammle Punkte, füge Freunde hinzu und steige in der Rangliste auf – der Planet ist groß, Platz gibt es für alle.",
     newsEyebrow: "Neuigkeiten und Updates",
     newsTitle: "Was ist neu in Mystery World",
-    newsLead: "Version 3.1.1 ist im Spiel: Korrekturen für Fortschritt und Routenkarte, der Modus „Wo ist diese Straße?“, Ukrainisch, Japanisch, Arabisch, Hebräisch, Kroatisch und Serbisch. Unten siehst du echte Bilder des Spiels in deiner Sprache.",
-    news1tag: "Update 3.1.1",
-    news1t: "Mystery World 3.1.1 ist im Spiel",
-    news1p: "Ein Update für Zuverlässigkeit: Der Fortschritt wird zuverlässiger gespeichert, Routenkarte und Tagesrätsel sind korrigiert, Hinweise und Level widersprechen sich nicht mehr.",
+    newsLead: "Version 3.2 ist im Spiel: Update und Korrekturen, 22 Modi, „Fußball“, World Arena und elf Sprachen. Unten siehst du echte Bilder des Spiels in deiner Sprache.",
+    news1tag: "Update 3.2",
+    news1t: "Mystery World 3.2 ist im Spiel",
+    news1p: "Ein neues Update des Spiels: Korrekturen und Verbesserungen, damit Fortschritt, Matches und Modi zuverlässiger laufen. Spiel direkt im Browser – Version 3.2 ist da.",
     news2tag: "Neuer Modus",
     news2t: "„Wo ist diese Straße?“ – Panoramen aus aller Welt",
     news2p: "Errate das Land anhand eines 360°-Straßenpanoramas: kostenlose Panoramen von Wikimedia Commons, ohne Schlüssel und Installation.",
     news3tag: "Lokalisierung",
     news3t: "Elf Sprachen – ein Planet",
     news3p: "Russisch, Deutsch, English, Italiano, Français, Ukrainisch, Japanisch, Arabisch, Hebräisch, Kroatisch und Serbisch, einschließlich Rechts-nach-links-Sprachen.",
-    upd1: "Fortschritt – Speichern und Synchronisieren korrigiert",
-    upd2: "„Wo ist diese Straße?“ – 360°-Panoramen der Länder",
-    upd3: "11 Sprachen – Ukrainisch, Japanisch, Arabisch, Hebräisch, Kroatisch, Serbisch neu",
-    upd4: "Routenkarte, Tagesrätsel und Hinweise korrigiert",
-    updCaption: "Der Hauptbildschirm von Mystery World 3.1.1 – ein echtes Bild des Spiels",
-    updHomeAlt: "Bild aus Mystery World 3.1.1: Startbildschirm des Spiels mit der Schaltfläche „Spielen“ und Modi für Länder, Städte, Rätsel und Reisen",
+    upd1: "Version 3.2 – Update und Korrekturen sind im Spiel",
+    upd2: "22 Modi, „Fußball“ und World Arena",
+    upd3: "11 Spielsprachen, einschließlich Rechts-nach-links-Sprachen",
+    upd4: "„Wo ist diese Straße?“ – 360°-Panoramen der Länder",
+    updCaption: "Der Hauptbildschirm von Mystery World 3.2 – ein echtes Bild des Spiels",
+    updHomeAlt: "Bild aus Mystery World 3.2: Startbildschirm des Spiels mit der Schaltfläche „Spielen“ und Modi für Länder, Städte, Rätsel und Reisen",
     shotsTitle: "Bilder aus dem Spiel",
     shot1tag: "Flaggen",
     shot1t: "Wessen Flagge ist das?",
@@ -3030,18 +3108,18 @@
     }
   },
   en: {
-    metaDesc: "Tabigat Studio is an independent game studio. Its flagship project, Mystery World, is a geography game with 22 modes, multiplayer and World Arena in eleven languages. Mystery World was created on November 27, 2026.",
+    metaDesc: "Tabigat Studio is an independent studio. Its flagship project, Mystery World 3.2, is a geography game with 22 modes, multiplayer and World Arena in eleven languages. More studio projects: Tabi and Tabi Calories. Mystery World was created on November 27, 2026.",
     skip: "Skip to content", langLabel: "Website language",
     brandAria: "Tabigat Studio — back to top", brandLogoAlt: "Tabigat Studio logo: green leaves inside a glowing ring",
     navAria: "Website sections", menuLabel: "Menu", gameLinkAria: "Open the Mystery World game", navQuiz: "Demo quiz", navStudio: "Studio", navPlay: "Play",
-    heroStatus: "Mystery World 3.1.1 is live — play right in your browser",
+    heroStatus: "Mystery World 3.2 is live — play right in your browser",
     heroTitle: "A game that<br>opens up<br><span class=\"grad\">the whole planet</span>",
     heroLead: "Tabigat Studio is an independent game studio. Our flagship project, Mystery World, turns geography into a contest: guess countries, collect facts about the world and beat real opponents in fair matches.",
     heroPlay: "Play Mystery World", heroAbout: "About the game",
     heroNote: "No install · On computer and phone · 11 game languages",
     filmScroll: "Keep scrolling — the film begins", filmRouteT: "A route across the whole planet",
     filmRouteP: "From country to country, flag to flag: every stop on the route is a new question, a fact and a chance to win.",
-    filmHomeT: "The whole planet — in one game", filmHomeP: "The Mystery World 3.1.1 home screen: modes, points and your path through 195 countries.",
+    filmHomeT: "The whole planet — in one game", filmHomeP: "The Mystery World 3.2 home screen: modes, points and your path through 195 countries.",
     filmFinalT: "The planet is waiting. Your move.",
     updateBtn: "Update available — refresh",
     heroImgAlt: "Planet Earth from the Mystery World logo: dark blue, with continents and a glowing orbit ring",
@@ -3053,7 +3131,7 @@
     stat3: "the current version of the game, with World Arena and Football",
     stat4: "countries of the planet in questions, facts and music",
     marquee: ["Countries of the world","World Arena","Expedition","Football","Country facts","Multiplayer","Neighbour chains","Music of the planet","Leaderboard","Friends and rooms"],
-    gameEyebrow: "The studio's product · Mystery World 3.1.1",
+    gameEyebrow: "The studio's product · Mystery World 3.2",
     gameLead: "A big geography game about the whole planet: countries, capitals, flags, facts and music from every corner of Earth. Take on the questions solo — or face other players in a match.",
     f1t: "22 main modes", f1p: "Classic country questions, the Expedition, neighbour chains and many more ways to test yourself.",
     f2t: "Multiplayer and World Arena", f2p: "Matches against real opponents, rooms for friends and a fast search for a random game.",
@@ -3066,7 +3144,7 @@
     quizContinue: "Continue in Mystery World", quizRestart: "Play again",
     studioEyebrow: "Studio", studioStatement: "Curiosity is the core mechanic of our game.",
     studioLead1: "An independent studio from Bavaria. We make a game where technology serves curiosity: discovering the planet, competing with friends and building something good.",
-    studioLead2: "Right now all our attention is on Mystery World: new modes, languages and ideas are already in the works. The game grows together with its players, update after update.",
+    studioLead2: "The focus is Mystery World, with Tabi and Tabi Calories growing alongside it. The projects develop update after update together with their players and users.",
     studioImgAlt: "Tabigat Studio logo: green leaves and a glowing ring from green to blue",
     techTitle: "What we build with",
     techText: "A light stack with no extra weight: our game opens fast in any browser and needs no installation.",
@@ -3079,17 +3157,30 @@
     ctaEyebrow: "Your move", ctaTitle: "The planet is waiting.<br>Jump into the game",
     ctaLead: "Mystery World opens right in your browser — no installation, no waiting. Gather your friends, enter the World Arena and show who knows the world best.",
     ctaBtn: "Play Mystery World",
-    footAbout: "An independent game studio. Its flagship project is Mystery World, a geography game about the whole planet.",
+    footAbout: "An independent studio. Its flagship project is Mystery World, a geography game about the whole planet. More projects: Tabi and Tabi Calories.",
     footGame: "Game", footPlay: "Play Mystery World", footAboutGame: "About the game", footQuiz: "Demo quiz",
     footStudio: "Studio", footAboutStudio: "About the studio", footTop: "Back to top",
     footGameAria: "Game links", footStudioAria: "Studio links",
     footLogoAlt: "Tabigat Studio logo",
-    announce: "Mystery World 3.1.1 is live",
+    announce: "Mystery World 3.2 is live",
     navNews: "News",
+    navProjects: "Projects",
+    projEyebrow: "Studio projects",
+    projTitle: "More than a game",
+    projLead: "Alongside Mystery World, the studio is growing Tabi — its own AI assistant — and the Tabi Calories app, where Tabi counts food.",
+    tabiTag: "The studio's own AI",
+    tabiP: "A web app with accounts, personal chats and memory. Tabi has its own brain with no outside models: it answers, codes and creates images, music, videos, websites and plugins — and honestly grows step by step.",
+    tabiBtn: "Open Tabi",
+    calTag: "Calories with Tabi",
+    calP: "A separate calorie-counting app: inside it, Tabi estimates food from a photo or from words, keeps a diary, a daily goal and protein, fat and carbs. The estimate is approximate — on rare dishes Tabi can still be wrong.",
+    calBtn: "Open Tabi Calories",
+    factProjectsL: "More projects",
+    q6: "What else does the studio make besides the game?",
+    a6: "Tabi, its own AI assistant with accounts and memory, and Tabi Calories, a calorie-counting app that works from photos and words. The links are in the Projects section above.",
     plat1: "Browser",
     plat2: "Computer",
     plat3: "Phone",
-    plat4: "Version 3.1.1",
+    plat4: "Version 3.2",
     howEyebrow: "How to play",
     howTitle: "Three steps and you're in the game",
     step1t: "Open it in your browser",
@@ -3100,22 +3191,22 @@
     step3p: "Earn points, add friends and climb the leaderboard — the planet is big, there is room for everyone.",
     newsEyebrow: "News and updates",
     newsTitle: "What's new in Mystery World",
-    newsLead: "Version 3.1.1 is live: progress and route-map fixes, the “Where is this street?” mode, Ukrainian, Japanese, Arabic and Hebrew. Below are real screenshots in your language.",
-    news1tag: "Update 3.1.1",
-    news1t: "Mystery World 3.1.1 is live",
-    news1p: "A reliability update: progress is saved more reliably, the route map and daily riddle are fixed, and hints and levels no longer contradict each other.",
+    newsLead: "Version 3.2 is live: an update with fixes, 22 modes, Football, World Arena and eleven languages. Below are real screenshots in your language.",
+    news1tag: "Update 3.2",
+    news1t: "Mystery World 3.2 is live",
+    news1p: "A new game update: fixes and improvements so progress, matches and modes run more reliably. Play right in your browser — version 3.2 is live.",
     news2tag: "New mode",
     news2t: "“Where is this street?” — panoramas from around the world",
     news2p: "Guess the country from a 360° street panorama: free Wikimedia Commons panoramas, no keys and no install.",
     news3tag: "Localization",
     news3t: "Eleven languages — one planet",
     news3p: "Russian, Deutsch, English, Italiano, Français, Ukrainian, Japanese, Arabic, Hebrew, Croatian and Serbian, including right-to-left languages.",
-    upd1: "Progress — saving and sync fixed",
-    upd2: "“Where is this street?” — 360° panoramas by country",
-    upd3: "11 languages — Ukrainian, Japanese, Arabic, Hebrew, Croatian, Serbian added",
-    upd4: "Route map, daily riddle and hints fixed",
-    updCaption: "The Mystery World 3.1.1 home screen — a real screenshot of the game",
-    updHomeAlt: "Mystery World 3.1.1 screenshot: the game home screen with the Play button and country, city, riddle and journey modes",
+    upd1: "Version 3.2 — update and fixes are live",
+    upd2: "22 modes, Football and World Arena",
+    upd3: "11 game languages, including right-to-left languages",
+    upd4: "“Where is this street?” — 360° panoramas by country",
+    updCaption: "The Mystery World 3.2 home screen — a real screenshot of the game",
+    updHomeAlt: "Mystery World 3.2 screenshot: the game home screen with the Play button and country, city, riddle and journey modes",
     shotsTitle: "Screenshots from the game",
     shot1tag: "Flags",
     shot1t: "Whose flag is this?",
@@ -3181,18 +3272,18 @@
     }
   },
   it: {
-    metaDesc: "Tabigat Studio è uno studio di videogiochi indipendente. Il progetto principale, Mystery World, è un gioco di geografia con 22 modalità, multiplayer e World Arena in undici lingue. Mystery World è stato creato il 27 novembre 2026.",
+    metaDesc: "Tabigat Studio è uno studio indipendente. Il progetto principale, Mystery World 3.2, è un gioco di geografia con 22 modalità, multiplayer e World Arena in undici lingue. Altri progetti: Tabi e Tabi Calories. Mystery World è stato creato il 27 novembre 2026.",
     skip: "Vai al contenuto", langLabel: "Lingua del sito",
     brandAria: "Tabigat Studio — torna su", brandLogoAlt: "Logo di Tabigat Studio: foglie verdi in un anello luminoso",
     navAria: "Sezioni del sito", menuLabel: "Menu", gameLinkAria: "Apri il gioco Mystery World", navQuiz: "Quiz demo", navStudio: "Studio", navPlay: "Gioca",
-    heroStatus: "Mystery World 3.1.1 è disponibile — gioca direttamente nel browser",
+    heroStatus: "Mystery World 3.2 è disponibile — gioca direttamente nel browser",
     heroTitle: "Un gioco che<br>apre<br><span class=\"grad\">l'intero pianeta</span>",
     heroLead: "Tabigat Studio è uno studio indipendente. Il nostro progetto principale, Mystery World, trasforma la geografia in una sfida: indovina i paesi, raccogli curiosità sul mondo e batti avversari veri in partite leali.",
     heroPlay: "Gioca a Mystery World", heroAbout: "Il gioco",
     heroNote: "Nessuna installazione · Su computer e telefono · 11 lingue di gioco",
     filmScroll: "Continua a scorrere — il film comincia", filmRouteT: "Una rotta attraverso tutto il pianeta",
     filmRouteP: "Da paese a paese, da bandiera a bandiera: ogni tappa è una nuova domanda, un fatto e una possibilità di vincere.",
-    filmHomeT: "Tutto il pianeta — in un solo gioco", filmHomeP: "La schermata principale di Mystery World 3.1.1: modalità, punti e il tuo percorso in 195 paesi.",
+    filmHomeT: "Tutto il pianeta — in un solo gioco", filmHomeP: "La schermata principale di Mystery World 3.2: modalità, punti e il tuo percorso in 195 paesi.",
     filmFinalT: "Il pianeta ti aspetta. Tocca a te.",
     updateBtn: "Aggiornamento disponibile — aggiorna",
     heroImgAlt: "Pianeta Terra dal logo di Mystery World: blu scuro, con continenti e anello orbitale luminoso",
@@ -3204,7 +3295,7 @@
     stat3: "la versione attuale del gioco, con World Arena e «Calcio»",
     stat4: "paesi del pianeta in domande, curiosità e musica",
     marquee: ["Paesi del mondo","World Arena","Spedizione","Calcio","Curiosità sui paesi","Multiplayer","Catene di vicini","Musica del pianeta","Classifica","Amici e stanze"],
-    gameEyebrow: "Il prodotto dello studio · Mystery World 3.1.1",
+    gameEyebrow: "Il prodotto dello studio · Mystery World 3.2",
     gameLead: "Un grande gioco di geografia su tutto il pianeta: paesi, capitali, bandiere, curiosità e musica da ogni angolo della Terra. Da solo contro le domande — o in partita contro altri giocatori.",
     f1t: "22 modalità principali", f1p: "Domande classiche sui paesi, la «Spedizione», le catene di vicini e molti altri modi per metterti alla prova.",
     f2t: "Multiplayer e World Arena", f2p: "Partite contro avversari veri, stanze per gli amici e una ricerca rapida di partite casuali.",
@@ -3217,7 +3308,7 @@
     quizContinue: "Continua in Mystery World", quizRestart: "Gioca di nuovo",
     studioEyebrow: "Studio", studioStatement: "La curiosità è la meccanica principale del nostro gioco.",
     studioLead1: "Uno studio di videogiochi indipendente della Baviera. Creiamo un gioco in cui la tecnologia serve la curiosità: scoprire il pianeta, sfidare gli amici e costruire qualcosa di buono.",
-    studioLead2: "In questo momento tutta l'attenzione è su Mystery World: nuove modalità, lingue e idee sono già in lavorazione. Il gioco cresce insieme ai suoi giocatori, aggiornamento dopo aggiornamento.",
+    studioLead2: "Al centro c'è Mystery World, e accanto crescono Tabi e Tabi Calories. I progetti si sviluppano aggiornamento dopo aggiornamento con giocatori e utenti.",
     studioImgAlt: "Logo di Tabigat Studio: foglie verdi e un anello luminoso dal verde al blu",
     techTitle: "Con cosa costruiamo",
     techText: "Uno stack leggero senza peso inutile: il gioco si apre in fretta in qualsiasi browser e non richiede installazione.",
@@ -3230,17 +3321,30 @@
     ctaEyebrow: "Tocca a te", ctaTitle: "Il pianeta ti aspetta.<br>Entra nel gioco",
     ctaLead: "Mystery World si apre direttamente nel browser — senza installazione e senza attese. Raduna gli amici, entra nella World Arena e mostra chi conosce meglio il mondo.",
     ctaBtn: "Gioca a Mystery World",
-    footAbout: "Studio indipendente. Il progetto principale è Mystery World, un gioco di geografia su tutto il pianeta.",
+    footAbout: "Studio indipendente. Il progetto principale è Mystery World, un gioco di geografia su tutto il pianeta. Altri progetti: Tabi e Tabi Calories.",
     footGame: "Gioco", footPlay: "Gioca a Mystery World", footAboutGame: "Il gioco", footQuiz: "Quiz demo",
     footStudio: "Studio", footAboutStudio: "Lo studio", footTop: "Torna su",
     footGameAria: "Link al gioco", footStudioAria: "Link allo studio",
     footLogoAlt: "Logo di Tabigat Studio",
-    announce: "Mystery World 3.1.1 è disponibile",
+    announce: "Mystery World 3.2 è disponibile",
     navNews: "Novità",
+    navProjects: "Progetti",
+    projEyebrow: "Progetti dello studio",
+    projTitle: "Non solo un gioco",
+    projLead: "Accanto a Mystery World cresce Tabi, l'assistente IA dello studio, e l'app Tabi Calories, dove Tabi conta il cibo.",
+    tabiTag: "L'IA dello studio",
+    tabiP: "Un'app web con account, chat personali e memoria. Tabi ha un cervello proprio, senza modelli esterni: risponde, programma e crea immagini, musica, video, siti e plugin, e cresce onestamente passo dopo passo.",
+    tabiBtn: "Apri Tabi",
+    calTag: "Calorie con Tabi",
+    calP: "Un'app separata per contare le calorie: dentro, Tabi stima il cibo da foto e parole, tiene un diario, un obiettivo giornaliero e proteine, grassi e carboidrati. La stima è approssimativa: sui piatti rari Tabi può ancora sbagliare.",
+    calBtn: "Apri Tabi Calories",
+    factProjectsL: "Altri progetti",
+    q6: "Cos'altro fa lo studio oltre al gioco?",
+    a6: "Tabi, un assistente IA proprio con account e memoria, e Tabi Calories, un'app per contare le calorie da foto e parole. I link sono nella sezione Progetti qui sopra.",
     plat1: "Browser",
     plat2: "Computer",
     plat3: "Telefono",
-    plat4: "Versione 3.1.1",
+    plat4: "Versione 3.2",
     howEyebrow: "Come si gioca",
     howTitle: "Tre passi e sei nel gioco",
     step1t: "Aprilo nel browser",
@@ -3251,22 +3355,22 @@
     step3p: "Guadagna punti, aggiungi amici e sali in classifica: il pianeta è grande, c'è posto per tutti.",
     newsEyebrow: "Novità e aggiornamenti",
     newsTitle: "Le novità di Mystery World",
-    newsLead: "La versione 3.1.1 è nel gioco: correzioni per progressi e mappa del percorso, la modalità «Dov'è questa strada?», ucraino, giapponese, arabo ed ebraico. Sotto trovi vere immagini del gioco nella tua lingua.",
-    news1tag: "Aggiornamento 3.1.1",
-    news1t: "Mystery World 3.1.1 è nel gioco",
-    news1p: "Un aggiornamento di affidabilità: i progressi si salvano meglio, mappa del percorso ed enigma del giorno sono corretti, suggerimenti e livelli non si contraddicono più.",
+    newsLead: "La versione 3.2 è nel gioco: aggiornamento e correzioni, 22 modalità, Calcio, World Arena e undici lingue. Sotto trovi vere immagini del gioco nella tua lingua.",
+    news1tag: "Aggiornamento 3.2",
+    news1t: "Mystery World 3.2 è nel gioco",
+    news1p: "Un nuovo aggiornamento del gioco: correzioni e miglioramenti perché progressi, partite e modalità funzionino meglio. Gioca nel browser: la versione 3.2 è disponibile.",
     news2tag: "Nuova modalità",
     news2t: "«Dov'è questa strada?» — panorami da tutto il mondo",
     news2p: "Indovina il paese da un panorama stradale a 360°: panorami gratuiti di Wikimedia Commons, senza chiavi né installazione.",
     news3tag: "Localizzazione",
     news3t: "Undici lingue — un pianeta",
     news3p: "Russo, Deutsch, English, Italiano, Français, ucraino, giapponese, arabo, ebraico, croato e serbo, incluse le lingue da destra a sinistra.",
-    upd1: "Progressi — salvataggio e sincronizzazione corretti",
-    upd2: "«Dov'è questa strada?» — panorami a 360° per paese",
-    upd3: "11 lingue — aggiunte ucraino, giapponese, arabo, ebraico, croato, serbo",
-    upd4: "Mappa del percorso, enigma del giorno e suggerimenti corretti",
-    updCaption: "La schermata principale di Mystery World 3.1.1 — una vera immagine del gioco",
-    updHomeAlt: "Immagine di Mystery World 3.1.1: schermata principale del gioco con il pulsante Gioca e modalità su paesi, città, enigmi e viaggi",
+    upd1: "Versione 3.2 — aggiornamento e correzioni nel gioco",
+    upd2: "22 modalità, Calcio e World Arena",
+    upd3: "11 lingue di gioco, incluse quelle da destra a sinistra",
+    upd4: "«Dov'è questa strada?» — panorami a 360° per paese",
+    updCaption: "La schermata principale di Mystery World 3.2 — una vera immagine del gioco",
+    updHomeAlt: "Immagine di Mystery World 3.2: schermata principale del gioco con il pulsante Gioca e modalità su paesi, città, enigmi e viaggi",
     shotsTitle: "Immagini dal gioco",
     shot1tag: "Bandiere",
     shot1t: "Di chi è questa bandiera?",
@@ -3332,18 +3436,18 @@
     }
   },
   fr: {
-    metaDesc: "Tabigat Studio est un studio de jeux indépendant. Son projet principal, Mystery World, est un jeu de géographie avec 22 modes, un multijoueur et World Arena en onze langues. Mystery World a été créé le 27 novembre 2026.",
+    metaDesc: "Tabigat Studio est un studio indépendant. Son projet principal, Mystery World 3.2, est un jeu de géographie avec 22 modes, un multijoueur et World Arena en onze langues. Autres projets : Tabi et Tabi Calories. Mystery World a été créé le 27 novembre 2026.",
     skip: "Aller au contenu", langLabel: "Langue du site",
     brandAria: "Tabigat Studio — retour en haut", brandLogoAlt: "Logo de Tabigat Studio : des feuilles vertes dans un anneau lumineux",
     navAria: "Sections du site", menuLabel: "Menu", gameLinkAria: "Ouvrir le jeu Mystery World", navQuiz: "Quiz démo", navStudio: "Studio", navPlay: "Jouer",
-    heroStatus: "Mystery World 3.1.1 est disponible — joue directement dans le navigateur",
+    heroStatus: "Mystery World 3.2 est disponible — joue directement dans le navigateur",
     heroTitle: "Un jeu qui<br>ouvre<br><span class=\"grad\">toute la planète</span>",
     heroLead: "Tabigat Studio est un studio indépendant. Notre projet principal, Mystery World, transforme la géographie en compétition : devine les pays, collectionne les faits sur le monde et bats de vrais adversaires dans des matchs équitables.",
     heroPlay: "Jouer à Mystery World", heroAbout: "Le jeu",
     heroNote: "Sans installation · Sur ordinateur et téléphone · 11 langues de jeu",
     filmScroll: "Continue de faire défiler — le film commence", filmRouteT: "Un itinéraire à travers toute la planète",
     filmRouteP: "De pays en pays, de drapeau en drapeau : chaque étape est une nouvelle question, un fait et une chance de gagner.",
-    filmHomeT: "Toute la planète — dans un seul jeu", filmHomeP: "L’écran principal de Mystery World 3.1.1 : modes, points et ton parcours dans 195 pays.",
+    filmHomeT: "Toute la planète — dans un seul jeu", filmHomeP: "L’écran principal de Mystery World 3.2 : modes, points et ton parcours dans 195 pays.",
     filmFinalT: "La planète t’attend. À toi de jouer.",
     updateBtn: "Mise à jour disponible — actualiser",
     heroImgAlt: "Planète Terre du logo Mystery World : bleu foncé, avec continents et anneau orbital lumineux",
@@ -3355,7 +3459,7 @@
     stat3: "la version actuelle du jeu, avec World Arena et « Football »",
     stat4: "pays de la planète en questions, faits et musique",
     marquee: ["Pays du monde","World Arena","Expédition","Football","Faits sur les pays","Multijoueur","Chaînes de voisins","Musique de la planète","Classement","Amis et salons"],
-    gameEyebrow: "Le produit du studio · Mystery World 3.1.1",
+    gameEyebrow: "Le produit du studio · Mystery World 3.2",
     gameLead: "Un grand jeu de géographie sur toute la planète : pays, capitales, drapeaux, faits et musique des quatre coins de la Terre. Seul face aux questions — ou en match contre d'autres joueurs.",
     f1t: "22 modes principaux", f1p: "Des questions classiques sur les pays, l'« Expédition », les chaînes de voisins et bien d'autres façons de te tester.",
     f2t: "Multijoueur et World Arena", f2p: "Des matchs contre de vrais adversaires, des salons pour les amis et une recherche rapide de parties aléatoires.",
@@ -3368,7 +3472,7 @@
     quizContinue: "Continuer dans Mystery World", quizRestart: "Rejouer",
     studioEyebrow: "Studio", studioStatement: "La curiosité est la mécanique principale de notre jeu.",
     studioLead1: "Un studio de jeux indépendant de Bavière. Nous créons un jeu où la technologie sert la curiosité : découvrir la planète, défier ses amis et construire quelque chose de bien.",
-    studioLead2: "En ce moment, toute notre attention va à Mystery World : de nouveaux modes, de nouvelles langues et des idées sont déjà en préparation. Le jeu grandit avec ses joueurs, mise à jour après mise à jour.",
+    studioLead2: "Au centre, Mystery World, et à côté grandissent Tabi et Tabi Calories. Les projets avancent mise à jour après mise à jour avec leurs joueurs et utilisateurs.",
     studioImgAlt: "Logo de Tabigat Studio : des feuilles vertes et un anneau lumineux du vert au bleu",
     techTitle: "Avec quoi nous construisons",
     techText: "Une pile légère sans poids inutile : le jeu s'ouvre vite dans n'importe quel navigateur et ne demande aucune installation.",
@@ -3381,17 +3485,30 @@
     ctaEyebrow: "À toi de jouer", ctaTitle: "La planète t'attend.<br>Entre dans le jeu",
     ctaLead: "Mystery World s'ouvre directement dans le navigateur — sans installation et sans attente. Rassemble tes amis, entre dans World Arena et montre qui connaît le mieux le monde.",
     ctaBtn: "Jouer à Mystery World",
-    footAbout: "Studio indépendant. Son projet principal est Mystery World, un jeu de géographie sur toute la planète.",
+    footAbout: "Studio indépendant. Son projet principal est Mystery World, un jeu de géographie sur toute la planète. Autres projets : Tabi et Tabi Calories.",
     footGame: "Jeu", footPlay: "Jouer à Mystery World", footAboutGame: "Le jeu", footQuiz: "Quiz démo",
     footStudio: "Studio", footAboutStudio: "Le studio", footTop: "Retour en haut",
     footGameAria: "Liens du jeu", footStudioAria: "Liens du studio",
     footLogoAlt: "Logo de Tabigat Studio",
-    announce: "Mystery World 3.1.1 est disponible",
+    announce: "Mystery World 3.2 est disponible",
     navNews: "Actualités",
+    navProjects: "Projets",
+    projEyebrow: "Projets du studio",
+    projTitle: "Pas seulement un jeu",
+    projLead: "À côté de Mystery World grandissent Tabi, l'assistant IA du studio, et l'application Tabi Calories, où Tabi compte la nourriture.",
+    tabiTag: "L'IA du studio",
+    tabiP: "Une application web avec comptes, discussions personnelles et mémoire. Tabi a son propre cerveau, sans modèles extérieurs : il répond, programme et crée des images, de la musique, des vidéos, des sites et des plugins, et grandit honnêtement pas à pas.",
+    tabiBtn: "Ouvrir Tabi",
+    calTag: "Calories avec Tabi",
+    calP: "Une application séparée pour compter les calories : Tabi y estime la nourriture d'après une photo ou des mots, tient un journal, un objectif du jour et les protéines, lipides et glucides. L'estimation est approximative : sur les plats rares, Tabi peut encore se tromper.",
+    calBtn: "Ouvrir Tabi Calories",
+    factProjectsL: "Autres projets",
+    q6: "Que fait le studio en plus du jeu ?",
+    a6: "Tabi, son propre assistant IA avec comptes et mémoire, et Tabi Calories, une application de comptage de calories par photo et par mots. Les liens sont dans la section Projets ci-dessus.",
     plat1: "Navigateur",
     plat2: "Ordinateur",
     plat3: "Téléphone",
-    plat4: "Version 3.1.1",
+    plat4: "Version 3.2",
     howEyebrow: "Comment jouer",
     howTitle: "Trois étapes et tu es dans le jeu",
     step1t: "Ouvre-le dans le navigateur",
@@ -3402,22 +3519,22 @@
     step3p: "Gagne des points, ajoute des amis et grimpe au classement : la planète est grande, il y a de la place pour tout le monde.",
     newsEyebrow: "Actualités et mises à jour",
     newsTitle: "Les nouveautés de Mystery World",
-    newsLead: "La version 3.1.1 est en jeu : corrections de la progression et de la carte d'itinéraire, le mode « Où est cette rue ? », l'ukrainien, le japonais, l'arabe et l'hébreu. Ci-dessous, de vraies captures dans ta langue.",
-    news1tag: "Mise à jour 3.1.1",
-    news1t: "Mystery World 3.1.1 est en jeu",
-    news1p: "Une mise à jour de fiabilité : la progression est mieux sauvegardée, la carte d'itinéraire et l'énigme du jour sont corrigées, indices et niveaux ne se contredisent plus.",
+    newsLead: "La version 3.2 est en jeu : mise à jour et corrections, 22 modes, Football, World Arena et onze langues. Ci-dessous, de vraies captures dans ta langue.",
+    news1tag: "Mise à jour 3.2",
+    news1t: "Mystery World 3.2 est en jeu",
+    news1p: "Une nouvelle mise à jour du jeu : corrections et améliorations pour une progression, des matchs et des modes plus fiables. Joue dans ton navigateur : la version 3.2 est là.",
     news2tag: "Nouveau mode",
     news2t: "« Où est cette rue ? » — des panoramas du monde entier",
     news2p: "Devine le pays grâce à un panorama de rue à 360° : panoramas gratuits de Wikimedia Commons, sans clé ni installation.",
     news3tag: "Localisation",
     news3t: "Onze langues — une planète",
     news3p: "Russe, Deutsch, English, Italiano, Français, ukrainien, japonais, arabe, hébreu, croate et serbe, y compris les langues de droite à gauche.",
-    upd1: "Progression — sauvegarde et synchronisation corrigées",
-    upd2: "« Où est cette rue ? » — panoramas 360° par pays",
-    upd3: "11 langues — ukrainien, japonais, arabe, hébreu, croate, serbe ajoutés",
-    upd4: "Carte d'itinéraire, énigme du jour et indices corrigés",
-    updCaption: "L'écran principal de Mystery World 3.1.1 — une vraie capture du jeu",
-    updHomeAlt: "Capture de Mystery World 3.1.1 : écran d’accueil du jeu avec le bouton Jouer et les modes pays, villes, énigmes et voyages",
+    upd1: "Version 3.2 — mise à jour et corrections en jeu",
+    upd2: "22 modes, Football et World Arena",
+    upd3: "11 langues de jeu, y compris de droite à gauche",
+    upd4: "« Où est cette rue ? » — panoramas 360° par pays",
+    updCaption: "L'écran principal de Mystery World 3.2 — une vraie capture du jeu",
+    updHomeAlt: "Capture de Mystery World 3.2 : écran d’accueil du jeu avec le bouton Jouer et les modes pays, villes, énigmes et voyages",
     shotsTitle: "Captures du jeu",
     shot1tag: "Drapeaux",
     shot1t: "À qui est ce drapeau ?",
@@ -3927,6 +4044,8 @@
       ".game-foot",
       ".how > .eyebrow, .how > h2",
       ".how-grid > .step",
+      "#projects .wrap > .eyebrow, #projects .wrap > h2, #projects .wrap > .lead",
+      ".projects-grid > .project-card",
       "#news .wrap > .eyebrow, #news .wrap > h2, #news .wrap > .lead",
       ".update-copy > *",
       ".shots-title",
